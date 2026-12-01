@@ -76,6 +76,29 @@ That reverification was run on the Lean v4.27.0 tree at commit `a3a10db`.
 It predates the port to Lean v4.35.0 and the removal of unused files, and
 has not been repeated on the current tree.
 
+## Chronology
+
+- **13 July 2026.** Sangyoon Kwon makes the proof public: the manuscript
+  repository
+  [erdos-problem-1002-cauchy-limit](https://github.com/ronut01/erdos-problem-1002-cauchy-limit)
+  is created at 06:32 UTC and its first commit,
+  [`5f00aa94bc`](https://github.com/ronut01/erdos-problem-1002-cauchy-limit/commit/5f00aa94bc6a725e8e93332e0d71b17752936100),
+  follows a minute later. This is the first public disclosure of a proof
+  of Erdős Problem 1002.
+- **21 July 2026.** Shouqiao Wang publishes an independent proof together
+  with a Lean 4 formalization
+  ([`387fa90aa7`](https://github.com/ShouqiaoW/erdos/commit/387fa90aa7797f4184c54f85b5f2c1d76ef8d536)). This is
+  the first formalization of the result.
+- **1 August 2026.** Ibby Mian and Shayaan Siddique publish an independent
+  [verification report](https://github.com/ibrahimmian36/Tesserarius/blob/main/reports/erdos-1002.md)
+  that records both dates and the independence of the two proofs, and a
+  [referee report](https://github.com/ronut01/erdos-problem-1002-cauchy-limit/blob/revision/referee_report_2026-08-01.pdf)
+  on Kwon's manuscript.
+- **23 August 2026.** This formalization of Kwon's proof is complete.
+
+The two proofs reach the same Cauchy law by different routes, and each
+author has publicly acknowledged the other's independence.
+
 ## Scope and provenance
 
 - Sangyoon Kwon's mathematical manuscript remains his separately submitted, sole-authored work.

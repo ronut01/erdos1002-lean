@@ -37,7 +37,10 @@ sources:
     relationship: "formalizes"
     note: >-
       Version 11, dated August 25, 2026. The formalization target is
-      Theorem 1.1. Every manuscript version the formalization was written
+      Theorem 1.1. The first version of the manuscript was made public on
+      13 July 2026, in https://github.com/ronut01/erdos-problem-1002-cauchy-limit
+      (repository created 2026-07-13T06:32:38Z, first commit 5f00aa94bc),
+      before any other proof of the problem was public. Every manuscript version the formalization was written
       against is kept in manuscript/, with hashes in manuscript/PROVENANCE.md.
     author_endorsement: "participated"
   - title: "Erdős Problem 1002"
@@ -62,7 +65,14 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Shouqiao Wang's independent proof and Lean formalization of the same
-      problem, completed before this one. This repository vendors 31 of its
+      problem. Chronology: Kwon's manuscript was made public on 13 July
+      2026; Wang's proof and Lean formalization were published on 21 July
+      2026 (commit 387fa90aa7 of his repository). Kwon's is therefore the
+      first public disclosure of a proof, and Wang's the first
+      formalization; the independent verification report cited under
+      review records both. Each author
+      has publicly acknowledged that the other's work is independent. This
+      repository vendors 31 of its
       modules under wang_substrate/ as shared Gauss-map infrastructure, under
       Wang's MIT licence and with his agreement. 18 of them carry proof
       repairs made here; see wang_substrate/PROVENANCE.md. Wang's proof
