@@ -47,7 +47,7 @@ bash scripts/verify-comparator.sh       # Lean kernel, NanoDa and con-ron
 Both scripts are taken from the
 [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate).
 `formalization.yaml` records authorship, sources and how automation was
-used; it is a draft until its `TODO(author)` entries are filled in.
+used.
 
 ## What the formalization found
 

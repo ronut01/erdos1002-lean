@@ -1,9 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4.
-#
-# DRAFT. Every value marked TODO(author) must be supplied or confirmed by the
-# authors before this repository is submitted to a registry. Nothing marked
-# TODO(author) has been verified.
 version: "v0.4"
 
 project:
@@ -91,22 +87,27 @@ status:
 
 automation:
   methods:
-    - method: "TODO(author): manual, copilot, agent, autonomous, or other"
-      models: ["GPT 5.6 Pro"]
-      framework: "Codex"
+    - method: "agent"
+      models: ["GPT-5.6 Pro"]
+      framework: "ChatGPT and Codex"
       tool_setup: >-
-        TODO(author): describe how Sangyoon Kwon's part of the Lean
-        development was produced. Stated by the author: GPT 5.6 Pro and
-        Codex were used for the proof, the manuscript and his Lean work.
-      prompting_notes: "TODO(author)"
-    - method: "TODO(author)"
-      models: ["TODO(author)"]
-      framework: "TODO(author)"
+        Sangyoon Kwon's work. The mathematical proof was completed with
+        GPT-5.6 Pro through iterative prompting. The manuscript was written
+        with Codex. His part of the Lean development was also produced with
+        GPT models.
+      cost:
+        spend_usd: "not tracked"
+      prompting_notes: "n/a"
+    - method: "other"
+      models: ["Claude (model version not recorded)"]
+      framework: "not recorded"
       tool_setup: >-
-        TODO(author): tools used by Ibrahim Mian and Shayaan Siddique for
-        their part of the Lean development. Not known at the time of this
-        draft.
-      prompting_notes: "TODO(author)"
+        Ibrahim Mian's and Shayaan Siddique's part of the Lean development
+        was AI-assisted with Claude. The model version and the mode of use
+        were not recorded.
+      cost:
+        spend_usd: "not tracked"
+      prompting_notes: "n/a"
     - method: "agent"
       models: ["Claude Mythos 5.2"]
       framework: "Claude Code"
@@ -124,10 +125,14 @@ automation:
         spend_usd: "not tracked"
         hardware: "2-core cloud machine"
       prompting_notes: "n/a"
-  spend_usd: "TODO(author): total amount, subscription-based, or not tracked"
+  spend_usd: "not tracked"
   notes: >-
-    TODO(author): describe the overall human and automation workflow for
-    the mathematics and the main Lean development.
+    The mathematics is Sangyoon Kwon's, developed with GPT-5.6 Pro through
+    iterative prompting and written up with Codex. The Lean development was
+    written with AI assistance by all three authors and checked by Lean's
+    kernel throughout; it found several misstatements, which were corrected
+    in the Lean statements and in the manuscript (FINDINGS.md). The final
+    port, cleanup and Comparator packaging were done with Claude Code.
 
 fidelity:
   divergences: >-
@@ -143,20 +148,33 @@ fidelity:
     is unchanged.
 
 review:
-  status: "TODO(author): honest review status"
+  status: >-
+    Manuscript refereed before the collaboration began; Lean development
+    machine-checked, with no independent human review of the Lean code.
   reviewers:
-    - "TODO(author)"
+    - "Ibrahim Mian (manuscript audit, before joining as a co-author)"
+    - "Shayaan Siddique (manuscript audit, before joining as a co-author)"
   notes: >-
-    Machine checks that were run on this tree: lake build; the Comparator
-    run of scripts/verify-comparator.sh, in which Lean's kernel, NanoDa and
-    con-ron each accept Solution against Challenge with permitted axioms
-    propext, Quot.sound and Classical.choice; and scripts/sweep.leanscript,
-    which finds no theorem in the Kwon1002 namespace on any other axiom.
-    An independent rebuild under gcc- and clang-compiled toolchains is
-    recorded in verification/, but it was run on the earlier Lean v4.27.0
-    tree and has not been repeated on this one. TODO(author): describe the
-    statement audit and mathematical review performed, including the
-    pre-collaboration audit report linked from README.md.
+    Review of the mathematics: Mian and Siddique audited the manuscript line
+    by line and published their verdicts on 1 August 2026, before they
+    agreed to collaborate on this formalization. The audit was AI-assisted
+    and human-adjudicated; it found no errors and one expositional
+    imprecision at display (55): the bridge it asked for is proved here as
+    Kwon1002.display_55_monomial_approximation. Their public report, with
+    the dated collaboration disclosure, is at
+    https://github.com/ibrahimmian36/Tesserarius/blob/main/reports/erdos-1002.md.
+    Because the same two people are now co-authors of the Lean development,
+    that audit is independent evidence for the manuscript only, not for the
+    Lean code. Review of the Lean development is by machine: lake build; the
+    Comparator run of scripts/verify-comparator.sh, in which Lean's kernel,
+    NanoDa and con-ron each accept Solution against Challenge with permitted
+    axioms propext, Quot.sound and Classical.choice; and
+    scripts/sweep.leanscript, which finds no theorem in the Kwon1002
+    namespace on any other axiom. An independent rebuild under gcc- and
+    clang-compiled toolchains is recorded in verification/, but it was run
+    on the earlier Lean v4.27.0 tree and has not been repeated on this one.
+    The statement in Challenge.lean is copied verbatim from Formal
+    Conjectures and has not been separately audited here.
 
 alignment:
   namespace: "Kwon1002"
@@ -180,5 +198,6 @@ alignment:
         written.
 
 acknowledgements: >-
-  Mathlib. Shouqiao Wang, for the vendored Gauss-map infrastructure and for
-  agreeing to its use. TODO(author): people and tools to credit.
+  Shouqiao Wang, for the vendored Gauss-map infrastructure and for agreeing
+  to its use. Ibrahim Mian and Shayaan Siddique, for their independent audit
+  of the manuscript before the collaboration. Mathlib and its contributors.
