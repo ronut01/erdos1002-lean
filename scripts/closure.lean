@@ -29,11 +29,6 @@ def report (root : Name) : MetaM Unit := do
   let ls ← sorryLeaves root
   logInfo m!"{root} sorry-leaves: {ls.qsort Name.lt}"
 
-run_meta report ``Kwon1002.CorFinal.principal_cauchy_law_F
-run_meta report ``Kwon1002.Master.erdos1002Conclusion_of_section7
-run_meta report ``Kwon1002.CauchyJoin.principal_cauchy_law_J
-run_meta report ``Kwon1002.CauchyJoin.erdos1002Conclusion_of_section7_J
-run_meta report ``Kwon1002.CauchyJoin.erdos1002Conclusion_final
 run_meta report ``Kwon1002.TailTransferCauchy.principal_cauchy_law_T
 run_meta report ``Kwon1002.TailTransferCauchy.erdos1002Conclusion_of_prop64_T
 run_meta report ``Kwon1002.TailTransferCauchy.erdos1002Conclusion_final_T
@@ -47,3 +42,5 @@ run_meta report ``Kwon1002.Prop64.trunc_poly_L2_small
 run_meta report ``Kwon1002.Prop64.prop_6_4_bounded_remainder_weak_law
 run_meta report ``Kwon1002.ProofComplete.erdos1002Conclusion
 run_meta report ``Kwon1002.ProofComplete.erdos1002Official
+run_meta report ``Kwon1002.FormalConjectures.erdos_1002
+run_meta report ``Kwon1002.FormalConjectures.erdos_1002_cauchy

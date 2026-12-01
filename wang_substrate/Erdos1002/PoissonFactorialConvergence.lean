@@ -3,11 +3,12 @@ Copyright (c) 2026 Shouqiao Wang. All rights reserved.
 Released under the MIT License.
 Author: Shouqiao Wang.
 
-Vendored VERBATIM (this header excepted) from
+Vendored from
   https://github.com/ShouqiaoW/erdos  @ d28713ac8245ca86a686b8c67370a8d19d81b242
   original path: 1002/lean/Erdos1002/PoissonFactorialConvergence.lean
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
-Not our work; see wang_substrate/PROVENANCE.md.
+Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
+see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
 import Erdos1002.FactorialMoments
 import Mathlib.MeasureTheory.Measure.Portmanteau

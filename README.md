@@ -47,6 +47,10 @@ project's own gates re-run, the whole environment replayed through
 passed every stage and all 131 oleans were byte-identical. Logs and
 method are in [verification/](verification/README.md).
 
+That reverification was run on the Lean v4.27.0 tree at commit `a3a10db`.
+It predates the port to Lean v4.35.0 and the removal of unused files, and
+has not been repeated on the current tree.
+
 ## Scope and provenance
 
 - Sangyoon Kwon's mathematical manuscript remains his separately submitted, sole-authored work.
@@ -64,20 +68,18 @@ Repository collaborators may commit and push directly to `main`; pull requests a
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-## Verification snapshot (2026-08-25)
+## Verification snapshot (2026-12-01)
 
-The Lean development builds against Lean v4.27.0 and mathlib pinned in
+The Lean development builds against Lean v4.35.0 and mathlib pinned in
 `lake-manifest.json`.
 
-**2,583 theorems, 2,406 of them axiom-clean**, under the discipline this
-project enforces in CI: axioms exactly `propext`, `Classical.choice`,
-`Quot.sound`, with no `sorry` in any completed result, no `native_decide`,
-and no custom axioms anywhere, including the vendored infrastructure. This
-measurement reports **zero** theorems on a non-standard axiom.
-Seventy-five declarations still carry a placeholder; none of them lies in
-the dependency closure of the main theorem, and they are exploratory or
-superseded statements kept for the record. Every figure here is
-reproducible by running `lake env lean scripts/sweep.lean`.
+**2,293 theorems, all of them axiom-clean**: every one depends on exactly
+`propext`, `Classical.choice` and `Quot.sound`. No declaration in
+`Kwon1002` or in the vendored `Erdos1002` uses `sorry`, and none is a
+custom axiom. The exploratory and superseded statements that earlier
+snapshots kept as placeholders have been removed, together with the files
+the main theorem never used. Every figure here is reproducible by running
+`lake env lean scripts/sweep.lean`.
 
 **The large-deviation input is closed.** Display (16) is proved
 (`Kwon1002/LDDeviation.lean`, `continuant_large_deviation`): for all
