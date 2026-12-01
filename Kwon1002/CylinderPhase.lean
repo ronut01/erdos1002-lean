@@ -1,4 +1,8 @@
-import Kwon1002.GaussEstimates
+module
+
+public import Kwon1002.GaussEstimates
+
+@[expose] public section
 
 /-!
 # L34, Lemma 3.4, converse half (display (23))

@@ -1,4 +1,8 @@
-import Kwon1002.Section4
+module
+
+public import Kwon1002.Section4
+
+@[expose] public section
 
 /-!
 # §4, the exact-arithmetic heart: window characters and monomial frequencies

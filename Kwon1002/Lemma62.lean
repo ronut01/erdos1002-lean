@@ -1,9 +1,13 @@
-import Kwon1002.Section6Skeleton
-import Kwon1002.NatExtMeasure
-import Kwon1002.NatExtInvariance
-import Kwon1002.NatExtMixing
-import Kwon1002.CylinderCharDense
-import Kwon1002.CharacterReduction
+module
+
+public import Kwon1002.Section6Skeleton
+public import Kwon1002.NatExtMeasure
+public import Kwon1002.NatExtInvariance
+public import Kwon1002.NatExtMixing
+public import Kwon1002.CylinderCharDense
+public import Kwon1002.CharacterReduction
+
+@[expose] public section
 
 /-!
 # Scratch, §6 of v5: the fibre matrices, the character cocycle, and (50)

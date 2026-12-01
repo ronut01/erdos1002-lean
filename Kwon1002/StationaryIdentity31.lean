@@ -1,5 +1,9 @@
-import Kwon1002.CarryGraph
-import Kwon1002.V5Identity31
+module
+
+public import Kwon1002.CarryGraph
+public import Kwon1002.V5Identity31
+
+@[expose] public section
 
 /-!
 # Identity (31) on the stationary Gauss--torus cocycle

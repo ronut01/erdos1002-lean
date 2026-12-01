@@ -1,4 +1,8 @@
-import Kwon1002.P42Later
+module
+
+public import Kwon1002.P42Later
+
+@[expose] public section
 
 /-!
 # P42Super: the super-resonance branch of case 3 of Proposition 4.2

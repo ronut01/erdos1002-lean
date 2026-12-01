@@ -1,6 +1,10 @@
-import Kwon1002.GaussBasics
-import Erdos1002.GaussDigitQuasiBernoulli
-import Erdos1002.GaussLebesgueTransfer
+module
+
+public import Kwon1002.GaussBasics
+public import Erdos1002.GaussDigitQuasiBernoulli
+public import Erdos1002.GaussLebesgueTransfer
+
+@[expose] public section
 
 /-!
 # §3, Lemma 3.1(ii), unconditional form, display (15)

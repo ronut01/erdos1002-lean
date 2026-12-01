@@ -1,6 +1,10 @@
-import Kwon1002.TupleInputs
-import Kwon1002.DigitLocalLaw
-import Kwon1002.SmallJumps
+module
+
+public import Kwon1002.TupleInputs
+public import Kwon1002.DigitLocalLaw
+public import Kwon1002.SmallJumps
+
+@[expose] public section
 
 /-!
 # The Gauss-Kuzmin normalisation of display (35)

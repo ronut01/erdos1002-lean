@@ -1,4 +1,8 @@
-import Kwon1002.Reciprocity
+module
+
+public import Kwon1002.Reciprocity
+
+@[expose] public section
 
 /-!
 # Finite unions of intervals, and the uniform jump count of the mark section

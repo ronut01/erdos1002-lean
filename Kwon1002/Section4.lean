@@ -1,8 +1,12 @@
-import Kwon1002.GaussEstimates
-import Kwon1002.Marks
-import Kwon1002.Reciprocity
-import Erdos1002.GaussDynamics
-import Erdos1002.GaussMeasure
+module
+
+public import Kwon1002.GaussEstimates
+public import Kwon1002.Marks
+public import Kwon1002.Reciprocity
+public import Erdos1002.GaussDynamics
+public import Erdos1002.GaussMeasure
+
+@[expose] public section
 
 /-!
 # §4, Marked factorization and resonances (Kwon, Props 4.1 and 4.2)

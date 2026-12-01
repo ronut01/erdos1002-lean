@@ -1,5 +1,9 @@
-import Kwon1002.DigitLaw
-import Mathlib.Dynamics.Ergodic.Ergodic
+module
+
+public import Kwon1002.DigitLaw
+public import Mathlib.Dynamics.Ergodic.Ergodic
+
+@[expose] public section
 
 /-!
 # Ergodicity of the Gauss-torus cocycle, recurrence to the reset set, and

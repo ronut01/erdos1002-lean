@@ -1,8 +1,12 @@
-import Kwon1002.Prop64FullState
-import Kwon1002.Prop64Carry
-import Kwon1002.Prop64SquaredError
-import Kwon1002.Section6Continuity
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.Prop64FullState
+public import Kwon1002.Prop64Carry
+public import Kwon1002.Prop64SquaredError
+public import Kwon1002.Section6Continuity
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 open MeasureTheory Set Filter Metric
 open scoped BigOperators Topology ENNReal BoundedContinuousFunction
@@ -15,10 +19,10 @@ open Prop64
 
 local instance propDecidable (P : Prop) : Decidable P := Classical.propDecidable P
 
-private def xIndex (R : ℕ) (t : Fin R) : Fin (2 * R + 1) :=
+def xIndex (R : ℕ) (t : Fin R) : Fin (2 * R + 1) :=
   ⟨t, by omega⟩
 
-private def thetaIndex (R : ℕ) (t : Fin R) : Fin (2 * R + 2) :=
+def thetaIndex (R : ℕ) (t : Fin R) : Fin (2 * R + 2) :=
   ⟨t + 1, by omega⟩
 
 private lemma wX_index (R : ℕ) (w : WindowSpace R) (t : Fin R) :

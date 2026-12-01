@@ -1,4 +1,8 @@
-import Kwon1002.TupleFinal
+module
+
+public import Kwon1002.TupleFinal
+
+@[expose] public section
 
 /-!
 # Scratch (agent `tuples`), the level count of (39) and a per-level (35)

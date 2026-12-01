@@ -1,6 +1,10 @@
-import Kwon1002.GaussEstimates
-import Erdos1002.GaussCylinderContraction
-import Erdos1002.GaussPrefixCylinderPartition
+module
+
+public import Kwon1002.GaussEstimates
+public import Erdos1002.GaussCylinderContraction
+public import Erdos1002.GaussPrefixCylinderPartition
+
+@[expose] public section
 
 /-!
 # L33 scratch: Lemma 3.3 (shrinking anti-concentration)

@@ -1,6 +1,10 @@
-import Kwon1002.Assembly5
-import Kwon1002.LevyExponent
-import Erdos1002.ContinuousCompoundPoisson
+module
+
+public import Kwon1002.Assembly5
+public import Kwon1002.LevyExponent
+public import Erdos1002.ContinuousCompoundPoisson
+
+@[expose] public section
 
 /-!
 # Scratch (agent `poisson`), the Proposition 5.1 route

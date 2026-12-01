@@ -1,4 +1,8 @@
-import Kwon1002.Section5Join
+module
+
+public import Kwon1002.Section5Join
+
+@[expose] public section
 
 /-!
 # The multi-set (per-level) tuple factorization

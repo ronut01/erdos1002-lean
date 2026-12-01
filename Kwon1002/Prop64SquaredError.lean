@@ -1,4 +1,8 @@
-import Kwon1002.Prop64
+module
+
+public import Kwon1002.Prop64
+
+@[expose] public section
 
 /-!
 # The display-(56) squared-error specialization

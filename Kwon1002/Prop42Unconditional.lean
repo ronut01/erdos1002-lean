@@ -1,4 +1,8 @@
-import Kwon1002.P42Super
+module
+
+public import Kwon1002.P42Super
+
+@[expose] public section
 
 /-!
 # Proposition 4.2, assembled above the modules that discharge its cases

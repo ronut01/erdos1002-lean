@@ -1,4 +1,8 @@
-import Kwon1002.Prop42
+module
+
+public import Kwon1002.Prop42
+
+@[expose] public section
 
 /-!
 # MonomialCore, the monomial core of Proposition 4.2

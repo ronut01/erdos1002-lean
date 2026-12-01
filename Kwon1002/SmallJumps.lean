@@ -1,5 +1,9 @@
-import Kwon1002.PoissonLimit
-import Kwon1002.GaussEstimates
+module
+
+public import Kwon1002.PoissonLimit
+public import Kwon1002.GaussEstimates
+
+@[expose] public section
 
 /-!
 # L52, Lemma 5.2 (small jumps), display (41)

@@ -1,7 +1,11 @@
-import Kwon1002.Prop64SpecialTransfers
-import Kwon1002.Prop64Carry
-import Kwon1002.Prop64SquaredError
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.Prop64SpecialTransfers
+public import Kwon1002.Prop64Carry
+public import Kwon1002.Prop64SquaredError
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 /-!
 # Proposition 6.4, with all manuscript inputs discharged

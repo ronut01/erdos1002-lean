@@ -1,9 +1,13 @@
-import Kwon1002.NatExtMixing
-import Kwon1002.LDObservable
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Dist
+module
+
+public import Kwon1002.NatExtMixing
+public import Kwon1002.LDObservable
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Dist
+
+@[expose] public section
 
 /-!
 # Large deviations, stage A5: covariance decay and block second moments

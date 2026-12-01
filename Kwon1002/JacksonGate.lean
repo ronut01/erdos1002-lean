@@ -1,4 +1,8 @@
-import Kwon1002.TupleFinal
+module
+
+public import Kwon1002.TupleFinal
+
+@[expose] public section
 
 /-!
 # The Jackson gate of `goodSet_mark_factorization`, and the sorting bijection

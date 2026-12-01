@@ -1,4 +1,8 @@
-import Kwon1002.Statement
+module
+
+public import Kwon1002.Statement
+
+@[expose] public section
 
 /-!
 # Gauss-map foundations for §2

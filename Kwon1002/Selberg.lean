@@ -1,4 +1,8 @@
-import Kwon1002.Fejer
+module
+
+public import Kwon1002.Fejer
+
+@[expose] public section
 
 /-!
 # One-sided trigonometric approximants: a majorant/minorant pair

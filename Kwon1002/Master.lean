@@ -1,7 +1,11 @@
-import Kwon1002.PoissonLimit
-import Kwon1002.Prop64Final
-import Kwon1002.CorFinal
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Kwon1002.PoissonLimit
+public import Kwon1002.Prop64Final
+public import Kwon1002.CorFinal
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # §7: stopping, centering, and the master assembly

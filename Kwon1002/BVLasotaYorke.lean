@@ -28,10 +28,14 @@ Mathlib has *no* algebraic lemmas for `eVariationOn` (no subadditivity in
 the function argument, no product rule, no quantitative Lipschitz bound);
 Part 1 below supplies them.
 -/
-import Erdos1002.GaussTransferContraction
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Erdos1002.GaussTransferContraction
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped ENNReal NNReal Topology BigOperators

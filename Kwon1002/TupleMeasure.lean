@@ -1,5 +1,9 @@
-import Kwon1002.Discharge
-import Kwon1002.DigitTail
+module
+
+public import Kwon1002.Discharge
+public import Kwon1002.DigitTail
+
+@[expose] public section
 
 /-!
 # Scratch (agent `tuples`), displays (39)-(40): `LevyExponent.tuple_measure_convergence`

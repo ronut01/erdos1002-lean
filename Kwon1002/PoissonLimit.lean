@@ -1,4 +1,8 @@
-import Kwon1002.Marks
+module
+
+public import Kwon1002.Marks
+
+@[expose] public section
 
 /-!
 # §5, the Poisson limit and the principal Cauchy law

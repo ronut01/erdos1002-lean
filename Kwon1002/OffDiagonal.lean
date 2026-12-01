@@ -1,4 +1,8 @@
-import Kwon1002.L2Estimate
+module
+
+public import Kwon1002.L2Estimate
+
+@[expose] public section
 
 /-!
 # OffDiagonal, the off-diagonal input of Lemma 5.2

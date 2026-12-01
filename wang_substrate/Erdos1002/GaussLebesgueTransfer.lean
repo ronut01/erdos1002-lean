@@ -10,9 +10,13 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.GaussDynamics
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import Erdos1002.GaussDynamics
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+
+@[expose] public section
 
 /-!
 # Transfer between Gauss and Lebesgue measure

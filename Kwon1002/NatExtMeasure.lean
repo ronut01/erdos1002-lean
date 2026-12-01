@@ -1,4 +1,8 @@
-import Kwon1002.Section4
+module
+
+public import Kwon1002.Section4
+
+@[expose] public section
 
 /-!
 # Layer 0 of the natural extension: the base measure `ν̂` and `μ̂₀ = ν̂ ⊗ m_{T²}`

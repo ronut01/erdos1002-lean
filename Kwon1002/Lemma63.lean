@@ -1,10 +1,14 @@
-import Kwon1002.Section6Skeleton
-import Kwon1002.TupleInputs
-import Kwon1002.P42Cases
-import Kwon1002.V5Identity31
-import Kwon1002.V5Lemma33
-import Kwon1002.DigitTail
-import Kwon1002.AntiConcentration
+module
+
+public import Kwon1002.Section6Skeleton
+public import Kwon1002.TupleInputs
+public import Kwon1002.P42Cases
+public import Kwon1002.V5Identity31
+public import Kwon1002.V5Lemma33
+public import Kwon1002.DigitTail
+public import Kwon1002.AntiConcentration
+
+@[expose] public section
 
 /-!
 # Lemma 6.3 of manuscript version 5: the selection step, and a defect in its

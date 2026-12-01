@@ -20,8 +20,12 @@ replacement costs `δ`, so `δ := ρ^{M/2}/2` balances them and yields BV
 mixing at the rate `√(527/540)`, a genuine spectral gap, with the
 constant depending on the BV norm exactly as Kwon's (17) says.
 -/
-import Kwon1002.TransferIdentity
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Kwon1002.TransferIdentity
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal

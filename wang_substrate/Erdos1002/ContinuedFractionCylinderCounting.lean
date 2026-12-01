@@ -9,8 +9,12 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.GaussPrefixCylinderPartition
-import Erdos1002.OscillatoryIntervalSum
+module
+
+public import Erdos1002.GaussPrefixCylinderPartition
+public import Erdos1002.OscillatoryIntervalSum
+
+@[expose] public section
 
 /-!
 # Counting finite continued-fraction cylinders by their terminal denominator

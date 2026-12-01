@@ -10,10 +10,14 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.CompoundPoisson
-import Erdos1002.ProbabilityFoundations
-import Mathlib.MeasureTheory.Group.Convolution
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+module
+
+public import Erdos1002.CompoundPoisson
+public import Erdos1002.ProbabilityFoundations
+public import Mathlib.MeasureTheory.Group.Convolution
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+
+@[expose] public section
 
 /-!
 # Compound Poisson laws with an arbitrary real jump distribution

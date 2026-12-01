@@ -1,15 +1,19 @@
-import Kwon1002.Section6Skeleton
-import Kwon1002.Prop64Variance
-import Kwon1002.WindowLaws
-import Kwon1002.WindowMarginal
-import Kwon1002.DigitLaw
-import Kwon1002.CarryGraph
-import Kwon1002.StationaryIdentity31
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.Section6Skeleton
+public import Kwon1002.Prop64Variance
+public import Kwon1002.WindowLaws
+public import Kwon1002.WindowMarginal
+public import Kwon1002.DigitLaw
+public import Kwon1002.CarryGraph
+public import Kwon1002.StationaryIdentity31
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 /-!
 # Proposition 6.4 support
@@ -1123,7 +1127,7 @@ abbrev QWindow (R : ℕ) :=
 def DenseElt.qeval (G : DenseElt R) (w : QWindow R) : ℂ :=
   ∑ l : Fin G.len, G.D l w.1 * G.g l w.2.1 * UnitAddTorus.mFourier (G.c l) w.2.2
 
-private def DenseElt.zero (R : ℕ) : DenseElt R where
+def DenseElt.zero (R : ℕ) : DenseElt R where
   len := 0
   D := Fin.elim0
   Dwords := Fin.elim0
@@ -1132,7 +1136,7 @@ private def DenseElt.zero (R : ℕ) : DenseElt R where
   g_continuous := by intro l; exact Fin.elim0 l
   c := Fin.elim0
 
-private def DenseElt.add (G H : DenseElt R) : DenseElt R where
+def DenseElt.add (G H : DenseElt R) : DenseElt R where
   len := G.len + H.len
   D := Fin.addCases G.D H.D
   Dwords := Fin.addCases G.Dwords H.Dwords
@@ -1149,7 +1153,7 @@ private def DenseElt.add (G H : DenseElt R) : DenseElt R where
     | right l => simpa using H.g_continuous l
   c := Fin.addCases G.c H.c
 
-private def DenseElt.mul (G H : DenseElt R) : DenseElt R where
+def DenseElt.mul (G H : DenseElt R) : DenseElt R where
   len := G.len * H.len
   D l w := G.D (finProdFinEquiv.symm l).1 w * H.D (finProdFinEquiv.symm l).2 w
   Dwords l := G.Dwords (finProdFinEquiv.symm l).1 ∩ H.Dwords (finProdFinEquiv.symm l).2
@@ -1165,7 +1169,7 @@ private def DenseElt.mul (G H : DenseElt R) : DenseElt R where
       (H.g_continuous (finProdFinEquiv.symm l).2)
   c l t := G.c (finProdFinEquiv.symm l).1 t + H.c (finProdFinEquiv.symm l).2 t
 
-private def DenseElt.star (G : DenseElt R) : DenseElt R where
+def DenseElt.star (G : DenseElt R) : DenseElt R where
   len := G.len
   D l w := (starRingEnd ℂ) (G.D l w)
   Dwords := G.Dwords
@@ -1214,7 +1218,7 @@ private theorem qeval_star (G : DenseElt R) (w : QWindow R) :
   rw [map_mul, map_mul]
   rw [show (fun t => -G.c l t) = -G.c l by rfl, UnitAddTorus.mFourier_neg]
 
-private theorem continuous_qeval (G : DenseElt R) : Continuous G.qeval := by
+theorem continuous_qeval (G : DenseElt R) : Continuous G.qeval := by
   unfold DenseElt.qeval
   refine continuous_finset_sum _ fun l _ =>
     ((continuous_of_discreteTopology.comp continuous_fst).mul
@@ -1231,7 +1235,7 @@ private theorem fst_mem_digitWords {K : Set (QWindow R)} (hK : IsCompact K)
   rw [digitWords, Set.Finite.mem_toFinset]
   exact mem_image_of_mem Prod.fst hw
 
-private def DenseElt.ofContinuousOnK (K : Set (QWindow R)) (hK : IsCompact K)
+def DenseElt.ofContinuousOnK (K : Set (QWindow R)) (hK : IsCompact K)
     (g : (Fin (2 * R + 1) → ℝ) → ℂ) (hg : Continuous g) : DenseElt R where
   len := 1
   D _ w := if w ∈ digitWords K hK then 1 else 0
@@ -1253,7 +1257,7 @@ private theorem qeval_ofContinuousOnK (K : Set (QWindow R)) (hK : IsCompact K)
   rw [show (fun _ : Fin (2 * R + 2) => (0 : ℤ)) = 0 by rfl,
     UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
 
-private def DenseElt.monomialOnK (K : Set (QWindow R)) (hK : IsCompact K)
+def DenseElt.monomialOnK (K : Set (QWindow R)) (hK : IsCompact K)
     (g : (Fin (2 * R + 1) → ℝ) → ℂ) (hg : Continuous g)
     (c : Fin (2 * R + 2) → ℤ) : DenseElt R where
   len := 1
@@ -1274,7 +1278,7 @@ private theorem qeval_monomialOnK (K : Set (QWindow R)) (hK : IsCompact K)
   rw [Fin.sum_univ_one]
   simp [DenseElt.monomialOnK, fst_mem_digitWords hK hw]
 
-private def DenseElt.digitIndicator (a : Fin (2 * R + 1) → ℕ) : DenseElt R where
+def DenseElt.digitIndicator (a : Fin (2 * R + 1) → ℕ) : DenseElt R where
   len := 1
   D _ w := if w = a then 1 else 0
   Dwords _ := {a}
@@ -1292,7 +1296,7 @@ private theorem qeval_digitIndicator (a : Fin (2 * R + 1) → ℕ) (w : QWindow 
   rw [show (fun _ : Fin (2 * R + 2) => (0 : ℤ)) = 0 by rfl,
     UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
 
-private def restrictQEval {K : Set (QWindow R)} (G : DenseElt R) : C(K, ℂ) :=
+def restrictQEval {K : Set (QWindow R)} (G : DenseElt R) : C(K, ℂ) :=
   ⟨fun w => G.qeval w.1, (continuous_qeval G).comp continuous_subtype_val⟩
 
 /-- Every digit amplitude vanishes away from the finite digit projection of `K`. -/

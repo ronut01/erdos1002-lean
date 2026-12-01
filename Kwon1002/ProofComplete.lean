@@ -1,6 +1,10 @@
-import Kwon1002.Prop64Final
-import Kwon1002.TailTransferCauchy
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.Prop64Final
+public import Kwon1002.TailTransferCauchy
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 /-!
 # Completion of Kwon's Theorem 1.1

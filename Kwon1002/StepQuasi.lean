@@ -1,5 +1,9 @@
-import Kwon1002.PatternSum
-import Kwon1002.SymbolLimit
+module
+
+public import Kwon1002.PatternSum
+public import Kwon1002.SymbolLimit
+
+@[expose] public section
 
 /-!
 # Quasi-independence on the **random** bulk at a cell pattern

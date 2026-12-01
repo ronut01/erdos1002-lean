@@ -1,8 +1,12 @@
-import Kwon1002.FourierPairs
-import Kwon1002.LevyExponent
-import Kwon1002.TupleCount
-import Kwon1002.CharacterReduction
-import Kwon1002.TransferIdentity
+module
+
+public import Kwon1002.FourierPairs
+public import Kwon1002.LevyExponent
+public import Kwon1002.TupleCount
+public import Kwon1002.CharacterReduction
+public import Kwon1002.TransferIdentity
+
+@[expose] public section
 
 /-!
 # Discharge: canonical statements, now unconditional

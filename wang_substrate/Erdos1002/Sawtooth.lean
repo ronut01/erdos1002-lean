@@ -10,10 +10,14 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.Statement
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import Erdos1002.Statement
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # The sawtooth and Bernoulli mark in Erdős Problem 1002

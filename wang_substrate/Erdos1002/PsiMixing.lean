@@ -10,11 +10,15 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # From event ψ-mixing to covariance bounds

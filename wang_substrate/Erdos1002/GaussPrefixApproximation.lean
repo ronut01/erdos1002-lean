@@ -9,7 +9,11 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.GaussLebesgueTransfer
+module
+
+public import Erdos1002.GaussLebesgueTransfer
+
+@[expose] public section
 
 /-!
 # Oscillation of the Lebesgue-to-Gauss transfer weight

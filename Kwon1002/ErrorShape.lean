@@ -1,4 +1,8 @@
-import Kwon1002.Prop41
+module
+
+public import Kwon1002.Prop41
+
+@[expose] public section
 
 /-!
 # Scratch (`errshape`): the body of §4, display (30)

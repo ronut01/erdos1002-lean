@@ -9,7 +9,11 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.GaussCylinderContraction
+module
+
+public import Erdos1002.GaussCylinderContraction
+
+@[expose] public section
 
 /-!
 # Measurable partitions by finite Gauss prefixes

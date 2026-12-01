@@ -1,8 +1,12 @@
-import Kwon1002.TupleMeasure
-import Kwon1002.OffDiagonal
-import Kwon1002.PoissonRoute
-import Kwon1002.CompoundCauchy
-import Kwon1002.StoppingWindow
+module
+
+public import Kwon1002.TupleMeasure
+public import Kwon1002.OffDiagonal
+public import Kwon1002.PoissonRoute
+public import Kwon1002.CompoundCauchy
+public import Kwon1002.StoppingWindow
+
+@[expose] public section
 
 /-!
 # Scratch (agent `five`), the three §5 bottlenecks, reduced

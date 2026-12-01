@@ -1,9 +1,13 @@
-import Kwon1002.Bridge
-import Kwon1002.Prop42
-import Kwon1002.Prop41Canon
-import Kwon1002.CharacterReduction
-import Kwon1002.CylinderPhase
-import Kwon1002.Display22
+module
+
+public import Kwon1002.Bridge
+public import Kwon1002.Prop42
+public import Kwon1002.Prop41Canon
+public import Kwon1002.CharacterReduction
+public import Kwon1002.CylinderPhase
+public import Kwon1002.Display22
+
+@[expose] public section
 
 /-!
 # Scratch (`errorshape`): the three §4-body inputs of `Kwon1002/ErrorShape.lean`

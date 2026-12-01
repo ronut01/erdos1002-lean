@@ -9,8 +9,12 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 /-!
 # Oscillatory interval and cylinder-sum bounds

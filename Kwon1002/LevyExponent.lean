@@ -1,6 +1,10 @@
-import Kwon1002.CauchyLaw
-import Kwon1002.FourierPairs
-import Erdos1002.FactorialEventExpansion
+module
+
+public import Kwon1002.CauchyLaw
+public import Kwon1002.FourierPairs
+public import Erdos1002.FactorialEventExpansion
+
+@[expose] public section
 
 /-!
 # Scratch (agent `levy`), the Lévy exponent and the factorial moments

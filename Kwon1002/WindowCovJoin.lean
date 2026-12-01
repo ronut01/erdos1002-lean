@@ -1,5 +1,9 @@
-import Kwon1002.CorFinal
-import Kwon1002.WindowCovariance
+module
+
+public import Kwon1002.CorFinal
+public import Kwon1002.WindowCovariance
+
+@[expose] public section
 
 /-!
 # The join: the covariance-currency bridge, read at the canonical residual

@@ -10,8 +10,12 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.GaussRareDigitQuantitative
-import Erdos1002.GaussPrefixCylinderPartition
+module
+
+public import Erdos1002.GaussRareDigitQuantitative
+public import Erdos1002.GaussPrefixCylinderPartition
+
+@[expose] public section
 
 /-!
 # Exact continued-fraction approximation coordinates and digit replacement

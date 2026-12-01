@@ -1,6 +1,10 @@
-import Kwon1002.TransferIdentity
-import Kwon1002.MixingBV
-import Kwon1002.LDObservable
+module
+
+public import Kwon1002.TransferIdentity
+public import Kwon1002.MixingBV
+public import Kwon1002.LDObservable
+
+@[expose] public section
 
 /-!
 # Large deviations, stage A4: relative decoupling of digit past and orbit future

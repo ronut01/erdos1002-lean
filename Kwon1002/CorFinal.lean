@@ -1,5 +1,9 @@
-import Kwon1002.Finale
-import Kwon1002.FiveFinal
+module
+
+public import Kwon1002.Finale
+public import Kwon1002.FiveFinal
+
+@[expose] public section
 
 /-!
 # Scratch (agent `finale-F`), the two §5 endpoints, on a two-element debt

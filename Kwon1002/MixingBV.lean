@@ -51,8 +51,12 @@ in `TransferIdentity` §13 / `BVMixing` §6.  All four are discharged:
       substrate's cylinder recursion (`mem_halfOpen_iff`), which exists
       nowhere in `wang_substrate/`.
 -/
-import Kwon1002.Prop41
-import Kwon1002.BVMixing
+module
+
+public import Kwon1002.Prop41
+public import Kwon1002.BVMixing
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped BigOperators Topology ENNReal NNReal

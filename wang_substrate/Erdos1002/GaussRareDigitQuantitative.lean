@@ -9,7 +9,11 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.GaussRareDigitWindow
+module
+
+public import Erdos1002.GaussRareDigitWindow
+
+@[expose] public section
 
 /-!
 # Quantitative Gauss rare-digit windows

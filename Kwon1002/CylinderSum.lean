@@ -1,4 +1,8 @@
-import Kwon1002.NonzeroMode
+module
+
+public import Kwon1002.NonzeroMode
+
+@[expose] public section
 
 /-!
 # CylinderSum: the cylinder-summation glue of the nonzero-mode cases of 4.2

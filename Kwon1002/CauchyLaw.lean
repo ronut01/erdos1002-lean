@@ -1,8 +1,12 @@
-import Kwon1002.PoissonLimit
-import Kwon1002.SmallJumps
-import Erdos1002.LevyContinuity
-import Erdos1002.ContinuousCompoundPoisson
-import Erdos1002.PoissonFactorialConvergence
+module
+
+public import Kwon1002.PoissonLimit
+public import Kwon1002.SmallJumps
+public import Erdos1002.LevyContinuity
+public import Erdos1002.ContinuousCompoundPoisson
+public import Erdos1002.PoissonFactorialConvergence
+
+@[expose] public section
 
 /-!
 # C53, Corollary 5.3 (principal Cauchy law): decomposition

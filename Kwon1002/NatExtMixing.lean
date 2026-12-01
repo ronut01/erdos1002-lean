@@ -1,5 +1,9 @@
-import Kwon1002.NatExtInvariance
-import Erdos1002.GaussTransferCorrelation
+module
+
+public import Kwon1002.NatExtInvariance
+public import Erdos1002.GaussTransferCorrelation
+
+@[expose] public section
 
 /-!
 # The two-sided mixing reduction: `natExt_zero_mode_mixing`

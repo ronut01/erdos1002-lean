@@ -1,8 +1,12 @@
-import Kwon1002.P42Cases
-import Kwon1002.Prop41Final
-import Kwon1002.NatExtMixing
-import Kwon1002.CharacterReduction
-import Kwon1002.CylinderPhase
+module
+
+public import Kwon1002.P42Cases
+public import Kwon1002.Prop41Final
+public import Kwon1002.NatExtMixing
+public import Kwon1002.CharacterReduction
+public import Kwon1002.CylinderPhase
+
+@[expose] public section
 
 /-!
 # PhaseBounds, scratch file (agent `monocore`)

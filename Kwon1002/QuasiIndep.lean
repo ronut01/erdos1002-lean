@@ -1,4 +1,8 @@
-import Kwon1002.StepQuasi
+module
+
+public import Kwon1002.StepQuasi
+
+@[expose] public section
 
 /-!
 # The multilinear expansion of a step symbol

@@ -10,9 +10,13 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.GaussApproximationCoordinate
-import Erdos1002.RareEventMixing
-import Erdos1002.FactorialEventExpansion
+module
+
+public import Erdos1002.GaussApproximationCoordinate
+public import Erdos1002.RareEventMixing
+public import Erdos1002.FactorialEventExpansion
+
+@[expose] public section
 
 /-!
 # Factorial-tuple replacement for Gauss approximation coordinates

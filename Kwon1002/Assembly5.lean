@@ -1,4 +1,8 @@
-import Kwon1002.CauchyLaw
+module
+
+public import Kwon1002.CauchyLaw
+
+@[expose] public section
 
 /-!
 # Assembly5, Corollary 5.3 (principal Cauchy law), display (43)

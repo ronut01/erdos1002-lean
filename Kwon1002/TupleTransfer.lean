@@ -1,5 +1,9 @@
-import Kwon1002.MultiLevel
-import Kwon1002.Section5Intervals
+module
+
+public import Kwon1002.MultiLevel
+public import Kwon1002.Section5Intervals
+
+@[expose] public section
 
 /-!
 # Residual 2a, from the multi-set transfer

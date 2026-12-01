@@ -1,4 +1,8 @@
-import Kwon1002.Section5Join
+module
+
+public import Kwon1002.Section5Join
+
+@[expose] public section
 
 /-!
 # Display (35) on the interval class

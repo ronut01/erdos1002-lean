@@ -1,6 +1,10 @@
-import Kwon1002.Assembly5
-import Kwon1002.FourierPairs
-import Kwon1002.LevyExponent
+module
+
+public import Kwon1002.Assembly5
+public import Kwon1002.FourierPairs
+public import Kwon1002.LevyExponent
+
+@[expose] public section
 
 /-!
 # Scratch (agent `cpcauchy`), `Assembly5.compound_tendsto_cauchy`

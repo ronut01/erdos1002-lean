@@ -1,5 +1,9 @@
-import Kwon1002.Master
-import Kwon1002.StoppingWindow
+module
+
+public import Kwon1002.Master
+public import Kwon1002.StoppingWindow
+
+@[expose] public section
 
 /-!
 # §7, the index-set bridge: `τ_n = m_n + O(H)`, and `Section7EndTerms` closed

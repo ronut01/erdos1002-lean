@@ -10,7 +10,11 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.FiniteFacts
+module
+
+public import Erdos1002.FiniteFacts
+
+@[expose] public section
 
 /-!
 # Probability foundations for Erdős Problem 1002

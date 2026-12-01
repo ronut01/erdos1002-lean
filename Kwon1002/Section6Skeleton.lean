@@ -1,5 +1,9 @@
-import Kwon1002.Section4
-import Kwon1002.Lemma61
+module
+
+public import Kwon1002.Section4
+public import Kwon1002.Lemma61
+
+@[expose] public section
 
 /-!
 # §6 of v5, the carry graph and the bounded remainder: skeleton

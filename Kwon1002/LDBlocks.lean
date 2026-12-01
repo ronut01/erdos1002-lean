@@ -1,8 +1,12 @@
-import Kwon1002.LDObservable
-import Kwon1002.LDPsi
-import Kwon1002.LDVariance
-import Kwon1002.LDLyapunov
-import Kwon1002.DigitTail
+module
+
+public import Kwon1002.LDObservable
+public import Kwon1002.LDPsi
+public import Kwon1002.LDVariance
+public import Kwon1002.LDLyapunov
+public import Kwon1002.DigitTail
+
+@[expose] public section
 
 /-!
 # Large deviations, stage B: windowed blocks and the exponential-moment bound

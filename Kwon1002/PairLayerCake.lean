@@ -1,4 +1,8 @@
-import Kwon1002.WindowCovariance
+module
+
+public import Kwon1002.WindowCovariance
+
+@[expose] public section
 
 /-!
 # From tail quasi-independence to decorrelation, at a pair

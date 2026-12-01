@@ -1,4 +1,8 @@
-import Kwon1002.CharacterReduction
+module
+
+public import Kwon1002.CharacterReduction
+
+@[expose] public section
 
 /-!
 # Reconciliation of identity (31) with manuscript version 5

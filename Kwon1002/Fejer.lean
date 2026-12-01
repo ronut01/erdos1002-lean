@@ -1,6 +1,10 @@
-import Kwon1002.Prop4Final
-import Kwon1002.CharacterReduction
-import Kwon1002.IntervalClass
+module
+
+public import Kwon1002.Prop4Final
+public import Kwon1002.CharacterReduction
+public import Kwon1002.IntervalClass
+
+@[expose] public section
 
 /-!
 # The Fejér kernel, and the trigonometric approximation of interval indicators

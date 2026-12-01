@@ -1,4 +1,8 @@
-import Kwon1002.DigitTail
+module
+
+public import Kwon1002.DigitTail
+
+@[expose] public section
 
 /-!
 # The local Gauss digit law

@@ -1,5 +1,9 @@
-import Kwon1002.ProofComplete
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.ProofComplete
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 /-!
 # Erdős Problem 1002 in the Formal Conjectures phrasing

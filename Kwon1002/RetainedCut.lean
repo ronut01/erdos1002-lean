@@ -1,5 +1,9 @@
-import Kwon1002.ZeroMode
-import Kwon1002.P42Cases
+module
+
+public import Kwon1002.ZeroMode
+public import Kwon1002.P42Cases
+
+@[expose] public section
 
 /-!
 # RetainedCut: display (20) ⇒ the retained-cylinder cut, machine-checked

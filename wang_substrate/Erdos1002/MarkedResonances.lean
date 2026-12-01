@@ -10,13 +10,17 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.FactorialMoments
-import Erdos1002.ProbabilityFoundations
-import Erdos1002.Statement
-import Mathlib.Data.Nat.Totient
-import Erdos1002.Resonances
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Erdos1002.Shots
+module
+
+public import Erdos1002.FactorialMoments
+public import Erdos1002.ProbabilityFoundations
+public import Erdos1002.Statement
+public import Mathlib.Data.Nat.Totient
+public import Erdos1002.Resonances
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Erdos1002.Shots
+
+@[expose] public section
 
 /-!
 # Marked resonance coordinates and finite counts

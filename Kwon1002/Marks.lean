@@ -1,6 +1,10 @@
-import Kwon1002.Reciprocity
-import Erdos1002.GaussDynamics
-import Erdos1002.GaussMeasure
+module
+
+public import Kwon1002.Reciprocity
+public import Erdos1002.GaussDynamics
+public import Erdos1002.GaussMeasure
+
+@[expose] public section
 
 /-!
 # The marks and index sets of §§5-7

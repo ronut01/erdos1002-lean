@@ -1,7 +1,11 @@
-import Kwon1002.LDDeviation
-import Kwon1002.LDDisplay20
-import Kwon1002.TupleMeasure
-import Kwon1002.L2Estimate
+module
+
+public import Kwon1002.LDDeviation
+public import Kwon1002.LDDisplay20
+public import Kwon1002.TupleMeasure
+public import Kwon1002.L2Estimate
+
+@[expose] public section
 
 /-!
 # The §7 stopping-time window: `τ_n = m_n + O(H)` off a set of measure `O(e^{−c√L})`

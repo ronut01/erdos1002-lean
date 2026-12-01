@@ -1,5 +1,9 @@
-import Kwon1002.LDObservable
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import Kwon1002.LDObservable
+public import Mathlib.NumberTheory.ZetaValues
+
+@[expose] public section
 
 /-!
 # Large deviations, stage A2: the Lévy constant is the Gauss mean of `−log`

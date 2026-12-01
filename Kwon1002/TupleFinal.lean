@@ -1,6 +1,10 @@
-import Kwon1002.FiveFinal
-import Kwon1002.TupleCount
-import Kwon1002.IntervalClass
+module
+
+public import Kwon1002.FiveFinal
+public import Kwon1002.TupleCount
+public import Kwon1002.IntervalClass
+
+@[expose] public section
 
 /-!
 # Scratch (agent `tuples`), the two `TupleMeasure` inputs and (39)-(40)

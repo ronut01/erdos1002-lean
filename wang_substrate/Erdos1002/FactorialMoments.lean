@@ -9,8 +9,12 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Mathlib
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import Mathlib
+public import Mathlib.Data.Fintype.CardEmbedding
+
+@[expose] public section
 
 /-!
 # Finite factorial-count identities

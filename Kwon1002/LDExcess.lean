@@ -1,5 +1,9 @@
-import Kwon1002.DigitTail
-import Kwon1002.LDObservable
+module
+
+public import Kwon1002.DigitTail
+public import Kwon1002.LDObservable
+
+@[expose] public section
 
 /-!
 # Large deviations, stage A3: the excess-sum tail

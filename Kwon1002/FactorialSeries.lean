@@ -1,4 +1,8 @@
-import Kwon1002.FactorialRoute
+module
+
+public import Kwon1002.FactorialRoute
+
+@[expose] public section
 
 /-!
 # The layer decomposition and the series assembly of the factorial route

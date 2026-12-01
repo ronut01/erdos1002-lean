@@ -1,5 +1,9 @@
-import Kwon1002.P42Cases
-import Kwon1002.LDObservable
+module
+
+public import Kwon1002.P42Cases
+public import Kwon1002.LDObservable
+
+@[expose] public section
 
 /-!
 # Large deviations, stage C: display (16) instantiates display (20)

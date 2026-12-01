@@ -1,6 +1,10 @@
-import Kwon1002.DigitLaw
-import Kwon1002.StationaryIdentity31
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.DigitLaw
+public import Kwon1002.StationaryIdentity31
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped BigOperators Topology ENNReal

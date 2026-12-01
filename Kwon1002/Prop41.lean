@@ -1,6 +1,10 @@
-import Kwon1002.Section4
-import Mathlib.Analysis.BoundedVariation
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Kwon1002.Section4
+public import Mathlib.Analysis.BoundedVariation
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # Scratch: Proposition 4.1 (Marked factorization), display (27)

@@ -1,6 +1,10 @@
-import Kwon1002.DetPairJoin
-import Kwon1002.MultiLevel
-import Kwon1002.MonomialCore
+module
+
+public import Kwon1002.DetPairJoin
+public import Kwon1002.MultiLevel
+public import Kwon1002.MonomialCore
+
+@[expose] public section
 
 /-!
 # The three joins: §5's last open input, closed

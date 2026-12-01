@@ -1,4 +1,8 @@
-import Kwon1002.StoppingWindow
+module
+
+public import Kwon1002.StoppingWindow
+
+@[expose] public section
 
 /-!
 # The window bridge in covariance currency

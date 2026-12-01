@@ -1,4 +1,8 @@
-import Kwon1002.LDMain
+module
+
+public import Kwon1002.LDMain
+
+@[expose] public section
 
 /-!
 # Step 2 of the nonzero-mode chain: the stationary-mean replacement

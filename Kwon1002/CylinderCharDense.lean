@@ -1,11 +1,15 @@
-import Kwon1002.NatExtMeasure
-import Kwon1002.Section6Skeleton
-import Kwon1002.MonomialCore
-import Kwon1002.DigitTail
-import Kwon1002.Prop41
-import Kwon1002.Prop42
-import Kwon1002.AntiConcentration
-import Mathlib.Analysis.Fourier.AddCircle
+module
+
+public import Kwon1002.NatExtMeasure
+public import Kwon1002.Section6Skeleton
+public import Kwon1002.MonomialCore
+public import Kwon1002.DigitTail
+public import Kwon1002.Prop41
+public import Kwon1002.Prop42
+public import Kwon1002.AntiConcentration
+public import Mathlib.Analysis.Fourier.AddCircle
+
+@[expose] public section
 
 /-!
 # Density of Kwon1002.Prop41.cylinder-times-character observables in `L²(μ̂₀)`

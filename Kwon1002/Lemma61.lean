@@ -1,4 +1,8 @@
-import Kwon1002.Section4
+module
+
+public import Kwon1002.Section4
+
+@[expose] public section
 
 /-!
 # Lemma 6.1 of v5: the endpoint-controlled continuant recurrence

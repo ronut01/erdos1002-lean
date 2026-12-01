@@ -1,5 +1,9 @@
-import Kwon1002.TupleTransfer
-import Kwon1002.LayerAssembly
+module
+
+public import Kwon1002.TupleTransfer
+public import Kwon1002.LayerAssembly
+
+@[expose] public section
 
 /-!
 # The one-level intensity at a symbol

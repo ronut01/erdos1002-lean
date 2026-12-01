@@ -1,8 +1,12 @@
-import Kwon1002.Section4
-import Erdos1002.GaussLebesgueTransfer
-import Erdos1002.GaussPrefixCylinderPartition
-import Erdos1002.GaussApproximationCoordinate
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Kwon1002.Section4
+public import Erdos1002.GaussLebesgueTransfer
+public import Erdos1002.GaussPrefixCylinderPartition
+public import Erdos1002.GaussApproximationCoordinate
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # Large deviations for continuants, shared vocabulary (display (16), stage 0)

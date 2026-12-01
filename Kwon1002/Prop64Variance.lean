@@ -1,6 +1,10 @@
-import Kwon1002.Prop42Unconditional
-import Kwon1002.TupleInputs
-import Kwon1002.StoppingWindow
+module
+
+public import Kwon1002.Prop42Unconditional
+public import Kwon1002.TupleInputs
+public import Kwon1002.StoppingWindow
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped BigOperators Topology ENNReal

@@ -1,6 +1,10 @@
-import Kwon1002.LDSpine
-import Kwon1002.LDExcess
-import Kwon1002.LDBlocks
+module
+
+public import Kwon1002.LDSpine
+public import Kwon1002.LDExcess
+public import Kwon1002.LDBlocks
+
+@[expose] public section
 
 /-!
 # Large deviations, stage B′: display (16) assembled

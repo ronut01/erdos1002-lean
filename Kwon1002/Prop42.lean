@@ -1,6 +1,10 @@
-import Kwon1002.Section4
-import Kwon1002.NatExtMeasure
-import Kwon1002.SmallJumps
+module
+
+public import Kwon1002.Section4
+public import Kwon1002.NatExtMeasure
+public import Kwon1002.SmallJumps
+
+@[expose] public section
 
 /-!
 # P42, Proposition 4.2 (two-block factorization), display (34)

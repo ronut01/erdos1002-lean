@@ -1,4 +1,8 @@
-import Kwon1002.GaussBasics
+module
+
+public import Kwon1002.GaussBasics
+
+@[expose] public section
 
 /-!
 # §2, Reciprocity and the principal term (Kwon, Props 2.1-2.2)

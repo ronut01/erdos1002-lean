@@ -1,4 +1,8 @@
-import Kwon1002.AntiConcentration
+module
+
+public import Kwon1002.AntiConcentration
+
+@[expose] public section
 
 /-!
 # Lemma 3.3 and display (21) in the version 5 formulation

@@ -1,4 +1,8 @@
-import Kwon1002.MonomialCore
+module
+
+public import Kwon1002.MonomialCore
+
+@[expose] public section
 
 /-!
 # P42Cases, p42: the three cases of Proposition 4.2, and the constant ledger

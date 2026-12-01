@@ -9,8 +9,12 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.ProbabilityFoundations
-import Mathlib.MeasureTheory.Measure.Stieltjes
+module
+
+public import Erdos1002.ProbabilityFoundations
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+
+@[expose] public section
 
 /-!
 # The Gauss probability measure and one-digit cylinders

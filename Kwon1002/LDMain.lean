@@ -1,7 +1,11 @@
-import Kwon1002.LDDeviation
-import Kwon1002.LDDisplay20
-import Kwon1002.RetainedCut
-import Kwon1002.Lemma63
+module
+
+public import Kwon1002.LDDeviation
+public import Kwon1002.LDDisplay20
+public import Kwon1002.RetainedCut
+public import Kwon1002.Lemma63
+
+@[expose] public section
 
 /-!
 # Large deviations for continuants: display (16), and display (20) proved

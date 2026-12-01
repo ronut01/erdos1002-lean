@@ -1,5 +1,9 @@
-import Kwon1002.CharacterReduction
-import Kwon1002.LDObservable
+module
+
+public import Kwon1002.CharacterReduction
+public import Kwon1002.LDObservable
+
+@[expose] public section
 
 /-!
 # Large deviations, stage A1: the spine `log q_r = Σ (−log x_i) + O(log 2)`

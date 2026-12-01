@@ -1,4 +1,8 @@
-import Kwon1002.Reciprocity
+module
+
+public import Kwon1002.Reciprocity
+
+@[expose] public section
 
 /-!
 # §3, shared vocabulary (the continuant recursion)

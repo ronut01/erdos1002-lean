@@ -1,4 +1,8 @@
-import Kwon1002.CauchyLaw
+module
+
+public import Kwon1002.CauchyLaw
+
+@[expose] public section
 
 /-!
 # FourierPairs, the two classical analytic inputs of `CauchyLaw.lean`

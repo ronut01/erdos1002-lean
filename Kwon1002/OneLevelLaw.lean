@@ -1,6 +1,10 @@
-import Kwon1002.Prop41Unconditional
-import Kwon1002.Prop4Final
-import Kwon1002.DigitLocalLaw
+module
+
+public import Kwon1002.Prop41Unconditional
+public import Kwon1002.Prop4Final
+public import Kwon1002.DigitLocalLaw
+
+@[expose] public section
 
 /-!
 # The one-level joint law of digit and phase

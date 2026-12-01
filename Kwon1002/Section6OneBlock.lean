@@ -1,5 +1,9 @@
-import Kwon1002.P42Super
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.P42Super
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped BigOperators Topology ENNReal NNReal

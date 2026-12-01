@@ -1,5 +1,9 @@
-import Kwon1002.StationaryReplace
-import Kwon1002.PhaseBounds
+module
+
+public import Kwon1002.StationaryReplace
+public import Kwon1002.PhaseBounds
+
+@[expose] public section
 
 /-!
 # The nonzero-mode branch of Proposition 4.1, unconditional

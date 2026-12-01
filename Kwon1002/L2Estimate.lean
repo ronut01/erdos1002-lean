@@ -1,5 +1,9 @@
-import Kwon1002.SmallJumps
-import Kwon1002.DigitTail
+module
+
+public import Kwon1002.SmallJumps
+public import Kwon1002.DigitTail
+
+@[expose] public section
 
 /-!
 # L2input, the analytic core of Lemma 5.2

@@ -1,5 +1,9 @@
-import Kwon1002.ErrorShape
-import Kwon1002.MonomialCore
+module
+
+public import Kwon1002.ErrorShape
+public import Kwon1002.MonomialCore
+
+@[expose] public section
 
 /-!
 # Scratch (`prop4`): closing step 1 of §4, and the two §4 targets

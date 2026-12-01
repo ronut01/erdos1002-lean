@@ -5,8 +5,12 @@ We state and prove Kwon's transfer-operator spectral gap (Lemma 3.1(i)) and
 his conditional multi-block mixing estimate (Lemma 3.2, display (17)) on top
 of Shouqiao Wang's vendored substrate.
 -/
-import Erdos1002.GaussTransferCorrelation
-import Erdos1002.GaussPrefixCylinderPartition
+module
+
+public import Erdos1002.GaussTransferCorrelation
+public import Erdos1002.GaussPrefixCylinderPartition
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal

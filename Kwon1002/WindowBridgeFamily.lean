@@ -1,4 +1,8 @@
-import Kwon1002.TupleFinal
+module
+
+public import Kwon1002.TupleFinal
+
+@[expose] public section
 
 /-!
 # The §7/§4 index-set bridge at a **per-level** family of targets

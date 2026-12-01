@@ -1,5 +1,9 @@
-import Kwon1002.SymbolIntensity
-import Kwon1002.CompoundCauchy
+module
+
+public import Kwon1002.SymbolIntensity
+public import Kwon1002.CompoundCauchy
+
+@[expose] public section
 
 /-!
 # `hp1`: the one-level limit at the complex symbol

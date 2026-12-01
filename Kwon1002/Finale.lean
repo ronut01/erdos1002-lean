@@ -1,4 +1,8 @@
-import Kwon1002.CompoundCauchy
+module
+
+public import Kwon1002.CompoundCauchy
+
+@[expose] public section
 
 /-!
 # Scratch (agent `finale`), `Kwon1002.principal_cauchy_law` (Cor. 5.3, display (43))

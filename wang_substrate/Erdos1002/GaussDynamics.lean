@@ -10,10 +10,14 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.GaussMeasure
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.Tactic
+module
+
+public import Erdos1002.GaussMeasure
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # The Gauss map

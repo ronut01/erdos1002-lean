@@ -1,10 +1,14 @@
-import Kwon1002.Prop64
-import Kwon1002.P42Cases
-import Kwon1002.Section6OneBlock
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Util.AssertNoSorry
+module
+
+public import Kwon1002.Prop64
+public import Kwon1002.P42Cases
+public import Kwon1002.Section6OneBlock
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped BigOperators Topology ENNReal NNReal

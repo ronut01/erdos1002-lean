@@ -1,7 +1,11 @@
-import Kwon1002.CorFinal
-import Kwon1002.LevyExponent
-import Kwon1002.L2Estimate
-import Kwon1002.TupleMeasure
+module
+
+public import Kwon1002.CorFinal
+public import Kwon1002.LevyExponent
+public import Kwon1002.L2Estimate
+public import Kwon1002.TupleMeasure
+
+@[expose] public section
 
 /-!
 # The factorial-moment route to `CorFinal.largeSum_charFun_limit`

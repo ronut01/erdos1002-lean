@@ -1,5 +1,9 @@
-import Kwon1002.AntiConcentration
-import Erdos1002.ContinuedFractionCylinderCounting
+module
+
+public import Kwon1002.AntiConcentration
+public import Erdos1002.ContinuedFractionCylinderCounting
+
+@[expose] public section
 
 /-!
 # Display (22), Lemma 3.4, substantive half (descendant-cylinder estimate)

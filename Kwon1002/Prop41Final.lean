@@ -10,9 +10,13 @@ Both are reproduced TOKEN-IDENTICALLY below (`prop_4_1_error_shape_f`,
 `Kwon1002/Prop41.lean` lines 303-310 and `Kwon1002/Section4.lean` lines
 137-144; only the theorem name carries the suffix.  Nothing is weakened.
 -/
-import Kwon1002.Bridge
-import Erdos1002.GaussTransferCorrelation
-import Erdos1002.GaussLebesgueTransfer
+module
+
+public import Kwon1002.Bridge
+public import Erdos1002.GaussTransferCorrelation
+public import Erdos1002.GaussLebesgueTransfer
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 

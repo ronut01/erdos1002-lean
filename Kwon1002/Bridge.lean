@@ -33,10 +33,14 @@ WHAT THIS FILE ADDS.
 
 SORRIED RESULTS CONSUMED: none.
 -/
-import Kwon1002.ErrorShape
-import Kwon1002.MixingBV
-import Kwon1002.Prop4Final
-import Kwon1002.BVLasotaYorke
+module
+
+public import Kwon1002.ErrorShape
+public import Kwon1002.MixingBV
+public import Kwon1002.Prop4Final
+public import Kwon1002.BVLasotaYorke
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 

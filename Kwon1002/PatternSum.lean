@@ -1,4 +1,8 @@
-import Kwon1002.DetQuasiFamily
+module
+
+public import Kwon1002.DetQuasiFamily
+
+@[expose] public section
 
 /-!
 # Quasi-independence at a fixed **cell pattern**

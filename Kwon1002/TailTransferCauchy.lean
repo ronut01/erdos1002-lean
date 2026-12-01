@@ -1,5 +1,9 @@
-import Kwon1002.CauchyJoin
-import Kwon1002.TailTransferJoin
+module
+
+public import Kwon1002.CauchyJoin
+public import Kwon1002.TailTransferJoin
+
+@[expose] public section
 
 /-!
 # The endgame: Kwon's Theorem 1.1 modulo Proposition 6.4 alone

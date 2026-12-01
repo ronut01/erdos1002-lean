@@ -1,14 +1,18 @@
-import Kwon1002.CorFinal
-import Kwon1002.OffDiagonal
-import Kwon1002.Master
-import Kwon1002.Section7Bridge
-import Kwon1002.OneLevelLaw
-import Kwon1002.Prop42Unconditional
-import Kwon1002.LDMain
-import Kwon1002.Fejer
-import Kwon1002.JacksonGate
-import Kwon1002.Selberg
-import Kwon1002.GaussKuzmin
+module
+
+public import Kwon1002.CorFinal
+public import Kwon1002.OffDiagonal
+public import Kwon1002.Master
+public import Kwon1002.Section7Bridge
+public import Kwon1002.OneLevelLaw
+public import Kwon1002.Prop42Unconditional
+public import Kwon1002.LDMain
+public import Kwon1002.Fejer
+public import Kwon1002.JacksonGate
+public import Kwon1002.Selberg
+public import Kwon1002.GaussKuzmin
+
+@[expose] public section
 
 /-!
 # The §4/§5 join

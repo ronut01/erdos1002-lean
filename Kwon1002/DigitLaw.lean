@@ -1,5 +1,9 @@
-import Kwon1002.WindowMarginal
-import Kwon1002.DigitTail
+module
+
+public import Kwon1002.WindowMarginal
+public import Kwon1002.DigitTail
+
+@[expose] public section
 
 /-!
 # The stationary digit law: single-digit tails under the window law `μ_R`

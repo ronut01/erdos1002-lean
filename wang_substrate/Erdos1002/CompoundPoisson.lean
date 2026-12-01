@@ -10,13 +10,17 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.Probability.Distributions.Poisson.Basic
-import Erdos1002.PoissonCompat
-import Mathlib.Probability.HasLaw
-import Mathlib.Probability.Independence.CharacteristicFunction
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Erdos1002.PoissonCompat
+public import Mathlib.Probability.HasLaw
+public import Mathlib.Probability.Independence.CharacteristicFunction
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Characteristic functions for Poisson and fixed-jump compound Poisson laws

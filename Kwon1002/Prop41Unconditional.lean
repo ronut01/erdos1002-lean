@@ -1,4 +1,8 @@
-import Kwon1002.NonzeroMode
+module
+
+public import Kwon1002.NonzeroMode
+
+@[expose] public section
 
 /-!
 # Proposition 4.1, unconditional

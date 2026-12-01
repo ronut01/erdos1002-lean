@@ -1,5 +1,9 @@
-import Mathlib.Probability.Distributions.Poisson.Basic
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
+module
+
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+
+@[expose] public section
 
 /-!
 # Poisson PMF compatibility layer

@@ -1,5 +1,9 @@
-import Kwon1002.QuasiIndep
-import Kwon1002.Section7Bridge
+module
+
+public import Kwon1002.QuasiIndep
+public import Kwon1002.Section7Bridge
+
+@[expose] public section
 
 /-!
 # The join module: §5's Corollary 5.3 and the master theorem, above the proof of DEBT 1

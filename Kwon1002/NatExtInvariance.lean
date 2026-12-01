@@ -1,5 +1,9 @@
-import Kwon1002.NatExtMeasure
-import Kwon1002.WindowLaws
+module
+
+public import Kwon1002.NatExtMeasure
+public import Kwon1002.WindowLaws
+
+@[expose] public section
 
 /-!
 # Layer 2 of the natural extension: `σ` preserves `ν̂`

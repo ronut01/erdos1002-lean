@@ -1,4 +1,8 @@
-import Kwon1002.CylinderSum
+module
+
+public import Kwon1002.CylinderSum
+
+@[expose] public section
 
 /-!
 # P42Later: case 2 of the proof of Proposition 4.2

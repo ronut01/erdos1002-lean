@@ -1,4 +1,8 @@
-import Kwon1002.Section4
+module
+
+public import Kwon1002.Section4
+
+@[expose] public section
 
 /-!
 # §4 counting: the number of non-good `r`-tuples is `O_r(L^{r-1} H)`

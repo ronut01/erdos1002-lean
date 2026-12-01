@@ -1,5 +1,9 @@
-import Kwon1002.FactorialSeries
-import Kwon1002.TupleFinal
+module
+
+public import Kwon1002.FactorialSeries
+public import Kwon1002.TupleFinal
+
+@[expose] public section
 
 /-!
 # The layer assembly: elementary symmetric sums to `Λ̂^k/k!`

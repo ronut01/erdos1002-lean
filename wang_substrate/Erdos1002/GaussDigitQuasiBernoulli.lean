@@ -10,8 +10,12 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.GaussFactorialTupleReplacement
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Erdos1002.GaussFactorialTupleReplacement
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 /-!
 # Uniform distortion for one Gauss digit

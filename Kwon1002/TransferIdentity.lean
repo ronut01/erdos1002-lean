@@ -4,8 +4,12 @@ Scratch file (identity agent): Kwon §3, display (14).
 Target: `Kwon1002.Transfer.cylinder_transfer_eq_kwonDensity`, the single
 sorry of `Kwon1002/TransferMixing.lean`.
 -/
-import Kwon1002.TransferMixing
-import Mathlib.Analysis.BoundedVariation
+module
+
+public import Kwon1002.TransferMixing
+public import Mathlib.Analysis.BoundedVariation
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal

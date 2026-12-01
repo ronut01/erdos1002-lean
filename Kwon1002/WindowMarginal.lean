@@ -1,5 +1,9 @@
-import Kwon1002.WindowLaws
-import Kwon1002.Lemma62
+module
+
+public import Kwon1002.WindowLaws
+public import Kwon1002.Lemma62
+
+@[expose] public section
 
 /-!
 # The marginal description of the stationary window law `μ_R`

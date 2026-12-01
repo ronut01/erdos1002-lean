@@ -10,10 +10,14 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Wang's work, with proof repairs made in the port to Mathlib v4.35.0;
 see wang_substrate/PROVENANCE.md, "Changes since vendoring".
 -/
-import Erdos1002.FactorialMoments
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.Probability.Distributions.Poisson.Basic
-import Erdos1002.PoissonCompat
+module
+
+public import Erdos1002.FactorialMoments
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Erdos1002.PoissonCompat
+
+@[expose] public section
 
 /-!
 # Poisson convergence from factorial moments

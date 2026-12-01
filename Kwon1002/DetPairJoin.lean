@@ -1,5 +1,9 @@
-import Kwon1002.PairLayerCake
-import Kwon1002.WindowCovJoin
+module
+
+public import Kwon1002.PairLayerCake
+public import Kwon1002.WindowCovJoin
+
+@[expose] public section
 
 /-!
 # The residual, reduced to a joint-tail transfer at `r = 2`

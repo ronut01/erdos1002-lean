@@ -33,8 +33,12 @@ SORRIED RESULTS CONSUMED: exactly one,
 `Kwon1002.ErrorShape.nonzero_mode_small`, and only in Section 4.
 Sections 1-3 are unconditional.
 -/
-import Kwon1002.Prop41Final
-import Kwon1002.AntiConcentration
+module
+
+public import Kwon1002.Prop41Final
+public import Kwon1002.AntiConcentration
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 

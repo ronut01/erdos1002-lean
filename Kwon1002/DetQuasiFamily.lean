@@ -1,5 +1,9 @@
-import Kwon1002.TupleTransfer
-import Kwon1002.WindowBridgeFamily
+module
+
+public import Kwon1002.TupleTransfer
+public import Kwon1002.WindowBridgeFamily
+
+@[expose] public section
 
 /-!
 # Deterministic quasi-independence at a **per-level** family of targets

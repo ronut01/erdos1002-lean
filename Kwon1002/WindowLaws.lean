@@ -1,5 +1,9 @@
-import Kwon1002.Prop42
-import Kwon1002.Section6Skeleton
+module
+
+public import Kwon1002.Prop42
+public import Kwon1002.Section6Skeleton
+
+@[expose] public section
 
 /-!
 # S6W, the v5 window laws `μ_R` and the projections `π_{R',R}`
