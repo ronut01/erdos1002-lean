@@ -70,7 +70,10 @@ related_formalizations:
       published on 21 July 2026 (commit 387fa90aa7 of his repository) and
       his Lean formalization on 24 July 2026 (commit a4ae3a7cf4). Kwon's is
       therefore the first public disclosure of a proof, and Wang's the
-      first formalization. Each author
+      first formalization. Both points are acknowledged on the
+      erdosproblems.com forum, by the moderator on 23 July 2026 and by Wang
+      on 24 July 2026:
+      https://www.erdosproblems.com/forum/thread/proof-claim:5696d3e04e534ecb9499ca740088584a Each author
       has publicly acknowledged that the other's work is independent. This
       repository vendors 31 of its
       modules under wang_substrate/ as shared Gauss-map infrastructure, under

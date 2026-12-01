@@ -87,9 +87,17 @@ has not been repeated on the current tree.
   of Erdős Problem 1002.
 - **21 July 2026.** Shouqiao Wang publishes an independent proof
   ([`387fa90aa7`](https://github.com/ShouqiaoW/erdos/commit/387fa90aa7797f4184c54f85b5f2c1d76ef8d536)).
-- **24 July 2026.** Wang adds a Lean 4 formalization of his proof
-  ([`a4ae3a7cf4`](https://github.com/ShouqiaoW/erdos/commit/a4ae3a7cf494331ab5b297c4680456c95aa38a3b)). This is
-  the first formalization of the result.
+- **23 July 2026.** On the erdosproblems.com forum, the moderator
+  [acknowledges](https://www.erdosproblems.com/forum/thread/proof-claim:5696d3e04e534ecb9499ca740088584a#post-7996) that Kwon posted a link to his proposed
+  solution on 13 July, and explains that it was not listed then because of
+  a moderation policy that changed the next day. Kwon's proof claim is
+  listed the same day.
+- **24 July 2026.** Wang [writes](https://www.erdosproblems.com/forum/thread/proof-claim:5696d3e04e534ecb9499ca740088584a#post-8036): "I am happy to
+  acknowledge that you reached the proposed answer earlier. Our proof was
+  developed independently." The same day he adds a Lean 4 formalization of
+  his proof
+  ([`a4ae3a7cf4`](https://github.com/ShouqiaoW/erdos/commit/a4ae3a7cf494331ab5b297c4680456c95aa38a3b)).
+  This is the first formalization of the result.
 - **1 August 2026.** Ibby Mian and Shayaan Siddique publish an independent
   [verification report](https://github.com/ibrahimmian36/Tesserarius/blob/main/reports/erdos-1002.md)
   that records both dates and the independence of the two proofs, and a
@@ -98,7 +106,10 @@ has not been repeated on the current tree.
 - **23 August 2026.** This formalization of Kwon's proof is complete.
 
 The two proofs reach the same Cauchy law by different routes, and each
-author has publicly acknowledged the other's independence.
+author has publicly acknowledged the other's independence. The forum lists
+Wang's proof claim with an earlier submission time (21 July) than Kwon's
+(23 July) only because Kwon's 13 July post was declined under the earlier
+policy; the moderator's note linked above records this.
 
 ## Scope and provenance
 
