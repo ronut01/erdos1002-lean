@@ -490,53 +490,7 @@ lemma integral_sub_mean_sq_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
   rw [key]
   nlinarith [sq_nonneg (m - b)]
 
-/-- **The single remaining sorried input**, the analytic core of Lemma 5.2, with the
-manuscript's explicit deterministic centering `b` in place of the mean.
-
-This is (42) plus the pair count: diagonal `E|U^{(ε)}_{n,j}|² ≤ CεL` by
-layer-cake integration of `P(Z_{n,j} > t) ≤ C/(1+t)` (Lem 3.1(ii),
-`digit_tail_product`, together with `W ≤ 1/8` =
-`mark_le_digit_div_eight`), contributing `O(εL²)`; overlapping, `H`-near
-and resonance-near pairs, `O(LH log²L) = o(L²)`; and the remaining
-covariances, killed by the digit cut at `A_L = L^D` (`D > 2`), Jackson
-approximation of the Lipschitz truncation, and Proposition 4.1. Prop 4.1
-is a §4 target not yet stated in this development. -/
-theorem truncatedBulkSum_centered_L2 (c : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →
-      ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ b : ℝ,
-        (∫ α in Ioo (0 : ℝ) 1,
-            (∑ j ∈ bulkIndices c α n, truncatedMark ε α n j / Lnorm n - b) ^ 2)
-          ≤ C * ε := by
-  sorry
-
 /-! ### Lemma 5.2 -/
-
-/-- **Lemma 5.2** (Small jumps), display (41), the statement of
-`Kwon1002.small_jumps_variance`, reproduced verbatim. -/
-theorem small_jumps_variance (c : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →
-      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-        (∫ α in Ioo (0 : ℝ) 1,
-            (∑ j ∈ bulkIndices c α n, truncatedMark ε α n j / Lnorm n
-              - ∫ β in Ioo (0 : ℝ) 1,
-                  ∑ j ∈ bulkIndices c β n, truncatedMark ε β n j / Lnorm n) ^ 2)
-          ≤ C * ε := by
-  haveI := isProbabilityMeasure_restrict_Ioo
-  obtain ⟨C, hC, hmain⟩ := truncatedBulkSum_centered_L2 c
-  refine ⟨C, hC, fun ε hε hε1 => ?_⟩
-  obtain ⟨N, hN⟩ := hmain ε hε hε1
-  refine ⟨N, fun n hn => ?_⟩
-  obtain ⟨b, hb⟩ := hN n hn
-  have hmem := truncatedBulkSum_memLp c ε hε.le n
-  have hf : Integrable
-      (fun α : ℝ => ∑ j ∈ bulkIndices c α n, truncatedMark ε α n j / Lnorm n)
-      (volume.restrict (Ioo (0 : ℝ) 1)) := hmem.integrable one_le_two
-  have hsq : Integrable
-      (fun α : ℝ => (∑ j ∈ bulkIndices c α n, truncatedMark ε α n j / Lnorm n - b) ^ 2)
-      (volume.restrict (Ioo (0 : ℝ) 1)) := by
-    have := (hmem.sub (memLp_const b)).integrable_sq
-    simpa using this
-  exact le_trans (integral_sub_mean_sq_le hf b hsq) hb
 
 end
 

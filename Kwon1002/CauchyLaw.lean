@@ -474,93 +474,9 @@ theorem poisson_count_limit (c : ℝ) (B : Set ℝ)
       (𝓝 (Erdos1002.FactorialMomentMethod.poissonProbabilityMeasure r)) :=
   Erdos1002.FactorialMomentMethod.tendsto_poisson_of_factorialMoments νs r hInt hFac
 
-/-- **Display (38)**, the ordered factorial-moment computation, the analytic
-heart of Prop 5.1.
-
-Remaining obstruction: this is the full §4 quasi-independence input (Prop 4.1)
-plus the tuple bookkeeping of (39), Jackson approximation of `φ ∘ mark`, the
-`a ≤ L^D` digit cut, the `O(L^{r-1}H)` bad-tuple count and the parity/ordering
-partition.  Nothing in the substrate states it; `GaussFactorialTupleReplacement`
-and `RareEventMixing` are the substrate modules that would feed it. -/
-theorem factorialMoment_convergence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R)
-    (νs : ℕ → ProbabilityMeasure ℕ) (_hlaw : ∀ n, (νs n : Measure ℕ) = countLaw c n B)
-    (k : ℕ) :
-    Tendsto (fun n => Erdos1002.FactorialMomentMethod.factorialMoment (νs n) k)
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) := by
-  sorry
-
 end Counts
 
 /-! ## F. The three remaining analytic inputs, stated precisely -/
-
-/-- The one classical integral the constant rests on: `∫_ℝ (1-cos u) u⁻² du = π`.
-Not in mathlib and not in the substrate. -/
-theorem integral_one_sub_cos_div_sq :
-    (∫ u : ℝ, (1 - Real.cos u) / u ^ 2) = Real.pi := by
-  sorry
-
-/-- **Input (III), raw form.**  The compensated large-jump exponent of the
-manuscript's proof of (43): as `ε ↓ 0`,
-`∫_{|x|>ε} (cos(tx) - 1) dΛ(x) → -(π · levyConst · |t|)`.
-
-The `π` is `∫_ℝ (1-cos u) u⁻² du` (above) and `levyConst = 1/(2π²)` is the
-density constant of display (37); the substitution `u = tx` and the symmetric
-truncation are the only remaining analytic steps.  Note the *constant is not
-assumed here*: it is carried as `π · levyConst` and evaluated in the corollary
-below by `cauchyScale_eq`, which is proved. -/
-theorem levy_exponent_limit_raw (t : ℝ) :
-    Tendsto (fun k : ℕ =>
-        ∫ x in {x : ℝ | 1 / (k + 1 : ℝ) < |x|},
-          (Real.cos (t * x) - 1) * levyIntensityDensity x)
-      atTop (𝓝 (-(Real.pi * levyConst * |t|))) := by
-  sorry
-
-/-- **The constant, evaluated (proved from `levy_exponent_limit_raw`).**  The
-limiting characteristic exponent is `-|t|/(2π)`, i.e. the limit law is Cauchy
-of scale exactly `1/(2π)`, matching `cauchyLimitCDF`. -/
-theorem levy_exponent_limit (t : ℝ) :
-    Tendsto (fun k : ℕ =>
-        ∫ x in {x : ℝ | 1 / (k + 1 : ℝ) < |x|},
-          (Real.cos (t * x) - 1) * levyIntensityDensity x)
-      atTop (𝓝 (-(|t| / (2 * Real.pi)))) := by
-  have h : Real.pi * levyConst * |t| = |t| / (2 * Real.pi) := by
-    rw [cauchyScale_eq]; ring
-  rw [← h]
-  exact levy_exponent_limit_raw t
-
-/-- The characteristic function of the constructed Cauchy law.  Classical
-(Fourier transform of the Poisson kernel); not in mathlib, and not implied by
-anything in the substrate. -/
-theorem charFun_cauchyProb (t : ℝ) :
-    charFun (cauchyProb : Measure ℝ) t
-      = (Real.exp (-(|t| / (2 * Real.pi))) : ℂ) := by
-  sorry
-
-/-- Input (III) of `principal_cauchy_law_reduction`, made concrete against
-Wang's compound-Poisson law: once the compound-Poisson *exponents*
-`r_k (φ_k(t) - 1)` converge to the Lévy exponent `-|t|/(2π)`, the
-characteristic functions converge to that of `Cauchy(0,1/(2π))`.
-
-Proved, using `Erdos1002.charFun_continuousCompoundPoissonProbability`. -/
-theorem tendsto_charFun_compound_of_exponent
-    (rates : ℕ → ℝ≥0) (jumps : ℕ → ProbabilityMeasure ℝ) (t : ℝ)
-    (hexp : Tendsto
-      (fun k => (rates k : ℂ) * (charFun (jumps k : Measure ℝ) t - 1)) atTop
-      (𝓝 (((-(|t| / (2 * Real.pi))) : ℝ) : ℂ))) :
-    Tendsto (fun k => charFun
-        (Erdos1002.continuousCompoundPoissonProbability (rates k) (jumps k) : Measure ℝ) t)
-      atTop (𝓝 (charFun (cauchyProb : Measure ℝ) t)) := by
-  have hE : Tendsto
-      (fun k => Complex.exp ((rates k : ℂ) * (charFun (jumps k : Measure ℝ) t - 1)))
-      atTop (𝓝 (Complex.exp (((-(|t| / (2 * Real.pi))) : ℝ) : ℂ))) := by
-    simpa only [Function.comp_def] using (Complex.continuous_exp.tendsto _).comp hexp
-  have hval : Complex.exp (((-(|t| / (2 * Real.pi))) : ℝ) : ℂ)
-      = charFun (cauchyProb : Measure ℝ) t := by
-    rw [charFun_cauchyProb t]
-    exact (Complex.ofReal_exp _).symm
-  rw [← hval]
-  simpa only [Erdos1002.charFun_continuousCompoundPoissonProbability] using hE
 
 /-! ## G. The target statement, reduced
 

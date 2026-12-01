@@ -553,29 +553,6 @@ discharges the case `d = 1` (`finiteGaussDigitTailDensity`, whose value is
 `gaussBranchRatio q y`, i.e. `kwonWeight (1/q) (1/(q+1)) y / (q(q+1))`) but
 has no depth-`d` version, so this is where we stop. -/
 
-/-- **Kwon (14), identification step** (sorried).  With `p_j/q_j` the
-convergents of `w`, the parameters are `a = q_{d-1}/q_d ∈ [0,1]` and
-`b = (q_{d-1}+p_{d-1})/(q_d+p_d) ∈ [0,1]`.  Content: change of variables
-through the inverse branch `h_w(y) = (p_d+p_{d-1}y)/(q_d+q_{d-1}y)`, whose
-Gauss-measure Jacobian is `(1+y)/((q_d+p_d+(q_{d-1}+p_{d-1})y)(q_d+q_{d-1}y))`,
-combined with `|I_w|` from (14).
-
-DOMAIN NOTE (corrected 2026-08-03): this identity holds on `Ioo 0 1`, NOT on
-`Icc 0 1`. At `y = 1` the surviving branch index shifts (Wang's cylinders are
-`Ioc (1/(q+1)) (1/q)`, so `1/(n+2)` is a right endpoint), and the identity is
-FALSE there, see `TransferIdentity.cylinder_transfer_eq_kwonDensity_Icc_false`
-for a machine-checked refutation. Nothing downstream weakens: every consumer
-uses the identity `ν`-a.e., and `ν{1} = 0`. Proved in
-`TransferIdentity.cylinder_transfer_eq_kwonDensity_Ioo`. -/
-theorem cylinder_transfer_eq_kwonDensity (w : List ℕ) (hw : ∀ q ∈ w, 0 < q) :
-    ∃ a b : ℝ, a ∈ Icc (0 : ℝ) 1 ∧ b ∈ Icc (0 : ℝ) 1 ∧
-      ∀ y ∈ Ioo (0 : ℝ) 1,
-        (gaussTransfer^[w.length])
-            ((gaussHalfOpenPrefixCylinder w).indicator (fun _ => (1 : ℝ))) y
-          = (gaussMeasure (gaussHalfOpenPrefixCylinder w)).toReal *
-              kwonDensity a b y := by
-  sorry
-
 /-- `ν`-a.e. point lies in the OPEN unit interval: `ν{1} = 0` because `ν`
 has a density with respect to Lebesgue measure. This is what lets every
 consumer of the (corrected) `Ioo`-form identity work `ν`-a.e. -/
@@ -629,37 +606,6 @@ theorem isCondDensity_of_transfer_eq {S : Set ℝ} (hS : MeasurableSet S) {d : �
     ring
   rw [condMean, h1, h2, h3, mul_comm, mul_div_assoc, div_self (ne_of_gt hSpos),
     mul_one]
-
-theorem exists_cylinder_condDensity (w : List ℕ) (hw : ∀ q ∈ w, 0 < q)
-    (hpos : 0 < (gaussMeasure (gaussHalfOpenPrefixCylinder w)).toReal) :
-    ∃ a b : ℝ, a ∈ Icc (0 : ℝ) 1 ∧ b ∈ Icc (0 : ℝ) 1 ∧
-      IsCondDensity (gaussHalfOpenPrefixCylinder w) w.length (kwonDensity a b) := by
-  obtain ⟨a, b, ha, hb, hid⟩ := cylinder_transfer_eq_kwonDensity w hw
-  exact ⟨a, b, ha, hb, isCondDensity_of_transfer_eq
-    (measurableSet_gaussHalfOpenPrefixCylinder w) hpos hid⟩
-
-/-- **Lemma 3.2** (conditional multi-block mixing, display (17)), with the
-constants `A₀ = 8`, `K₀ = 24`, `ρ = 527/540` and `C_s = s` **uniform in the
-cylinder `I_w`**, the uniformity is exactly what §4 needs. -/
-theorem lemma_3_2 (w : List ℕ) (hw : ∀ q ∈ w, 0 < q)
-    (hpos : 0 < (gaussMeasure (gaussHalfOpenPrefixCylinder w)).toReal)
-    (A K : ℝ) (hAA : 8 ≤ A) (hKK : 24 ≤ K) (M : ℕ)
-    (blocks : List (ℕ × (ℝ → ℝ)))
-    (hM : ∀ p ∈ blocks, Measurable p.2)
-    (h0 : ∀ p ∈ blocks, GaussUnitNonnegative p.2)
-    (hAb : ∀ p ∈ blocks, GaussUnitUpperBound A p.2)
-    (hKb : ∀ p ∈ blocks, GaussUnitLipschitzBound K p.2)
-    (hgap : ∀ p ∈ blocks, M ≤ p.1) :
-    |condMean (gaussHalfOpenPrefixCylinder w)
-        (fun α => blockProduct blocks (gaussOrbit w.length α)) - blockMean blocks|
-      ≤ (blocks.length : ℝ) *
-          ((527 / 540 : ℝ) ^ M * K * A ^ blocks.length) := by
-  obtain ⟨a, b, ha, hb, hrep⟩ := exists_cylinder_condDensity w hw hpos
-  exact conditional_multiblock_mixing (by linarith) M
-    (measurable_kwonDensity a b) (kwonDensity_nonneg ha hb)
-    (gaussUnitUpperBound_mono (kwonDensity_le ha hb) hAA)
-    (gaussUnitLipschitzBound_mono (kwonDensity_lipschitz ha hb) hKK)
-    (kwonDensity_integral_eq_one ha hb) hrep blocks hM h0 hAb hKb hgap
 
 /-! ## 7. Findings about the manuscript
 

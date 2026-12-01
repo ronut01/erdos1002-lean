@@ -1,5 +1,5 @@
 import Kwon1002.CorFinal
-import Kwon1002.CovarianceChain
+import Kwon1002.OffDiagonal
 import Kwon1002.Master
 import Kwon1002.Section7Bridge
 import Kwon1002.OneLevelLaw
@@ -190,25 +190,12 @@ Each of these elaborates only because this module sees both families at once.
 `Kwon1002/CorFinal.lean` cannot state the second, and `Kwon1002/OneLevelLaw.lean`
 cannot state the first. -/
 
-/-- The §5 endpoint, visible here. -/
-example : ∀ (c : ℝ), Master.PrincipalCauchyLaw c := @Kwon1002.CorFinal.principal_cauchy_law_F
-
 /-- The §4 one-level joint law, visible here. -/
 example : ∀ D A : ℝ, 0 < D → 0 < A →
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       ∀ j ∈ bulkJ n, ∀ G : ℕ → ℝ → ℂ, IsInPD D (Lnorm n) G →
         ‖(∫ α in Ioo (0 : ℝ) 1, G (digit α j) (theta α n j)) - stationaryMean G‖
           ≤ C * (Lnorm n) ^ (-A) := @Kwon1002.OneLevelLaw.oneLevel_joint_law
-
-/-- The §3 band interface, visible here. -/
-example : ∀ (ε h m : ℝ), 0 < ε → 0 < h → h < 1 → ∀ n j : ℕ, 0 < Lnorm n →
-    (volume {α : ℝ | α ∈ Ioo (0 : ℝ) 1 ∧
-        (1 - h) * (ε * Lnorm n) < mark α n j ∧ mark α n j ≤ ε * Lnorm n}).toReal ≤ m →
-    (∫ α in Ioo (0 : ℝ) 1,
-        |truncatedMark ε α n j
-          - CovarianceChain.lipTrunc (ε * Lnorm n) (h * (ε * Lnorm n)) (mark α n j)|)
-      ≤ ε * Lnorm n * m :=
-  @Kwon1002.CovarianceChain.truncatedMark_sub_lipTrunc_L1_of_band
 
 /-- Residual 1, now proved, visible here. -/
 example : ∀ (c : ℝ) (B : Set ℝ), MeasurableSet B →
@@ -1413,18 +1400,6 @@ theorem oneLevel_gaussKuzmin_intensity_truncation {ε R : ℝ} (hε : 0 < ε) (h
   refine le_trans (abs_sub_le _ (Lnorm n *
       (GaussKuzmin.markTailMean (ε * Lnorm n) - GaussKuzmin.markTailMean (R * Lnorm n))) _) ?_
   linarith [hev, hbdn]
-
-/-- **Token-identity check.**  The statement proved above is the canonical
-residual `Kwon1002.TupleInputs.oneLevel_gaussKuzmin_intensity`, read at
-`B = {x : ε < |x| ≤ R}`; this `example` reproduces that residual token for
-token, so the instance above is an instance of *it* and not of a variant. -/
-example : ∀ (B : Set ℝ), MeasurableSet B →
-    (∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) → (∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) →
-    ∃ Λe Λo : ℝ, Λe + Λo = (levyIntensity B).toReal ∧
-      ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-        |Lnorm n * unifIoo.real (oneLevelEvent n B j)
-            - 2 * lyapunov * (if Even j then Λe else Λo)| ≤ ε :=
-  TupleInputs.oneLevel_gaussKuzmin_intensity
 
 end
 

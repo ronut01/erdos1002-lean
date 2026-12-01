@@ -765,27 +765,6 @@ theorem erdos1002Conclusion_of (c : ℝ) (hprincipal : PrincipalCauchyLaw c)
     (fun y => hb y) hsmall x
 
 
-/-- **The endgame, in one line.**  Feeding the two named in-tree targets to the
-master assembly leaves `Section7EndTerms c` as the *only* statement between the
-development and Kwon's Theorem 1.1 that is not already a named target
-elsewhere in `Kwon1002/`.
-
-This declaration now uses the completed Proposition 6.4.  Its only remaining
-historical leaves come through `Kwon1002.CorFinal.principal_cauchy_law_F`;
-the fully discharged principal-law route is supplied later by
-`Kwon1002.TailTransferCauchy`.
-
-Hypothesis 1 is fed from `CorFinal`, not from the canonical
-`Kwon1002.principal_cauchy_law`: the two are the same `Prop` (the guard below
-checks it by `rfl`), but the canonical name is a bare `sorry` declared *below*
-every module that could prove it, whereas the `CorFinal` form carries only the
-two §5 residuals of that file.  Discharging those two residuals therefore
-discharges hypothesis 1 here, which is not true of the canonical name. -/
-theorem erdos1002Conclusion_of_section7 (c : ℝ) (hstop : Section7EndTerms c) :
-    Erdos1002Conclusion :=
-  erdos1002Conclusion_of c (CorFinal.principal_cauchy_law_F c)
-    prop_6_4_bounded_remainder_weak_law hstop
-
 /-- The official (existential) form Erdős asked for, from the same three
 inputs. -/
 theorem erdos1002Official_of (c : ℝ) (hprincipal : PrincipalCauchyLaw c)
@@ -1481,12 +1460,6 @@ end Kwon1002
 /- **Statement guards.**  Each `example` forces the hypothesis defined above to
 be the *same statement* as the canonical one in the tree.  They are anonymous,
 so nothing proved above depends on the guards themselves. -/
-example : ∀ c : ℝ, Kwon1002.Master.PrincipalCauchyLaw c := @Kwon1002.principal_cauchy_law
-
-example : ∀ c : ℝ, Kwon1002.Master.PrincipalCauchyLaw c :=
-  @Kwon1002.CorFinal.principal_cauchy_law_F
-
-example : @Kwon1002.principal_cauchy_law = @Kwon1002.CorFinal.principal_cauchy_law_F := rfl
 
 example : Kwon1002.Master.Prop64Statement :=
   Kwon1002.prop_6_4_bounded_remainder_weak_law

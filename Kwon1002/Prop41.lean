@@ -251,31 +251,6 @@ existentially quantified.) -/
 def BVBoundedBy (K : ℝ) (g : ℝ → ℝ) : Prop :=
   (∀ x ∈ Ioo (0 : ℝ) 1, |g x| ≤ K) ∧ eVariationOn g (Ioo (0 : ℝ) 1) ≤ ENNReal.ofReal K
 
-/-- **Lemma 3.2** (Conditional multi-block mixing), display (17).
-
-Let `I_w` be a cylinder of depth `d`, and let `d + M ≤ t_1 < ⋯ < t_s` with
-`t_{i+1} - t_i ≥ M`.  If `g_1, …, g_s ∈ BV(0,1)` then
-
-`|E(∏ᵢ gᵢ(T^{tᵢ}α) | I_w) - ∏ᵢ ∫ gᵢ dν| ≤ C_s ρ^M ∏ᵢ ‖gᵢ‖_BV`,
-
-with constants uniform in the cylinder.
-
-This is the mixing input the proof of Proposition 4.1 uses (through (25));
-no module in `Kwon1002/` proves or states it yet, so it is recorded here as
-the named hypothesis.  Its proof needs the substrate's transfer operator
-(`Erdos1002.GaussTransferContraction`) together with Lemma 3.1(i). -/
-theorem lem_3_2_conditional_multiblock_mixing (s : ℕ) :
-    ∃ C ρ : ℝ, 0 < C ∧ 0 < ρ ∧ ρ < 1 ∧
-      ∀ (d M : ℕ) (w : ℕ → ℕ) (t : ℕ → ℕ) (g : ℕ → ℝ → ℝ) (K : ℝ), 0 ≤ K →
-        (∀ i, i < s → BVBoundedBy K (g i)) →
-        d + M ≤ t 0 → (∀ i, i + 1 < s → t i + M ≤ t (i + 1)) →
-        0 < (Erdos1002.gaussMeasure (cylinder d w)).toReal →
-        |(∫ α in cylinder d w, ∏ i ∈ Finset.range s, g i (gaussIter α (t i))
-              ∂Erdos1002.gaussMeasure) / (Erdos1002.gaussMeasure (cylinder d w)).toReal
-            - ∏ i ∈ Finset.range s, ∫ x, g i x ∂Erdos1002.gaussMeasure|
-          ≤ C * ρ ^ M * K ^ s := by
-  sorry
-
 /-! ## The body of the §4 proof, in the shape (30) states it -/
 
 /-! ## Display (30) and Proposition 4.1

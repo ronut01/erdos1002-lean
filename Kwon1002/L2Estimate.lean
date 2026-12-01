@@ -558,24 +558,6 @@ theorem bulk_window_input (c : ℝ) :
       _ ≤ ε ^ 2 * 1 := mul_le_mul_of_nonneg_left hsum hε2
       _ ≤ ε := by nlinarith
 
-/-- **Remaining input (E)**, the off-diagonal covariances of (41).
-
-Overlapping, `H`-near and resonance-near pairs number `O(LH)` and, by the
-second half of (42) (`E|U_j U_k| ≤ C log²(2+L)`, which follows from the joint
-tail `mark_joint_tail_bound` above), contribute `O(LH log²L) = o(L²)`; for the
-remaining pairs one cuts each digit at `A_L = L^D` with `D > 2`, applies
-Jackson approximation to the truncated summand, and then Proposition 4.1.
-
-Not provable here: Proposition 4.1 is a §4 target that is only *stated*
-(sorried) in `Kwon1002/Section4.lean`. -/
-theorem bulk_offdiagonal_input (c : ℝ) :
-    ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∑ j ∈ Finset.range (n + 1), ∑ k ∈ Finset.range (n + 1),
-          (if j = k then 0 else
-            ∫ α in Ioo (0:ℝ) 1,
-              bulkTermCentered c ε α n j * bulkTermCentered c ε α n k) ≤ ε := by
-  sorry
-
 /-! ### Assembly -/
 
 lemma sum_split_diag (m : ℕ) (I : ℕ → ℕ → ℝ) :
@@ -660,69 +642,6 @@ lemma bulkTerm_sq_integral_le (c ε : ℝ) (hε : 0 < ε) (n j : ℕ) (hL : 0 < 
     simp only [div_pow]
   rw [hdiv, div_le_div_iff₀ (by positivity : (0:ℝ) < (Lnorm n) ^ 2) hL]
   nlinarith [mul_le_mul_of_nonneg_right hC₂ hL.le]
-
-/-- **The target**: `Kwon1002.truncatedBulkSum_centered_L2`, reproduced
-verbatim.  The diagonal is proved; the off-diagonal is the one sorried
-input `bulk_offdiagonal_input` (Proposition 4.1). -/
-theorem truncatedBulkSum_centered_L2 (c : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →
-      ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ b : ℝ,
-        (∫ α in Ioo (0 : ℝ) 1,
-            (∑ j ∈ bulkIndices c α n, truncatedMark ε α n j / Lnorm n - b) ^ 2)
-          ≤ C * ε := by
-  haveI := isProbabilityMeasure_restrict_Ioo
-  obtain ⟨C₂, hC₂, hsm⟩ := truncatedMark_second_moment
-  obtain ⟨κ, hκ, hwin⟩ := bulk_window_input c
-  refine ⟨κ * C₂ + 2, by positivity, ?_⟩
-  intro ε hε hε1
-  obtain ⟨N₁, hN₁⟩ := hwin ε hε hε1
-  obtain ⟨N₂, hN₂⟩ := bulk_offdiagonal_input c ε hε hε1
-  refine ⟨max (max N₁ N₂) 2, fun n hn => ?_⟩
-  have hn1 : N₁ ≤ n := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hn
-  have hn2 : N₂ ≤ n := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hn
-  have hn3 : 2 ≤ n := le_trans (le_max_right _ _) hn
-  have hL : 0 < Lnorm n := by
-    unfold Lnorm
-    refine Real.log_pos ?_
-    have h2 : (2:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn3
-    linarith
-  obtain ⟨S, hSsub, hScard, hStail⟩ := hN₁ n hn1
-  refine ⟨∑ j ∈ Finset.range (n + 1), ∫ β in Ioo (0:ℝ) 1, bulkTerm c ε β n j, ?_⟩
-  rw [integral_centered_eq, centered_second_moment_expand c ε hε.le n]
-  refine le_trans (le_of_eq (sum_split_diag (n + 1) (fun j k =>
-      ∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n k))) ?_
-  have hoff := hN₂ n hn2
-  -- diagonal
-  have hdiagterm : ∀ j : ℕ,
-      (∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n j)
-        ≤ ∫ α in Ioo (0:ℝ) 1, (bulkTerm c ε α n j) ^ 2 :=
-    fun j => diagonal_le_second_moment c ε hε n j
-  have hSbound : (∑ j ∈ S,
-      ∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n j)
-      ≤ κ * C₂ * ε := by
-    calc (∑ j ∈ S,
-        ∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n j)
-        ≤ ∑ _j ∈ S, (C₂ * ε / Lnorm n) := by
-          refine Finset.sum_le_sum fun j _ => le_trans (hdiagterm j) ?_
-          exact bulkTerm_sq_integral_le c ε hε n j hL C₂ (hsm ε hε.le n j)
-      _ = (S.card : ℝ) * (C₂ * ε / Lnorm n) := by
-          rw [Finset.sum_const, nsmul_eq_mul]
-      _ ≤ (κ * Lnorm n) * (C₂ * ε / Lnorm n) := by
-          refine mul_le_mul_of_nonneg_right hScard ?_
-          have : (0:ℝ) ≤ C₂ * ε := by positivity
-          positivity
-      _ = κ * C₂ * ε := by field_simp
-  have hRestBound : (∑ j ∈ Finset.range (n + 1) \ S,
-      ∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n j)
-      ≤ ε :=
-    le_trans (Finset.sum_le_sum fun j _ => hdiagterm j) hStail
-  have hdiag : (∑ j ∈ Finset.range (n + 1),
-      ∫ α in Ioo (0:ℝ) 1, bulkTermCentered c ε α n j * bulkTermCentered c ε α n j)
-      ≤ κ * C₂ * ε + ε := by
-    rw [← Finset.sum_sdiff hSsub]
-    linarith [hSbound, hRestBound]
-  have hfinal : κ * C₂ * ε + ε + ε ≤ (κ * C₂ + 2) * ε := le_of_eq (by ring)
-  linarith [hdiag, hoff, hfinal]
 
 end
 

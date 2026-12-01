@@ -36,21 +36,6 @@ def truncatedMark (ε : ℝ) (α : ℝ) (n j : ℕ) : ℝ :=
   if mark α n j ≤ ε * Lnorm n then mark α n j else 0
 
 
-/-- **Corollary 5.3** (Principal Cauchy law). There are deterministic
-centerings `b n` such that the centered bulk sum converges in
-distribution to the centered Cauchy law of scale `1/(2π)`, i.e. its
-distribution functions converge to `cauchyLimitCDF`.
-
-This is the principal-part statement; §6's bounded-remainder weak law and
-§7's end-term control turn it into Theorem 1.1. -/
-theorem principal_cauchy_law (c : ℝ) :
-    ∃ b : ℕ → ℝ, ∀ x : ℝ,
-      Tendsto
-        (fun n : ℕ =>
-          (volume {α : ℝ | α ∈ Ioo (0 : ℝ) 1 ∧ bulkSum c α n - b n ≤ x}).toReal)
-        atTop (𝓝 (cauchyLimitCDF x)) := by
-  sorry
-
 end
 
 end Kwon1002

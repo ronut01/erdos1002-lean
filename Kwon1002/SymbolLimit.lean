@@ -867,17 +867,6 @@ theorem largeSum_charFun_limit_of_hqi (c ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 
   LayerAssembly.largeSum_charFun_limit_of_two_inputs c ε hε0 hε1 t
     (sum_mu_tendsto c hε0 t) hqi
 
-/-- Statement guard: the conclusion above is the statement of
-`Kwon1002.CorFinal.largeSum_charFun_limit`, token for token.  The `example`
-mentions a sorried declaration, so it is anonymous. -/
-example : ∀ (c ε : ℝ), 0 < ε → ε < 1 → ∀ t : ℝ,
-    Filter.Tendsto (fun n : ℕ => ∫ α in Set.Ioo (0 : ℝ) 1,
-        Complex.exp ((t : ℂ) * (Kwon1002.Assembly5.largeSum c ε α n : ℂ) * Complex.I)) Filter.atTop
-      (nhds (Complex.exp (∫ x in {x : ℝ | ε < |x|},
-          (Complex.exp ((t : ℂ) * (x : ℂ) * Complex.I) - 1)
-            * (Kwon1002.levyIntensityDensity x : ℂ)))) :=
-  @Kwon1002.CorFinal.largeSum_charFun_limit
-
 end
 
 end SymbolLimit

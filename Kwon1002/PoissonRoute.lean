@@ -310,54 +310,7 @@ theorem exists_levy_truncation_data {ε : ℝ} (hε : 0 < ε) :
 
 /-! ## Part C, Proposition 5.1, in counting form, for the counts of `Ξ_n` -/
 
-/-- **Proposition 5.1, counting form, stated for `Ξ_n` (proved from the §4
-input alone).**  If `νs n` is the law of the count `Ξ_n(B)` of the point
-process, and `r = Λ(B)`, then `νs ⇒ Poisson(r)`.
-
-All three hypotheses are used: `hK` and `hlaw` through `xiMeasure_apply` (they
-are what make `νs` the law of the counts of `Ξ_n`) and `hrate` to identify the
-parameter.  This is `LevyExponent.poisson_count_limit_of_tuple`, i.e. Wang's
-factorial-moment criterion fed by display (38); it is **not**
-`CauchyLaw.poisson_count_limit`, whose corresponding hypotheses are inert. -/
-theorem xi_count_poisson_limit (c : ℝ) (B : Set ℝ) (hB : MeasurableSet B)
-    (hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R)
-    (νs : ℕ → ProbabilityMeasure ℕ) (r : ℝ≥0) (K : ℕ → ℝ → ℕ)
-    (hK : ∀ n α, (K n α : ℝ≥0∞) = xiMeasure c α n B)
-    (hlaw : ∀ n, (νs n : Measure ℕ) = unifIoo.map (K n))
-    (hrate : (r : ℝ) = (levyIntensity B).toReal) :
-    Tendsto νs atTop
-      (𝓝 (Erdos1002.FactorialMomentMethod.poissonProbabilityMeasure r)) := by
-  refine LevyExponent.poisson_count_limit_of_tuple c B hB hB0 hBbd νs r ?_ hrate
-  intro n
-  have hfun : K n = fun α => pointCount c α n B := by
-    funext α
-    have h := hK n α
-    rw [xiMeasure_apply c α n hB] at h
-    exact_mod_cast h
-  rw [hlaw n, countLaw, hfun]
-
 /-! ## Part D, Target 1: display (38) -/
-
-/-- **Target 1.**  `Kwon1002.factorialMoment_convergence` (`CauchyLaw.lean`
-line 484), reproduced token-identically (diffed against the source).
-
-Proved from `LevyExponent.factorialMoment_eq_tupleSum` (Wang's
-factorial-moment expansion applied to the events `{j ∈ J_n, X_{n,j} ∈ B}`,
-itself proved) and the single sorried §4 input
-`LevyExponent.tuple_measure_convergence` (displays (39)-(40)). -/
-theorem factorialMoment_convergence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R)
-    (νs : ℕ → ProbabilityMeasure ℕ) (_hlaw : ∀ n, (νs n : Measure ℕ) = countLaw c n B)
-    (k : ℕ) :
-    Tendsto (fun n => Erdos1002.FactorialMomentMethod.factorialMoment (νs n) k)
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) := by
-  have h : (fun n => Erdos1002.FactorialMomentMethod.factorialMoment (νs n) k)
-      = fun n : ℕ => ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-          unifIoo.real (Erdos1002.tupleEvent (LevyExponent.bulkMarkEvent c n B) f) := by
-    funext n
-    exact LevyExponent.factorialMoment_eq_tupleSum c _hB νs _hlaw n k
-  rw [h]
-  exact LevyExponent.tuple_measure_convergence c B _hB _hB0 _hBbd k
 
 /-- The `k = 0` case of the §4 input, **proved unconditionally**: the empty
 tuple contributes exactly `1 = Λ(B)^0`.  (Recorded because it is the base of
@@ -385,37 +338,6 @@ theorem tuple_measure_convergence_zero (c : ℝ) (B : Set ℝ) :
 
 /-! ## Part E, Target 2: Proposition 5.1 + continuous mapping -/
 
-/-- **THE ONE SORRIED INPUT, display (37) plus the continuous mapping
-theorem, in point-process currency.**
-
-If `μs n` is the law of `∫_{|x| > ε} x dΞ_n`, the large-jump functional of
-the manuscript's point process, and `(r, ν)` is the truncated Lévy data
-(`r = Λ{|x|>ε}`, `r · ν = Λ|_{{|x|>ε}}`), then `μs ⇒ CP(r, ν)`.
-
-**Obstruction.**  This is the sentence "Proposition 5.1 and the continuous
-mapping theorem give convergence of the large-jump part" in the proof of
-Cor. 5.3, with the tails `|x| > R` removed first by `sup_n E Ξ_n{|x|>R} ≤
-C/R` and with `Λ{|x| = ε} = 0`.  Formalizing it requires (i) the vague
-topology on Radon point measures on `ℝ \ {0}` in which (37) is stated, no
-substrate module supplies it, and (ii) the *joint* Poisson limit for the
-counts on finitely many disjoint continuity sets, which is what upgrades the
-one-dimensional criterion of `Erdos1002.PoissonFactorialConvergence` (used in
-`xi_count_poisson_limit` above) to the point-process statement.  The
-substrate has no multivariate Poisson module.
-
-Note what is **not** assumed: the limit object is not quantified over, `r`
-and `ν` are produced by `exists_levy_truncation_data`, and `CP` is Wang's
-compound-Poisson law. -/
-theorem xi_largeIntegral_weak_limit (c ε : ℝ) (_hε0 : 0 < ε) (_hε1 : ε < 1)
-    (r : ℝ≥0) (ν : ProbabilityMeasure ℝ)
-    (_hrate : (r : ℝ≥0∞) = levyIntensity (truncSet ε))
-    (_hjump : (r : ℝ≥0∞) • (ν : Measure ℝ) = levyIntensity.restrict (truncSet ε))
-    (μs : ℕ → ProbabilityMeasure ℝ)
-    (_hμs : ∀ n, (μs n : Measure ℝ)
-      = unifIoo.map (fun α => ∫ x in truncSet ε, x ∂(xiMeasure c α n))) :
-    Tendsto μs atTop (𝓝 (Erdos1002.continuousCompoundPoissonProbability r ν)) := by
-  sorry
-
 /-- The large-jump law *is* the law of the point-process functional
 `∫_{|x|>ε} x dΞ_n` (proved). -/
 lemma largeProb_eq_xi_law (c ε : ℝ) (hε : 0 ≤ ε) (n : ℕ) :
@@ -427,46 +349,6 @@ lemma largeProb_eq_xi_law (c ε : ℝ) (hε : 0 ≤ ε) (n : ℕ) :
       = fun α => ∫ x in truncSet ε, x ∂(xiMeasure c α n) :=
     funext fun α => largeSum_eq_xi_setIntegral c ε hε α n
   rw [hfun]
-
-/-- **Target 2, with the limit identified.**  For fixed `ε` the large-jump
-laws converge to the compound-Poisson law with Lévy measure `Λ|_{{|x|>ε}}`. -/
-theorem largeJump_tendsto_compoundPoisson (c ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1) :
-    ∃ (r : ℝ≥0) (ν : ProbabilityMeasure ℝ),
-      (r : ℝ≥0∞) = levyIntensity (truncSet ε) ∧
-      (r : ℝ≥0∞) • (ν : Measure ℝ) = levyIntensity.restrict (truncSet ε) ∧
-      Tendsto (fun n => largeProb c ε n) atTop
-        (𝓝 (Erdos1002.continuousCompoundPoissonProbability r ν)) := by
-  obtain ⟨r, ν, hrate, hjump⟩ := exists_levy_truncation_data hε0
-  exact ⟨r, ν, hrate, hjump,
-    xi_largeIntegral_weak_limit c ε hε0 hε1 r ν hrate hjump (fun n => largeProb c ε n)
-      (fun n => largeProb_eq_xi_law c ε hε0.le n)⟩
-
-/-- **Target 2.**  `Kwon1002.Assembly5.largeJump_weak_limit` (`Assembly5.lean`
-line 344), reproduced token-identically (diffed against the source). -/
-theorem largeJump_weak_limit (c ε : ℝ) (_hε0 : 0 < ε) (_hε1 : ε < 1) :
-    ∃ ρ : ProbabilityMeasure ℝ,
-      Tendsto (fun n => largeProb c ε n) atTop (𝓝 ρ) := by
-  obtain ⟨r, ν, _, _, hconv⟩ := largeJump_tendsto_compoundPoisson c ε _hε0 _hε1
-  exact ⟨Erdos1002.continuousCompoundPoissonProbability r ν, hconv⟩
-
-/-- **Bonus: the sorried input of `Kwon1002.CompoundCauchy` (line 254),
-reproduced token-identically and discharged here.**  Any weak limit `ρ` of
-the large-jump laws *is* the compound-Poisson law with Lévy measure
-`Λ|_{{|x|>ε}}`, by uniqueness of limits in the (Hausdorff) topology of
-convergence in distribution.  So the `ε ↓ 0` analysis of `CompoundCauchy`
-consumes exactly `xi_largeIntegral_weak_limit` and nothing more. -/
-theorem largeJump_limit_compoundPoisson (c ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1)
-    (ρ : ProbabilityMeasure ℝ)
-    (hρ : Tendsto (fun n => largeProb c ε n) atTop (𝓝 ρ)) :
-    ∃ (r : ℝ≥0) (ν : ProbabilityMeasure ℝ),
-      (r : ℝ≥0∞) = levyIntensity {x : ℝ | ε < |x|} ∧
-      (r : ℝ≥0∞) • (ν : Measure ℝ) = levyIntensity.restrict {x : ℝ | ε < |x|} ∧
-      (ρ : Measure ℝ) = Erdos1002.continuousCompoundPoissonMeasure r ν := by
-  obtain ⟨r, ν, hrate, hjump, hconv⟩ := largeJump_tendsto_compoundPoisson c ε hε0 hε1
-  have huniq : ρ = Erdos1002.continuousCompoundPoissonProbability r ν :=
-    tendsto_nhds_unique hρ hconv
-  exact ⟨r, ν, hrate, hjump,
-    by rw [huniq, Erdos1002.continuousCompoundPoissonProbability_toMeasure]⟩
 
 end
 

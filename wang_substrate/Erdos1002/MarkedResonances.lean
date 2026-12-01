@@ -10,7 +10,11 @@ for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
 import Erdos1002.FactorialMoments
-import Erdos1002.ResonanceCellMeasure
+import Erdos1002.ProbabilityFoundations
+import Erdos1002.Statement
+import Mathlib.Data.Nat.Totient
+import Erdos1002.Resonances
+import Mathlib.NumberTheory.Harmonic.Bounds
 import Erdos1002.Shots
 
 /-!

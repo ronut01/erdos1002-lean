@@ -156,34 +156,6 @@ theorem fibreMatrix_det (a : ℕ) : (fibreMatrix a).det = -1 := by
   rw [fibreMatrix, Matrix.det_fin_two_of]
   ring
 
-/-- The cocycle preserves `μ̂₀`. -/
-theorem hatS_measurePreserving : MeasurePreserving hatS hatMu0 hatMu0 := by
-  sorry
-
-/-- **(50)**, the character-resonance obstruction.  For fixed nonzero
-integer vectors `k, ℓ`, the resonance `k + (A_{a_m} ⋯ A_{a_1})ᵀ ℓ = 0`
-is impossible for all sufficiently large `m`, uniformly in the digit
-sequence.  This is exactly what Lemma 6.1 buys: the transposed products
-turn into the recurrence `z_{i+2} = a_{m-i} z_{i+1} + z_i` whose two
-endpoint pairs are, up to signs, the coordinate pairs of `ℓ` and `k`
-(v5 lines 1121-1147). -/
-theorem resonance_bounded (k l : Fin 2 → ℤ) (hk : k ≠ 0) (hl : l ≠ 0) :
-    ∃ M : ℕ, ∀ (m : ℕ), M ≤ m → ∀ a : ℕ → ℕ, (∀ i, 1 ≤ a i) →
-      k + (fibreProd a m).transpose.mulVec l ≠ 0 := by
-  sorry
-
-/-- **Lemma 6.2** (Gauss-torus mixing), v5 lines 1112-1114.  The system
-`(Ω̂ × T², μ̂₀, S)` is mixing.
-
-**Reading.**  Mathlib has no `IsMixing` predicate, so mixing is written
-out: correlations of indicators of measurable sets converge to the
-product of the masses. -/
-theorem lemma_6_2_gauss_torus_mixing (A B : Set NatExtTorus)
-    (hA : MeasurableSet A) (hB : MeasurableSet B) :
-    Tendsto (fun m : ℕ => hatMu0.real (A ∩ hatS^[m] ⁻¹' B)) atTop
-      (𝓝 (hatMu0.real A * hatMu0.real B)) := by
-  sorry
-
 /-! ## The window space, the actual window, and the window law -/
 
 /-- **(51)** `X_R = ℕ^{2R+1} × [0,1]^{2R+1} × T^{2R+2}` with the product
@@ -285,58 +257,6 @@ theorem exists_admissible_kappa_delta :
     have hp : 0 < Real.pi ^ 2 := by positivity
     exact div_pos hp (by linarith)
   exact ⟨lyapunov, lyapunov, hlam, hlam, by linarith⟩
-
-/-- The anti-concentration selection inside the proof of Lemma 6.3
-(v5 lines 1186-1196), with `κ` and `δ` separated as v5 separates them.
-On each complete depth-`d` cylinder the pair `(A_w, B_w)` of (31) is
-fixed; if it is nonzero, Lemma 3.3 applied with `η = e^{-κH}` removes a
-set of measure `O(e^{-cH})` and leaves `|Q_j| ≥ e^{-κH} q_j`, while the
-local `q`-estimate leaves `q_j ≥ e^{λj - δH}`.
-
-**Reading.**  `Qfreq α j B A = A q_j - B q_{j-1}` is the manuscript's
-`Q_j` for the pair `(A_w, B_w)`, since `Qfreq α j r s = s q_j - r q_{j-1}`.
-The bound is uniform in the nonzero pair, which is what makes the sum
-over the finitely many words in `words` harmless.
-
-**Order of quantifiers.**  The exceptional set must be chosen *after* the
-pair `(A,B)`, not before it.  With `∃ E` outermost the statement is false
-for every `κ` and `δ`, and `Lemma63.not_goodCylinderSelection` proves it so:
-a single `E` cannot serve all pairs at once, since `(A,B) = (q_{j-1}, q_j)`
-makes `Q_j` vanish at every irrational `α`.  The manuscript's Lemma 3.3 is
-uniform in the nonzero pair, which is exactly the form below.  The
-anti-concentration half is proved at this order as
-`Lemma63.good_cylinder_selection_antiConc`; the continuant half is display
-(20). -/
-theorem lemma_6_3_good_cylinder_selection (κ δ : ℝ) (hκ : 0 < κ) (hδ : 0 < δ)
-    (hκδ : κ + 3 * δ < 80 * lyapunov) :
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      ∀ A B : ℤ, (A, B) ≠ (0, 0) →
-      ∃ E : Set ℝ, MeasurableSet E ∧
-        (volume.restrict (Ioo (0 : ℝ) 1)).real E ≤ C * Real.exp (-c * Hscale n) ∧
-        ∀ α ∈ Ioo (0 : ℝ) 1 \ E, Irrational α →
-          Real.exp (lyapunov * j - δ * Hscale n) ≤ (denom α j : ℝ) ∧
-          Real.exp (-κ * Hscale n) * (denom α j : ℝ) ≤ |(Qfreq α j B A : ℝ)| := by
-  sorry
-
-/-- The one-block step of Lemma 6.3 (v5 lines 1180-1216): the required
-convergence, uniformly in `j`, for finite sums of cylinder-character
-tests with finitely supported local digit amplitudes. -/
-theorem lemma_6_3_cylinder_character_step (R : ℕ) (T : CylinderCharacterTest R) :
-    ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      ‖(∫ w, T.eval w ∂(actualWindowLaw R n j)) - ∫ w, T.eval w ∂(windowLaw R)‖ < ε := by
-  sorry
-
-/-- **Lemma 6.3** (uniform full-state transfer), v5 lines 1166-1179.
-If `G : X_R → ℂ` is bounded and its discontinuity set has `μ_R`-measure
-zero, then `sup_{j ∈ J_n} |∫ G dη^{(R)}_{n,j} - ∫ G dμ_R| → 0`.
-
-See reading 2 for the rendering of the supremum. -/
-theorem lemma_6_3_full_state_transfer (R : ℕ) (G : WindowSpace R → ℂ) (C : ℝ)
-    (hGmeas : Measurable G) (hGbdd : ∀ w, ‖G w‖ ≤ C)
-    (hGcont : windowLaw R {w | ¬ ContinuousAt G w} = 0) :
-    ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      ‖(∫ w, G w ∂(actualWindowLaw R n j)) - ∫ w, G w ∂(windowLaw R)‖ < ε := by
-  sorry
 
 /-! ## The carry graph -/
 
@@ -613,14 +533,6 @@ theorem resetSet_measure_pos (D : ℕ) : 0 < hatMu0.real (resetSet D) := by
   have hpos : 0 < hatMu0 (resetSet D) := lt_of_lt_of_le hSpos (measure_mono hSsubReset)
   exact ENNReal.toReal_pos (ne_of_gt hpos) hfin
 
-/-- **(56)** The stationary carry extension is a measurable invariant
-graph `d_*` with `d_*(Sz) = φ_z(d_*(z))` (v5 lines 1269-1279). -/
-theorem exists_carry_graph :
-    ∃ D : ℕ, ∃ dstar : NatExtTorus → ℤ, Measurable dstar ∧
-      (∀ z, 0 ≤ dstar z ∧ dstar z ≤ (D : ℤ)) ∧
-      (∀ᵐ z ∂hatMu0, dstar (hatS z) = carryMap z.1.1 z.2.1 z.2.2 (dstar z)) := by
-  sorry
-
 /-- The carry obtained by setting the carry to zero at time `i` and
 iterating `k` steps of `φ` along the actual orbit. -/
 def carryFrom (α : ℝ) (n i : ℕ) : ℕ → ℤ
@@ -640,22 +552,6 @@ def noResetSet (D R : ℕ) : Set NatExtTorus :=
 
 /-- `p_R = μ̂₀(⋂_{t<R} S^{-t} Rᶜ)`. -/
 def noResetProb (D R : ℕ) : ℝ := hatMu0.real (noResetSet D R)
-
-/-- Ergodicity and `μ̂₀(R) > 0` give `p_R → 0` (v5 lines 1286-1287). -/
-theorem noResetProb_tendsto_zero (D : ℕ) :
-    Tendsto (fun R => noResetProb D R) atTop (𝓝 0) := by
-  sorry
-
-/-- **(57)** `sup_{j ∈ J_n} P(d_j ≠ d_j^{(R)}) ≤ p_R + o_n(1)`
-(v5 lines 1288-1293).  Whenever the actual orbit has a reset during
-`[j-R, j)` the two carries agree; the no-reset indicator has
-stationary-null boundary, so Lemma 6.3 applies to it. -/
-theorem carry_coupling (D R : ℕ) :
-    ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      (volume.restrict (Ioo (0 : ℝ) 1)).real
-          {α | actualCarry α n j ≠ carryTrunc α n R j}
-        ≤ noResetProb D R + ε := by
-  sorry
 
 /-! ## The bounded remainder and Proposition 6.4 -/
 
@@ -841,17 +737,6 @@ theorem bwindow_unbounded (R : ℕ) :
     have h2 : Phi 1 u ≤ 1 / 2 := (abs_le.mp hPhi).2
     linarith
   linarith
-
-/-- `display_55_monomial_approximation` now uses `BwindowRep`, so this file
-only requires the a.e.-continuity half from the bounded representative.
-
-**Corrected bounded-representative contract (v9 lines 1417-1425).**
-`BwindowRep` is bounded globally by construction, with the bound and
-measurability proved downstream in `Prop64`.  What remains here is continuity:
-`windowLaw R`-a.e. continuous at `BwindowRep`. -/
-theorem BwindowRep_ae_continuous (R : ℕ) :
-    windowLaw R {w | ¬ ContinuousAt (BwindowRep R) w} = 0 := by
-  sorry
 
 /-! ### The corrected display (55) -/
 

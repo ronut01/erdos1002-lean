@@ -428,25 +428,6 @@ example : ∀ (B : Set ℝ), MeasurableSet B → (∃ δ > 0, ∀ x ∈ B, δ �
         ≤ C / (Lnorm n) ^ (k + 1) :=
   goodSet_mark_factorization_intervals
 
-example : ∀ (B : Set ℝ), MeasurableSet B → (∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) →
-    (∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) → IntervalClass.IsFiniteUnionOfIntervals B →
-    ∀ k : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ S : Finset ℕ, S.card = k → TupleFinal.SepGoodSet n S →
-      |unifIoo.real (⋂ x ∈ (S : Set ℕ), TupleFinal.detMarkEvent n B x)
-          - ∏ x ∈ S, unifIoo.real (TupleFinal.detMarkEvent n B x)|
-        ≤ C / (Lnorm n) ^ (k + 1) :=
-  @TupleFinal.goodSet_mark_factorization_intervals
-
-/-- The interval-class chain above is `LevyExponent.tuple_measure_convergence`
-with one hypothesis added; this `example` checks the shape against the canonical
-declaration.  It mentions a sorry-tainted declaration, so it is anonymous. -/
-example : ∀ (c : ℝ) (B : Set ℝ), MeasurableSet B → (∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) →
-    (∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) → ∀ k : ℕ,
-    Tendsto (fun n : ℕ => ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-        unifIoo.real (Erdos1002.tupleEvent (bulkMarkEvent c n B) f))
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) :=
-  @LevyExponent.tuple_measure_convergence
-
 end
 
 end TupleTransfer

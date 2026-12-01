@@ -926,22 +926,6 @@ theorem prop_4_1_error_shape_of_nonzero (r : ℕ) (D : ℝ) (hD : 0 < D)
     exact mul_le_mul_of_nonneg_right h1 hδ0
   nlinarith [hδ0, hX0, hC₃.le]
 
-/-- **Display (30)**, reproduced token-identically from
-`Kwon1002.Prop41.prop_4_1_error_shape` (only the name carries the suffix;
-diffed).  It is `prop_4_1_error_shape_of_nonzero` fed with the one
-remaining sorried input of the §4 body, `ErrorShape.nonzero_mode_small`
-(the `v_s ≠ 0` branch).  That `prop_4_1_error_shape_of_nonzero` is itself
-axiom-clean is the machine-checked form of "this is the *only* debt". -/
-theorem prop_4_1_error_shape_f (r : ℕ) (D : ℝ) (hD : 0 < D) :
-    ∃ B C c ρ : ℝ, 0 < C ∧ 0 < c ∧ 0 < ρ ∧ ρ < 1 ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ j : ℕ → ℕ, GoodTuple n r j →
-      ∀ F : ℕ → ℕ → ℝ → ℂ, (∀ ℓ, ℓ < r → IsInPD D (Lnorm n) (F ℓ)) →
-        ‖(∫ α in Ioo (0 : ℝ) 1,
-              ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-            - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-          ≤ C * (Lnorm n) ^ B * deltaScale c ρ n :=
-  prop_4_1_error_shape_of_nonzero r D hD (nonzero_mode_small r D hD)
-
 end
 
 end Prop41Final
@@ -951,25 +935,6 @@ end Prop41Final
 Reproduced token-identically from `Kwon1002/Section4.lean` lines 137-144;
 placing it in `namespace Kwon1002` makes every identifier resolve exactly
 as it does there. -/
-
-theorem prop_4_1_marked_factorization_f (r : ℕ) (D A : ℝ) (hD : 0 < D) (hA : 0 < A) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ j : ℕ → ℕ, GoodTuple n r j →
-      ∀ F : ℕ → ℕ → ℝ → ℂ, (∀ ℓ, ℓ < r → IsInPD D (Lnorm n) (F ℓ)) →
-        ‖(∫ α in Ioo (0 : ℝ) 1,
-              ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-            - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-          ≤ C * (Lnorm n) ^ (-A) := by
-  obtain ⟨B, C, c, ρ, hC, hc, hρ0, hρ1, hbd⟩ := Prop41Final.prop_4_1_error_shape_f r D hD
-  refine ⟨C, hC, ?_⟩
-  filter_upwards [hbd, Prop41.eventually_rpow_mul_deltaScale_le A B c ρ hc hρ0 hρ1]
-    with n hn harith j hj F hF
-  calc ‖(∫ α in Ioo (0 : ℝ) 1,
-            ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-          - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-      ≤ C * (Lnorm n) ^ B * Prop41.deltaScale c ρ n := hn j hj F hF
-    _ = C * ((Lnorm n) ^ B * Prop41.deltaScale c ρ n) := by ring
-    _ ≤ C * (Lnorm n) ^ (-A) := mul_le_mul_of_nonneg_left harith hC.le
 
 end Kwon1002
 

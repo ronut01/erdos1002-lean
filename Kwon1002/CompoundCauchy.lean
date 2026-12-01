@@ -230,36 +230,6 @@ theorem tendsto_levyExponent_trunc (t : ℝ) (e : ℕ → ℝ) (_he0 : ∀ k, 0 
 
 /-! ## Part 3, the single input, and the target -/
 
-/-- **THE ONE SORRIED INPUT, the identification of the fixed-`ε` limit law
-(Proposition 5.1 + continuous mapping).**  For fixed `ε > 0` the weak limit
-`ρ` of the large-jump laws `largeProb c ε n` is the compound-Poisson law
-whose Lévy measure is `Λ` restricted to `{|x| > ε}`: there is a rate
-`r = Λ{|x| > ε}` and a jump distribution `ν` with `r · ν = Λ|_{|x|>ε}` such
-that `ρ` is Wang's compound-Poisson law `CP(r, ν)`.
-
-**Obstruction.**  This is display (37), `Ξ_n ⇒ PRM(Λ)`, together with the
-continuous-mapping step for the functional `x ↦ ∑ x·1{|x|>ε}` (legitimate
-because `Λ{|x| = ε} = 0` and the tails `|x| > R` can be removed by the
-uniform `C/R` bound).  In this repository it sits upstream of the present
-file: `Assembly5.largeJump_weak_limit` produces the limit `ρ` but not its
-identity, and Prop. 5.1 itself rests on `CauchyLaw.factorialMoment_convergence`
-(display (38)) via `LevyExponent.tuple_measure_convergence`.
-
-**No Wang-interface mismatch.**  The compound-Poisson *calculus* needed
-downstream is entirely available: `charFun_compoundPoisson_levy` below turns
-this measure-level identification into the exponent
-`∫_{|x|>ε}(e^{itx}-1) dΛ(x)` using only Wang's
-`charFun_continuousCompoundPoissonProbability`, and that is all the `ε ↓ 0`
-argument consumes. -/
-theorem largeJump_limit_compoundPoisson (c ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1)
-    (ρ : ProbabilityMeasure ℝ)
-    (hρ : Tendsto (fun n => largeProb c ε n) atTop (𝓝 ρ)) :
-    ∃ (r : ℝ≥0) (ν : ProbabilityMeasure ℝ),
-      (r : ℝ≥0∞) = levyIntensity {x : ℝ | ε < |x|} ∧
-      (r : ℝ≥0∞) • (ν : Measure ℝ) = levyIntensity.restrict {x : ℝ | ε < |x|} ∧
-      (ρ : Measure ℝ) = Erdos1002.continuousCompoundPoissonMeasure r ν := by
-  sorry
-
 /-- **The compound-Poisson exponent (proved).**  If `ρ = CP(r, ν)` with
 `r · ν = Λ|_{|x|>ε}`, then
 `charFun ρ t = exp(∫_{|x|>ε}(e^{itx}-1) dΛ(x))`.
@@ -318,64 +288,8 @@ theorem charFun_compoundPoisson_levy {ε : ℝ} (hε : 0 < ε) (t : ℝ)
   refine setIntegral_congr_fun hSm (fun x _ => ?_)
   ring
 
-/-- The characteristic function of the fixed-`ε` limit law, in the form the
-`ε ↓ 0` argument consumes.  Proved from the single input above. -/
-theorem charFun_largeJump_limit (c ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1)
-    (ρ : ProbabilityMeasure ℝ)
-    (hρ : Tendsto (fun n => largeProb c ε n) atTop (𝓝 ρ)) (t : ℝ) :
-    charFun (ρ : Measure ℝ) t
-      = Complex.exp (∫ x in {x : ℝ | ε < |x|},
-          (Complex.exp ((t : ℂ) * (x : ℂ) * Complex.I) - 1)
-            * (levyIntensityDensity x : ℂ)) := by
-  obtain ⟨r, ν, _hrate, hjump, hcp⟩ := largeJump_limit_compoundPoisson c ε hε0 hε1 ρ hρ
-  exact charFun_compoundPoisson_levy hε0 t ρ r ν hjump hcp
-
-/-- **Target, `Kwon1002.Assembly5.compound_tendsto_cauchy`, reproduced
-token-identically** (Assembly5.lean lines 373-378).
-
-Proved from `charFun_largeJump_limit` (the fixed-`ε` identification, above)
-and from nothing else sorried: the `ε ↓ 0` exponent limit, the vanishing of
-the imaginary part, the value `-|t|/(2π)` of the exponent, the characteristic
-function of `Cauchy(0,1/(2π))` (`FourierPairs.charFun_cauchyProb`) and Lévy
-continuity (`Erdos1002.levy_continuity_real`) are all proved. -/
-theorem compound_tendsto_cauchy (c : ℝ) (e : ℕ → ℝ)
-    (_he0 : ∀ k, 0 < e k) (_he1 : ∀ k, e k < 1) (_he : Tendsto e atTop (𝓝 0))
-    (ρ : ℕ → ProbabilityMeasure ℝ)
-    (_hρ : ∀ k, Tendsto (fun n => largeProb c (e k) n) atTop (𝓝 (ρ k))) :
-    Tendsto ρ atTop (𝓝 cauchyProb) := by
-  refine Erdos1002.levy_continuity_real ρ cauchyProb (fun t => ?_)
-  have hid : ∀ k : ℕ, charFun (ρ k : Measure ℝ) t
-      = ((Real.exp (∫ x in {x : ℝ | e k < |x|},
-          (Real.cos (t * x) - 1) * levyIntensityDensity x) : ℝ) : ℂ) := by
-    intro k
-    rw [charFun_largeJump_limit c (e k) (_he0 k) (_he1 k) (ρ k) (_hρ k) t,
-      levyExponent_complex_eq_real (_he0 k) t, ← Complex.ofReal_exp]
-  have hlim := tendsto_levyExponent_trunc t e _he0 _he
-  have hR : Tendsto (fun k : ℕ => Real.exp
-      (∫ x in {x : ℝ | e k < |x|}, (Real.cos (t * x) - 1) * levyIntensityDensity x))
-      atTop (𝓝 (Real.exp (-(|t| / (2 * Real.pi))))) :=
-    (Real.continuous_exp.tendsto _).comp hlim
-  have hC : Tendsto (fun k : ℕ => ((Real.exp
-      (∫ x in {x : ℝ | e k < |x|},
-        (Real.cos (t * x) - 1) * levyIntensityDensity x) : ℝ) : ℂ))
-      atTop (𝓝 ((Real.exp (-(|t| / (2 * Real.pi))) : ℝ) : ℂ)) := by
-    exact (Complex.continuous_ofReal.tendsto _).comp hR
-  simp only [hid]
-  rw [FourierPairs.charFun_cauchyProb t]
-  exact hC
-
 end
 
 end CompoundCauchy
 
 end Kwon1002
-
-
-/- **Token-identity check.**  The statement above is byte-identical to
-`Assembly5.lean` lines 373-377 (verified by `diff`); the following `example`
-verifies inside Lean that the two statements are the *same type*, i.e. that
-`largeProb` and `cauchyProb` resolve to the same constants here as there.
-(It mentions the still-sorried `Assembly5` declaration, so it is an
-anonymous `example` and nothing proved above depends on it.) -/
-example : @Kwon1002.Assembly5.compound_tendsto_cauchy
-    = @Kwon1002.CompoundCauchy.compound_tendsto_cauchy := rfl

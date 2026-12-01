@@ -8,7 +8,6 @@ import Erdos1002.GaussTransferAdjoint
 import Erdos1002.GaussTransferContraction
 import Erdos1002.GaussTransferCorrelation
 import Erdos1002.PsiMixing
-import Erdos1002.ContinuedFractions
 import Erdos1002.ContinuedFractionCylinderCounting
 import Erdos1002.CompoundPoisson
 import Erdos1002.ContinuousCompoundPoisson

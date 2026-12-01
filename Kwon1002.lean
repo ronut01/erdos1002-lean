@@ -1,6 +1,5 @@
 import Kwon1002.Statement
 import Kwon1002.GaussBasics
-import Kwon1002.SubstrateBridge
 import Kwon1002.Reciprocity
 import Kwon1002.GaussEstimates
 import Kwon1002.DigitTail
@@ -10,8 +9,6 @@ import Kwon1002.Display22
 import Kwon1002.TransferMixing
 import Kwon1002.TransferIdentity
 import Kwon1002.BVLasotaYorke
-import Kwon1002.BVScout
-import Kwon1002.BVIterate
 import Kwon1002.BVMixing
 import Kwon1002.MixingBV
 import Kwon1002.Bridge
@@ -31,7 +28,6 @@ import Kwon1002.PoissonLimit
 import Kwon1002.SmallJumps
 import Kwon1002.L2Estimate
 import Kwon1002.OffDiagonal
-import Kwon1002.OffDiagFinal
 import Kwon1002.CauchyLaw
 import Kwon1002.FourierPairs
 import Kwon1002.LevyExponent
@@ -39,25 +35,19 @@ import Kwon1002.TupleMeasure
 import Kwon1002.TupleFinal
 import Kwon1002.PoissonRoute
 import Kwon1002.CompoundCauchy
-import Kwon1002.FiveIndep
 import Kwon1002.Assembly5
 import Kwon1002.Finale
 import Kwon1002.FiveFinal
 import Kwon1002.CorFinal
 import Kwon1002.Discharge
-import Kwon1002.Section6
-import Kwon1002.Assembly
 import Kwon1002.ZeroMode
 import Kwon1002.RetainedCut
 import Kwon1002.Prop41Canon
 import Kwon1002.PhaseBounds
 import Kwon1002.TupleInputs
-import Kwon1002.CovarianceChain
 import Kwon1002.V5Identity31
 import Kwon1002.StationaryIdentity31
 import Kwon1002.V5Lemma33
-import Kwon1002.V5Lemma34
-import Kwon1002.V5Prop42
 import Kwon1002.Section6Skeleton
 import Kwon1002.Lemma61
 import Kwon1002.WindowLaws
@@ -110,7 +100,6 @@ import Kwon1002.SymbolLimit
 import Kwon1002.StepQuasi
 import Kwon1002.QuasiIndep
 import Kwon1002.CauchyJoin
-import Kwon1002.BandMass
 import Kwon1002.WindowCovariance
 import Kwon1002.WindowCovJoin
 import Kwon1002.PairLayerCake

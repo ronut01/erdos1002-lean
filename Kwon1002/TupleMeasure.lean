@@ -531,80 +531,12 @@ theorem tuple_measure_le (c : ℝ) (B : Set ℝ) {δ : ℝ} (hδ : 0 < δ)
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← mul_pow, div_div,
     ← div_eq_mul_inv]
 
-/-- **Input (I): display (35) in indicator form**, the one-level intensities
-sum to the Lévy intensity of `B`.
-
-This is the manuscript's `L·P(A W(Θ)/L ∈ dx) ⇒ c₀ x^{-2} dx` together with the
-count `#J_n = (1+o(1)) L/λ` of (39), read against the indicator of `B` rather
-than against `φ ∈ C_c^1`.  See the module docstring: the manuscript proves the
-vague form only, and the indicator form is what `poisson_count_limit` consumes.
-
-**Obstruction.** Not stated anywhere in `Kwon1002/` or in the substrate;
-needs (35) plus the §7 level count for `bulkIndices`. -/
-theorem oneLevel_intensity_limit (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) :
-    Tendsto (fun n : ℕ => ∑ j ∈ Finset.range (n + 1),
-        unifIoo.real (bulkMarkEvent c n B j)) atTop (𝓝 ((levyIntensity B).toReal)) := by
-  sorry
-
-/-- **Input (II): Proposition 4.1 in tuple form**, the ordered-distinct-tuple
-probabilities factorize into the one-level probabilities, with total error
-`o(1)` after summing over the `O(L^k)` tuples.
-
-This is the manuscript's paragraph "Non-good time tuples are `O_r(L^{r-1}H)` in
-number … On good tuples, Proposition 4.1 factors the expectation, and its error
-remains `o(1)` after summing `O(L^r)` tuples", *plus* the `a ≤ L^D` digit cut
-and the Jackson approximation that put the indicator of `B` into the symbol
-class `P_D(L)` of (24).
-
-**Obstruction (named).**  Discharging this needs
-`Kwon1002.prop_4_1_marked_factorization` (sorried, `Kwon1002/Section4.lean`;
-`Kwon1002.Prop41.prop_4_1_error_shape` is the remaining input there) together
-with `Kwon1002.nonGood_tuple_count'` (**proved**, `Kwon1002/Discharge.lean`)
-and `Kwon1002.digit_tail_product` (**proved**).  It also needs a bridge that
-the manuscript never states: Proposition 4.1 quantifies over the deterministic
-`bulkJ n` of display (19), while `bulkMarkEvent` uses the random
-`bulkIndices c α n` built from the §7 stopping time.  That bridge is the honest
-gap here, and it is a gap in §5 of the manuscript, not an artefact of the
-formalization. -/
-theorem tuple_quasi_independence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) (k : ℕ) :
-    Tendsto (fun n : ℕ =>
-        (∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-            unifIoo.real (Erdos1002.tupleEvent (bulkMarkEvent c n B) f))
-          - ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-              ∏ ℓ, unifIoo.real (bulkMarkEvent c n B (f ℓ)))
-      atTop (𝓝 0) := by
-  sorry
-
 end Inputs
 
 /-! ## Part D, the target
 
 `Kwon1002.LevyExponent.tuple_measure_convergence`, reproduced token-identically
 and derived from Part B plus the inputs of Part C. -/
-
-/-- **Displays (39)-(40)**, token-identical restatement of
-`Kwon1002.LevyExponent.tuple_measure_convergence`, derived from
-`tendsto_emb_sum_of_inputs` (proved), `singleLevel_measure_le` (proved),
-`oneLevel_intensity_limit` (sorried input I) and `tuple_quasi_independence`
-(sorried input II). -/
-theorem tuple_measure_convergence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) (k : ℕ) :
-    Tendsto (fun n : ℕ => ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-        unifIoo.real (Erdos1002.tupleEvent (bulkMarkEvent c n B) f))
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) := by
-  obtain ⟨δ, hδ, hBδ⟩ := _hB0
-  obtain ⟨C, hC, hCle⟩ := singleLevel_measure_le c B hδ hBδ
-  refine tendsto_emb_sum_of_inputs k (fun n => Finset.range (n + 1))
-    (fun n j => unifIoo.real (bulkMarkEvent c n B j)) _
-    ((levyIntensity B).toReal) (fun n => C / Lnorm n)
-    (fun n j => measureReal_nonneg) (fun n => div_nonneg hC.le (Lnorm_nonneg n))
-    ?_ ?_ ?_ ?_
-  · filter_upwards [hCle] with n hn j _ using hn j
-  · exact Filter.Tendsto.div_atTop tendsto_const_nhds tendsto_Lnorm_atTop
-  · exact oneLevel_intensity_limit c B _hB ⟨δ, hδ, hBδ⟩ _hBbd
-  · exact tuple_quasi_independence c B _hB ⟨δ, hδ, hBδ⟩ _hBbd k
 
 end
 

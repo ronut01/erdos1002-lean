@@ -680,17 +680,6 @@ example : ∀ (B : Set ℝ), MeasurableSet B →
             - 2 * lyapunov * (if Even j then Λe else Λo)| ≤ ε :=
   oneLevel_gaussKuzmin_intensity_intervals
 
-/-- The same check in the other direction: `TupleInputs`' declaration has the
-type this module's theorem proves. -/
-example : ∀ (B : Set ℝ), MeasurableSet B →
-    (∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) → (∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) →
-    IntervalClass.IsFiniteUnionOfIntervals B →
-    ∃ Λe Λo : ℝ, Λe + Λo = (levyIntensity B).toReal ∧
-      ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-        |Lnorm n * unifIoo.real (oneLevelEvent n B j)
-            - 2 * lyapunov * (if Even j then Λe else Λo)| ≤ ε :=
-  TupleInputs.oneLevel_gaussKuzmin_intensity_intervals
-
 /-! ## The consumer, on the same class
 
 `TupleInputs.deterministic_oneLevel_intensity` is derived from display (35) by

@@ -85,10 +85,6 @@ theorem nonzero_mode_small_unconditional (r : ℕ) (D : ℝ) (hD : 0 < D) :
   nlinarith [hX, e1.le, e2.le, e3.le, hC.le,
     mul_nonneg hX e1.le, mul_nonneg hX e2.le, mul_nonneg hX e3.le]
 
-/-- Machine check: the statement above **is** the canonical one. -/
-example : @nonzero_mode_small_unconditional
-    = @Kwon1002.ErrorShape.nonzero_mode_small := rfl
-
 /-- **Display (30), unconditional.**  The axiom-clean assembly
 `Prop41Final.prop_4_1_error_shape_of_nonzero` fed with the now-proved
 `v_s ≠ 0` branch.  Statement token-identical to

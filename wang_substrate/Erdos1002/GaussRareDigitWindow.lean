@@ -9,7 +9,8 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Erdos1002.GaussDigitAsymptotics
+import Erdos1002.GaussMeasure
+import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Erdos1002.GaussDynamics
 
 /-!

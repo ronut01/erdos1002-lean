@@ -547,12 +547,6 @@ end TailTransferJoin
 
 end Kwon1002
 
-/-- **Machine check.**  The theorem proved above carries the statement of the
-canonical residual `Kwon1002.CorFinal.bulk_offdiagonal_abs_far_sharp` token for
-token. -/
-example : @Kwon1002.CorFinal.bulk_offdiagonal_abs_far_sharp
-    = @Kwon1002.TailTransferJoin.bulk_offdiagonal_abs_far_sharp_proved := rfl
-
 /-- **Non-vacuity of join 3.**  `MultiLevel.multiLevel_transfer 2 2` quantifies
 over `GoodTuple n 2`, so the covariance estimate would be empty if `J_n` carried
 no good pair.  It does, for all large `n`.

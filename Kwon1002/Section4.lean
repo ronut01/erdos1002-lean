@@ -1,6 +1,8 @@
 import Kwon1002.GaussEstimates
 import Kwon1002.Marks
-import Kwon1002.SubstrateBridge
+import Kwon1002.Reciprocity
+import Erdos1002.GaussDynamics
+import Erdos1002.GaussMeasure
 
 /-!
 # §4, Marked factorization and resonances (Kwon, Props 4.1 and 4.2)
@@ -104,14 +106,6 @@ def GoodTuple (n r : ℕ) (j : ℕ → ℕ) : Prop :=
   (∀ i ℓ, i < ℓ → ℓ < r →
     200 * Hscale n ≤ |(j ℓ : ℝ) - ((mIndex n : ℝ) + (j i : ℝ)) / 2|)
 
-/-- The count of non-good `r`-tuples in `J_n` is `O_r(L^{r-1} H)`
-(the sentence between (26) and Proposition 4.1). -/
-theorem nonGood_tuple_count (r : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      (({j : ℕ → ℕ | IsAdmissibleTuple n r j} \ {j : ℕ → ℕ | GoodTuple n r j}).ncard : ℝ)
-        ≤ C * (Lnorm n) ^ (r - 1) * Hscale n := by
-  sorry
-
 /-! ## Proposition 4.1 (Marked factorization), display (27) -/
 
 /-- The stationary one-block mean `∫₀¹ ∫₀¹ F(a₁(x), θ) dθ dν(x)` on the
@@ -138,57 +132,12 @@ i.e. `(digit α (j-R), …, digit α (j+R-1))`, of length `2R`. -/
 def windowWord (R : ℕ) (α : ℝ) (j : ℕ) : Fin (2 * R) → ℕ :=
   fun t => digit α (j + (t : ℕ) - R)
 
-/-- **(31)** On its digit cylinder, every radius-`R` window character
-reduces mod 1 to a character in the two central coordinates `θ_j`,
-`θ_{j-1}`, with integer coefficients `A_w`, `B_w` depending only on the
-radius-`R` word `w`.
-
-**Reading.**  "Depending only on `w`" is rendered by quantifying `A`, `B`
-as functions of the word *before* `α`, `n`, `j` are introduced; the
-`(mod 1)` of (31) is the existential integer `m`.
-
-**Range.**  The manuscript sums `t = -R-1, …, R`, so the window reaches
-`θ_{j-R-1}` and the identity requires `j ≥ R+1`.  An earlier form of this
-statement summed only `t = -R, …, R` under `R ≤ j`, one coordinate short of
-the manuscript; it is widened here to the manuscript's own window.  Proved
-at that range as `V5Identity31.window_character_reduction_v5`. -/
-theorem window_character_reduction (R : ℕ) (c : Fin (2 * R + 2) → ℤ) :
-    ∃ A B : (Fin (2 * R) → ℕ) → ℤ,
-      ∀ α : ℝ, Irrational α → α ∈ Ioo (0 : ℝ) 1 → ∀ n j : ℕ, R + 1 ≤ j →
-        ∃ m : ℤ,
-          (∑ i : Fin (2 * R + 2), (c i : ℝ) * theta α n (j + (i : ℕ) - (R + 1)))
-            = (A (windowWord R α j) : ℝ) * theta α n j
-              + (B (windowWord R α j) : ℝ) * thetaPred α n j + (m : ℝ) := by
-  sorry
-
 /-! ## (32)-(33): cylinder-torus monomials and their frequencies -/
 
 /-- **(33)** `Q_j(r,s) = s q_j - r q_{j-1}`.  (`q_{-1} = 0`; the value at
 `j = 0` is never used, every `j` in play lying in `J_n`.) -/
 def Qfreq (α : ℝ) (j : ℕ) (r s : ℤ) : ℤ :=
   s * (denom α j : ℤ) - r * (denom α (j - 1) : ℤ)
-
-/-- **(33)**, the sentence "Its frequency is `(-1)^j Q_j(r,s)`": by (8)
-the torus part of a monomial at time `j` is the pure phase
-`e^{2πi n (-1)^j Q_j(r,s) α}`.  Needs `j ≥ 1`, since `Qfreq` reads
-`q_{j-1}` through truncated subtraction.
-
-**The standing §2 hypotheses on `α` are required.**  Without them the
-statement is false: `CharacterReduction.torusChar_monomial_frequency_false`
-refutes it at `α = 1/2`, `n = 1`, `j = 2`, `(r,s) = (0,1)`, where (8) fails
-because `α` is rational.  The manuscript carries `α` irrational in `(0,1)`
-throughout §2-§4, so this restores a hypothesis the prose assumes rather
-than changing the claim.
-
-Proved as `CharacterReduction.torusChar_monomial_frequency'`.  It cannot be
-discharged here, since its proof runs through `theta_eq_mod`, which lives
-downstream of this module; `CharacterReduction` carries a type-check guard
-tying that proof to this statement. -/
-theorem torusChar_monomial_frequency {α : ℝ} (hα : α ∈ Ioo (0 : ℝ) 1)
-    (hirr : Irrational α) (n j : ℕ) (hj : 1 ≤ j) (r s : ℤ) :
-    torusChar ((r : ℝ) * thetaPred α n j + (s : ℝ) * theta α n j)
-      = torusChar ((-1 : ℝ) ^ j * (Qfreq α j r s : ℝ) * (n : ℝ) * α) := by
-  sorry
 
 /-- **(32)** A *window symbol* of radius `R` and mode cap `K`: the data of
 a finite linear combination of cylinder-torus monomials

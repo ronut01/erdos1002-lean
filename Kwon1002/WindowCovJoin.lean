@@ -73,17 +73,6 @@ theorem bulk_offdiagonal_abs_far_sharp_of_detPairDecay (c : ℝ) (h : DetPairDec
             CorFinal.offdiagAbsTerm c ε n p ≤ ε / 2 :=
   WindowCov.abs_far_sharp_of_det_pair_decay c h
 
-/-- **Machine check.**  The conclusion just proved is the statement of the
-canonical residual `Kwon1002.CorFinal.bulk_offdiagonal_abs_far_sharp`: the
-statement text below is closed by the canonical declaration itself. -/
-example (c : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∃ B : Finset (ℕ × ℕ),
-        ((B.card : ℝ) ≤ κ * (Lnorm n) ^ 2 / (1 + Real.log (2 + Lnorm n)) ^ 3) ∧
-        ∑ p ∈ (Finset.range (n + 1) ×ˢ Finset.range (n + 1)) \ B,
-            CorFinal.offdiagAbsTerm c ε n p ≤ ε / 2 :=
-  CorFinal.bulk_offdiagonal_abs_far_sharp c
-
 end
 
 end WindowCovJoin

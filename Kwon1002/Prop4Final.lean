@@ -220,101 +220,6 @@ sorried `integral_eq_sum_modeTerm`, replaced by the proved
 `integral_eq_sum_modeTerm'` above.  The exponent produced is `B = 2Dr`; see
 the discussion in `ErrorShape`. -/
 
-theorem prop_4_1_error_shape'' (r : ℕ) (D : ℝ) (hD : 0 < D) :
-    ∃ B C c ρ : ℝ, 0 < C ∧ 0 < c ∧ 0 < ρ ∧ ρ < 1 ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ j : ℕ → ℕ, GoodTuple n r j →
-      ∀ F : ℕ → ℕ → ℝ → ℂ, (∀ ℓ, ℓ < r → IsInPD D (Lnorm n) (F ℓ)) →
-        ‖(∫ α in Ioo (0 : ℝ) 1,
-              ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-            - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-          ≤ C * (Lnorm n) ^ B * deltaScale c ρ n := by
-  classical
-  obtain ⟨C₂, ρ₂, hC₂, hρ₂0, hρ₂1, h2⟩ := zero_mode_factorization r D hD
-  obtain ⟨C₃, c₃, ρ₃, hC₃, hc₃, hρ₃0, hρ₃1, h3⟩ := nonzero_mode_small r D hD
-  have hc0 : (0 : ℝ) < min c₃ 200 := lt_min hc₃ (by norm_num)
-  have hr0 : (0 : ℝ) < max ρ₂ ρ₃ := lt_of_lt_of_le hρ₂0 (le_max_left _ _)
-  have hr1 : max ρ₂ ρ₃ < 1 := max_lt hρ₂1 hρ₃1
-  refine ⟨2 * D * r, C₂ + 3 ^ r * C₃, min c₃ 200, max ρ₂ ρ₃,
-    add_pos hC₂ (mul_pos (by positivity) hC₃), hc0, hr0, hr1, ?_⟩
-  have hLtend : Tendsto (fun n : ℕ => Lnorm n) atTop atTop :=
-    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  filter_upwards [h2, h3, hLtend.eventually (eventually_ge_atTop (1 : ℝ))]
-    with n hn2 hn3 hL1
-  intro j hj F hF
-  obtain ⟨cc, hcc⟩ := exists_representsPD r D (Lnorm n) F hF
-  have hL0 : (0 : ℝ) < Lnorm n := lt_of_lt_of_le zero_lt_one hL1
-  have hH1 : (1 : ℝ) ≤ Hscale n := by
-    rw [Hscale]; exact Real.one_le_rpow hL1 (by norm_num)
-  have hH0 : (0 : ℝ) ≤ Hscale n := le_trans zero_le_one hH1
-  have hX1 : (1 : ℝ) ≤ (Lnorm n) ^ (D * (r : ℝ)) :=
-    Real.one_le_rpow hL1 (by positivity)
-  have hX0 : (0 : ℝ) ≤ (Lnorm n) ^ (D * (r : ℝ)) := le_trans zero_le_one hX1
-  have hY : (Lnorm n) ^ (2 * D * (r : ℝ))
-      = (Lnorm n) ^ (D * (r : ℝ)) * (Lnorm n) ^ (D * (r : ℝ)) := by
-    rw [← Real.rpow_add hL0]; congr 1; ring
-  have hδ0 : (0 : ℝ) ≤ deltaScale (min c₃ 200) (max ρ₂ ρ₃) n := deltaScale_nonneg hr0 n
-  have hA : ‖modeTerm n r j cc 0 - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-      ≤ C₂ * (Lnorm n) ^ (D * (r : ℝ)) * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n := by
-    refine le_trans (hn2 j hj F cc hcc) ?_
-    have hbr := zero_branch_le_deltaScale (c := min c₃ 200) (ρ := max ρ₂ ρ₃) (ρ₂ := ρ₂)
-      n hρ₂0 hρ₂1 (le_max_left _ _) hc0 (min_le_right _ _) hH0
-    have hpos : (0 : ℝ) ≤ C₂ * (Lnorm n) ^ (D * (r : ℝ)) := by positivity
-    exact mul_le_mul_of_nonneg_left hbr hpos
-  have hBnd : ∀ v ∈ (modeTuples r D (Lnorm n)).erase 0,
-      ‖modeTerm n r j cc v‖
-        ≤ C₃ * (Lnorm n) ^ (D * (r : ℝ)) * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n := by
-    intro v hv
-    rcases Finset.mem_erase.1 hv with ⟨hv0, hvmem⟩
-    refine le_trans (hn3 j hj F cc hcc v hvmem hv0) ?_
-    have hbr := nonzero_branch_le_deltaScale (c := min c₃ 200) (ρ := max ρ₂ ρ₃)
-      (c₃ := c₃) (ρ₃ := ρ₃) n hr0 hr1 hρ₃0 (le_max_right _ _) hc0 (min_le_left _ _) hH0
-    have hpos : (0 : ℝ) ≤ C₃ * (Lnorm n) ^ (D * (r : ℝ)) := by positivity
-    exact mul_le_mul_of_nonneg_left hbr hpos
-  have hcardS : (((modeTuples r D (Lnorm n)).erase 0).card : ℝ)
-      ≤ 3 ^ r * (Lnorm n) ^ (D * (r : ℝ)) := by
-    refine le_trans ?_ (card_modeTuples_le r D (Lnorm n) hL1 hD.le)
-    exact_mod_cast Finset.card_erase_le
-  have hsum : ∑ v ∈ (modeTuples r D (Lnorm n)).erase 0, ‖modeTerm n r j cc v‖
-      ≤ (3 ^ r * (Lnorm n) ^ (D * (r : ℝ))) *
-          (C₃ * (Lnorm n) ^ (D * (r : ℝ)) * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n) := by
-    refine le_trans (Finset.sum_le_card_nsmul _ _ _ hBnd) ?_
-    rw [nsmul_eq_mul]
-    have hb0 : (0 : ℝ)
-        ≤ C₃ * (Lnorm n) ^ (D * (r : ℝ)) * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n := by
-      have : (0 : ℝ) ≤ C₃ * (Lnorm n) ^ (D * (r : ℝ)) := by positivity
-      exact mul_nonneg this hδ0
-    exact mul_le_mul_of_nonneg_right hcardS hb0
-  have h0mem : (0 : Fin r → ℤ) ∈ modeTuples r D (Lnorm n) := by
-    rw [modeTuples, Fintype.mem_piFinset]
-    intro i
-    have hzero : (0 : Fin r → ℤ) i = 0 := rfl
-    rw [hzero, modeBox, Finset.mem_Icc]
-    exact ⟨neg_nonpos.2 (Int.natCast_nonneg _), Int.natCast_nonneg _⟩
-  rw [integral_eq_sum_modeTerm' n r D j F cc hcc,
-    ← Finset.add_sum_erase _ (modeTerm n r j cc) h0mem]
-  have hrw : (modeTerm n r j cc 0
-        + ∑ v ∈ (modeTuples r D (Lnorm n)).erase 0, modeTerm n r j cc v)
-      - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)
-      = (modeTerm n r j cc 0 - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ))
-        + ∑ v ∈ (modeTuples r D (Lnorm n)).erase 0, modeTerm n r j cc v := by
-    ring
-  rw [hrw]
-  refine le_trans (norm_add_le _ _) ?_
-  refine le_trans (add_le_add le_rfl (norm_sum_le _ _)) ?_
-  refine le_trans (add_le_add hA hsum) ?_
-  rw [hY]
-  have hXX : (Lnorm n) ^ (D * (r : ℝ))
-      ≤ (Lnorm n) ^ (D * (r : ℝ)) * (Lnorm n) ^ (D * (r : ℝ)) := by
-    nlinarith
-  have hstep : C₂ * (Lnorm n) ^ (D * (r : ℝ)) * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n
-      ≤ C₂ * ((Lnorm n) ^ (D * (r : ℝ)) * (Lnorm n) ^ (D * (r : ℝ)))
-          * deltaScale (min c₃ 200) (max ρ₂ ρ₃) n := by
-    have h1 : C₂ * (Lnorm n) ^ (D * (r : ℝ))
-        ≤ C₂ * ((Lnorm n) ^ (D * (r : ℝ)) * (Lnorm n) ^ (D * (r : ℝ))) :=
-      mul_le_mul_of_nonneg_left hXX hC₂.le
-    exact mul_le_mul_of_nonneg_right h1 hδ0
-  nlinarith [hδ0, hX0, hC₃.le]
-
 /-! ## 7. The zero mode, reduced to Kwon's (17)
 
 `ErrorShape.zero_mode_factorization` is stated with the *Fourier-side* data
@@ -463,24 +368,5 @@ reproduction is literal rather than up to qualification.
 
 Proved from `Prop4Final.prop_4_1_error_shape''` and the fully proved
 `O_A(L^{-A})` reduction `Prop41.eventually_rpow_mul_deltaScale_le`. -/
-
-theorem prop_4_1_marked_factorization'' (r : ℕ) (D A : ℝ) (hD : 0 < D) (hA : 0 < A) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ j : ℕ → ℕ, GoodTuple n r j →
-      ∀ F : ℕ → ℕ → ℝ → ℂ, (∀ ℓ, ℓ < r → IsInPD D (Lnorm n) (F ℓ)) →
-        ‖(∫ α in Ioo (0 : ℝ) 1,
-              ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-            - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-          ≤ C * (Lnorm n) ^ (-A) := by
-  obtain ⟨B, C, c, ρ, hC, hc, hρ0, hρ1, hbd⟩ := Prop4Final.prop_4_1_error_shape'' r D hD
-  refine ⟨C, hC, ?_⟩
-  filter_upwards [hbd, Prop41.eventually_rpow_mul_deltaScale_le A B c ρ hc hρ0 hρ1]
-    with n hn harith j hj F hF
-  calc ‖(∫ α in Ioo (0 : ℝ) 1,
-            ∏ ℓ ∈ Finset.range r, F ℓ (digit α (j ℓ)) (theta α n (j ℓ)))
-          - ∏ ℓ ∈ Finset.range r, stationaryMean (F ℓ)‖
-      ≤ C * (Lnorm n) ^ B * Prop41.deltaScale c ρ n := hn j hj F hF
-    _ = C * ((Lnorm n) ^ B * Prop41.deltaScale c ρ n) := by ring
-    _ ≤ C * (Lnorm n) ^ (-A) := mul_le_mul_of_nonneg_left harith hC.le
 
 end Kwon1002

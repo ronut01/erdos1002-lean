@@ -254,58 +254,6 @@ lemma factorialMoment_eq_tupleSum (c : ℝ) {B : Set ℝ} (hB : MeasurableSet B)
   exact Erdos1002.integral_finiteEventCount_descFactorial (Finset.range (n + 1))
     (bulkMarkEvent c n B) k unifIoo (fun j _ => measurableSet_bulkMarkEvent c n hB j)
 
-/-- **The remaining obstruction (sorried): displays (39)-(40).**  The ordered
-`k`-tuple probabilities factorize asymptotically into `Λ(B)^k`.  This is the
-§4 quasi-independence input (Prop 4.1) together with the tuple bookkeeping of
-(39): Jackson approximation of `φ ∘ mark`, the `a ≤ L^D` digit cut, the
-`O(L^{r-1}H)` bad-tuple count and the parity/ordering partition.  Nothing
-below this line is assumed.
-
-**Gate, sharpened 2026-08-10 (stage D).**  `Kwon1002/TupleFinal.lean` reduces
-this statement to three residuals (the §7/§4 index-set bridge
-`bulk_window_bridge_tuple`, display (35) on the deterministic bulk, and
-`goodSet_mark_factorization` = Prop 4.1 for the mark event); the bad-tuple
-count and the diagonal bookkeeping are proved there.  The Prop-4.1 residual
-genuinely needs the **full** proposition, not only its zero mode: the mark
-indicator `1_B`, expanded in the digit-Fourier modes of (24), has nonzero
-modes, and the proved `Prop41Final.zero_mode_factorization_f` (axiom-clean,
-verified) covers mode `0` alone.  The nonzero-mode branch is *not* available:
-`ErrorShape.nonzero_mode_small` is sorried outright, and
-`ZeroMode.nonzero_mode_small` is sorry-tainted through the sorried
-`ZeroMode.nonzero_mode_three_step` (`#print axioms` verified for both).  The
-honest conditional shape is display-(20)-gated, and stage D closes the one
-gap of its step 1: `RetainedCut.nonzero_mode_cut_of_display20` (proved,
-axiom-clean) converts any `P42Cases.Display20` instance — the tree contains
-none — into the retained word family with `O(e^{-c₀√L})` discarded mass and
-the step-1 cut bound for every nonzero mode.  What remains open even
-conditionally on (20): step 2's Lebesgue-conditional stationary-mean
-replacement, both inequalities of (29), the Jackson/digit-cut passage putting
-`1_B` into `P_D(L)` (its provable half is `CovarianceChain` §9), and the two
-non-§4 residuals of `TupleFinal`. -/
-theorem tuple_measure_convergence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R) (k : ℕ) :
-    Tendsto (fun n : ℕ => ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-        unifIoo.real (Erdos1002.tupleEvent (bulkMarkEvent c n B) f))
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) := by
-  sorry
-
-/-- **Target 2 (reduced).**  Token-identical restatement of
-`Kwon1002.factorialMoment_convergence`, derived from
-`tuple_measure_convergence`. -/
-theorem factorialMoment_convergence (c : ℝ) (B : Set ℝ) (_hB : MeasurableSet B)
-    (_hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (_hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R)
-    (νs : ℕ → ProbabilityMeasure ℕ) (_hlaw : ∀ n, (νs n : Measure ℕ) = countLaw c n B)
-    (k : ℕ) :
-    Tendsto (fun n => Erdos1002.FactorialMomentMethod.factorialMoment (νs n) k)
-      atTop (𝓝 ((levyIntensity B).toReal ^ k)) := by
-  have h : (fun n => Erdos1002.FactorialMomentMethod.factorialMoment (νs n) k)
-      = fun n : ℕ => ∑ f : Fin k ↪ (Finset.range (n + 1) : Finset ℕ),
-          unifIoo.real (Erdos1002.tupleEvent (bulkMarkEvent c n B) f) := by
-    funext n
-    exact factorialMoment_eq_tupleSum c _hB νs _hlaw n k
-  rw [h]
-  exact tuple_measure_convergence c B _hB _hB0 _hBbd k
-
 /-! ### The integrability hypothesis of `poisson_count_limit`, discharged
 
 `Kwon1002.poisson_count_limit` currently *assumes* `hInt`.  It is in fact free:
@@ -342,22 +290,6 @@ theorem integrable_descFactorial_countLaw (c : ℝ) {B : Set ℝ} (hB : Measurab
     exact_mod_cast le_trans (Nat.descFactorial_le_pow m k) (Nat.pow_le_pow_left hm k)
   exact Integrable.mono' (integrable_const _)
     (measurable_of_countable _).aestronglyMeasurable hae
-
-/-- **Proposition 5.1, counting form, with only the §4 input left.**  This is
-`Kwon1002.poisson_count_limit` with *both* of its analytic hypotheses
-discharged: integrability is proved above, and display (38) is reduced to
-`tuple_measure_convergence`. -/
-theorem poisson_count_limit_of_tuple (c : ℝ) (B : Set ℝ) (hB : MeasurableSet B)
-    (hB0 : ∃ δ > 0, ∀ x ∈ B, δ ≤ |x|) (hBbd : ∃ R : ℝ, ∀ x ∈ B, |x| ≤ R)
-    (νs : ℕ → ProbabilityMeasure ℕ) (r : ℝ≥0)
-    (hlaw : ∀ n, (νs n : Measure ℕ) = countLaw c n B)
-    (hrate : (r : ℝ) = (levyIntensity B).toReal) :
-    Tendsto νs atTop
-      (𝓝 (Erdos1002.FactorialMomentMethod.poissonProbabilityMeasure r)) := by
-  refine Erdos1002.FactorialMomentMethod.tendsto_poisson_of_factorialMoments νs r
-    (integrable_descFactorial_countLaw c hB νs hlaw) fun k => ?_
-  rw [hrate]
-  exact factorialMoment_convergence c B hB hB0 hBbd νs hlaw k
 
 end Counts
 

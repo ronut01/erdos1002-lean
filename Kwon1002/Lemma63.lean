@@ -229,14 +229,6 @@ def GoodCylinderSelectionPairFirst (κ δ : ℝ) : Prop :=
         Real.exp (lyapunov * j - δ * Hscale n) ≤ (denom α j : ℝ) ∧
         Real.exp (-κ * Hscale n) * (denom α j : ℝ) ≤ |(Qfreq α j B A : ℝ)|
 
-/-- Statement identity: `GoodCylinderSelectionPairFirst` is the skeleton's
-amended statement.  This `example` elaborates the skeleton's sorried theorem
-as a term; it is a type check only, and nothing below uses it.  It is what
-detects any future drift between the two files. -/
-example : ∀ (κ δ : ℝ), 0 < κ → 0 < δ → κ + 3 * δ < 80 * lyapunov →
-    GoodCylinderSelectionPairFirst κ δ :=
-  _root_.Kwon1002.lemma_6_3_good_cylinder_selection
-
 /-- The defeating pair.  `Q_j` of (33) at `(A, B) = (q_{j-1}, q_j)` is
 `q_{j-1} q_j - q_j q_{j-1} = 0`; recall `Qfreq α j r s = s q_j - r q_{j-1}`,
 so the manuscript's pair `(A, B)` enters as `Qfreq α j B A`. -/
@@ -542,41 +534,6 @@ def CylinderCharacterStep (R : ℕ) (T : CylinderCharacterTest R) : Prop :=
   ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
     ‖(∫ w, T.eval w ∂(actualWindowLaw R n j)) - ∫ w, T.eval w ∂(windowLaw R)‖ < ε
 
-/-- Statement identity, type check only. -/
-example : ∀ (R : ℕ) (T : CylinderCharacterTest R), CylinderCharacterStep R T :=
-  _root_.Kwon1002.lemma_6_3_cylinder_character_step
-
-/-- **Open.**  The one-block step of Lemma 6.3, v5 lines 1180-1216.
-
-Obstruction, precisely.  `eval_actualWindow_phase` above discharges the
-algebraic half: after partitioning into complete depth-`d` cylinders over the
-finitely many words of `T.words`, the integrand against `actualWindowLaw` is
-`amp(w)` times the single phase `e(n(-1)^j Q_j α)` with `Q_j` constant on the
-cylinder.  Three inputs are then still missing.
-
-1. **The local `q`-estimate**, display (20) of the manuscript
-   (`Kwon1002.P42Cases.Display20`): it is what makes the retained union
-   `q_j ≥ e^{λj-δH}`, `q_t ≤ e^{λt+δH}` have full mass up to
-   `O(e^{-c_δ L^{1/2}})`, and it is absent from this development and from the
-   vendored substrate.  Without it the exponent comparison
-   `log(q_t²/(n|Q_j|)) ≤ -(80λ-κ-3δ)H + O(1)` of v5 line 1206 cannot be run.
-   `lemma_6_3_good_cylinder_selection_corrected` isolates exactly this
-   dependence.
-2. **Lemma 3.4 in the form used here**: `descendant_cylinder_estimate` (22) and
-   `descendant_phase_small` (23) are proved in the tree, but at prefix depth
-   `d` for the *fixed* window word; transporting them to the depth
-   `d ≤ j + R + M` of the truncated tests, uniformly in `j`, has not been done.
-3. **Uniform Gauss mixing on the vanishing-pair cylinders**, the `A_w = B_w = 0`
-   branch of v5 line 1189.  `Bridge.good_tuple_multiblock_mixing'` and
-   `MixingBV.lem_3_2_conditional_multiblock_mixing'` are the available forms;
-   neither is yet stated against `windowLaw R`, which needs
-   `measurable_stationaryWindow` and the invariance of `hatMu0` under `hatS`,
-   both open in `Section6Skeleton`. -/
-theorem lemma_6_3_cylinder_character_step (R : ℕ) (T : CylinderCharacterTest R) :
-    ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      ‖(∫ w, T.eval w ∂(actualWindowLaw R n j)) - ∫ w, T.eval w ∂(windowLaw R)‖ < ε := by
-  sorry
-
 /-! ## Target 4: uniform full-state transfer -/
 
 /-- Token-identical reproduction of the conclusion of
@@ -584,60 +541,6 @@ theorem lemma_6_3_cylinder_character_step (R : ℕ) (T : CylinderCharacterTest R
 def FullStateTransfer (R : ℕ) (G : WindowSpace R → ℂ) : Prop :=
   ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
     ‖(∫ w, G w ∂(actualWindowLaw R n j)) - ∫ w, G w ∂(windowLaw R)‖ < ε
-
-/-- Statement identity, type check only. -/
-example : ∀ (R : ℕ) (G : WindowSpace R → ℂ) (C : ℝ), Measurable G → (∀ w, ‖G w‖ ≤ C) →
-    windowLaw R {w | ¬ ContinuousAt G w} = 0 → FullStateTransfer R G :=
-  _root_.Kwon1002.lemma_6_3_full_state_transfer
-
-/-- **Open.**  Lemma 6.3, v5 lines 1166-1179.
-
-Obstruction, precisely.  Beyond `lemma_6_3_cylinder_character_step` above, the
-passage from the test class to a general bounded almost-everywhere continuous
-`G` needs four things that are not in the tree.
-
-1. **Digit truncation**, v5 lines 1218-1226.  `digit_tail_product` (3.1(ii)) is
-   proved and gives the `O_R(1/K)` tail bound for the actual law; the same
-   bound for the stationary law `windowLaw R` needs the digit-block marginal of
-   `windowLaw`, i.e. that pushing `hatMu0` forward along `stationaryWindow R`
-   and then reading a digit coordinate returns the Gauss digit law.
-   (`measurable_stationaryWindow`, which this note used to list as the missing
-   step, is proved in `Kwon1002/WindowLaws.lean`.)
-2. **Complete-quotient truncation**, v5 lines 1227-1233: replacing `x_{j+t}` by
-   its first `M` future digits costs `O_R(F_M^{-2})` in each coordinate, so
-   `ω_G(C_R F_M^{-2})` in the test value.  The recursion this rests on,
-   `1/x_t = a_t + x_{t+1}` almost surely on `WindowSpace R`, is
-   `Kwon1002.OrbitConsistent.inv_wX` of `Kwon1002/WindowMarginal.lean`; the
-   contraction estimate built on it is still not stated.
-3. **Stone-Weierstrass and tightness**, v5 lines 1235-1242.  Mathlib has
-   `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`,
-   but `WindowSpace R` is not compact, so the argument has to run on each
-   compact digit truncation and be glued by the tightness statement; neither
-   the truncation nor the tightness is stated.
-
-   **Which compact truncation.**  The compact object is
-   `Prop64.digitCapCube R K`, manuscript v8's `X_{R,K}`: the digit cap
-   `{a | ∀ i, a i ≤ K}` *times the closed unit cubes on the real and torus
-   blocks*.  `Prop64.isCompact_digitCapCube` and
-   `Prop64.measurableSet_digitCapCube` are proved.  Capping the digits alone is
-   **not** enough: `Prop64.digitCapEvent R K` constrains only the digit block,
-   and the Lean type `WindowSpace R` carries the real and torus blocks as full
-   copies of `ℝ` rather than as `[0,1]` and `T`, so `digitCapEvent` contains an
-   affine copy of `ℝ^{2R+1}` and is unbounded --- this is
-   `Prop64.not_isCompact_digitCapEvent`.  Earlier revisions of this note said
-   only "the digit block is `ℕ`-valued"; that diagnosis is incomplete, and
-   `digitCapEvent` is not the set to run Stone-Weierstrass on.
-4. **Portmanteau**, v5 lines 1242-1245.  Mathlib's
-   `MeasureTheory.tendsto_measure_of_tendsto_...` portmanteau family applies to
-   bounded almost-everywhere continuous functions, which is the right shape,
-   but it needs the weak convergence of `actualWindowLaw R n j` along a
-   subsequence, hence the tightness of item 3. -/
-theorem lemma_6_3_full_state_transfer (R : ℕ) (G : WindowSpace R → ℂ) (C : ℝ)
-    (hGmeas : Measurable G) (hGbdd : ∀ w, ‖G w‖ ≤ C)
-    (hGcont : windowLaw R {w | ¬ ContinuousAt G w} = 0) :
-    ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n,
-      ‖(∫ w, G w ∂(actualWindowLaw R n j)) - ∫ w, G w ∂(windowLaw R)‖ < ε := by
-  sorry
 
 end
 

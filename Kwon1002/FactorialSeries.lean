@@ -470,10 +470,3 @@ end Kwon1002
 statement of `Kwon1002.CorFinal.largeSum_charFun_limit`, token for token.  The
 `example` mentions a sorried declaration, so it is anonymous and nothing proved
 above depends on it. -/
-example : ∀ (c ε : ℝ), 0 < ε → ε < 1 → ∀ t : ℝ,
-    Filter.Tendsto (fun n : ℕ => ∫ α in Set.Ioo (0 : ℝ) 1,
-        Complex.exp ((t : ℂ) * (Kwon1002.Assembly5.largeSum c ε α n : ℂ) * Complex.I)) Filter.atTop
-      (nhds (Complex.exp (∫ x in {x : ℝ | ε < |x|},
-          (Complex.exp ((t : ℂ) * (x : ℂ) * Complex.I) - 1)
-            * (Kwon1002.levyIntensityDensity x : ℂ)))) :=
-  @Kwon1002.CorFinal.largeSum_charFun_limit
