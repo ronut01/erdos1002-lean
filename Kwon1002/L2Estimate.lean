@@ -121,7 +121,7 @@ theorem integral_sq_le_of_tail {Ω : Type*} [MeasurableSpace Ω] (ν : Measure �
           refine ENNReal.ofReal_le_ofReal ?_
           rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
           nlinarith
-        exact le_trans (mul_le_mul_right' h1 _) h2
+        exact le_trans (mul_le_mul_left h1 _) h2
       · have hempty : {a | t < f a} = (∅ : Set Ω) := by
           ext a
           simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]

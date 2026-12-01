@@ -456,7 +456,7 @@ theorem natExtMap_measurePreserving : MeasurePreserving natExtMap hatNu hatNu :=
     have h1 : (((natExtMap ⁻¹' S) ∩ (Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)) : Set (ℝ × ℝ))
         =ᵐ[volume] (((natExtMap ⁻¹' S) ∩ ((⋃ n : ℕ, branch (n + 1)) ×ˢ Ioo (0 : ℝ) 1)) :
           Set (ℝ × ℝ)) :=
-      (Filter.EventuallyEq.refl _ (natExtMap ⁻¹' S)).inter (prod_ae_eq_left iUnion_branch_ae_eq).symm
+      ae_eq_set_inter (Filter.EventuallyEq.refl _ (natExtMap ⁻¹' S)) (prod_ae_eq_left iUnion_branch_ae_eq).symm
     refine h1.trans (Filter.EventuallyEq.of_eq ?_)
     rw [Set.iUnion_prod_const, Set.inter_iUnion]
     exact Set.iUnion_congr (fun n => Set.inter_comm _ _)
@@ -464,7 +464,7 @@ theorem natExtMap_measurePreserving : MeasurePreserving natExtMap hatNu hatNu :=
       =ᵐ[volume] ((⋃ n : ℕ, (Ioo (0 : ℝ) 1 ×ˢ branch (n + 1)) ∩ S) : Set (ℝ × ℝ)) := by
     have h1 : ((S ∩ (Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)) : Set (ℝ × ℝ))
         =ᵐ[volume] ((S ∩ (Ioo (0 : ℝ) 1 ×ˢ (⋃ n : ℕ, branch (n + 1)))) : Set (ℝ × ℝ)) :=
-      (Filter.EventuallyEq.refl _ S).inter (prod_ae_eq_right iUnion_branch_ae_eq).symm
+      ae_eq_set_inter (Filter.EventuallyEq.refl _ S) (prod_ae_eq_right iUnion_branch_ae_eq).symm
     refine h1.trans (Filter.EventuallyEq.of_eq ?_)
     rw [Set.prod_iUnion, Set.inter_iUnion]
     exact Set.iUnion_congr (fun n => Set.inter_comm _ _)

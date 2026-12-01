@@ -61,8 +61,9 @@ lemma measurable_gammaTan (γ : ℝ) : Measurable (fun θ : ℝ => γ * Real.tan
 def cauchyMeasure (γ : ℝ) : Measure ℝ := arcMeasure.map (fun θ => γ * Real.tan θ)
 
 instance cauchyMeasure.isProbabilityMeasure (γ : ℝ) :
-    IsProbabilityMeasure (cauchyMeasure γ) :=
-  Measure.isProbabilityMeasure_map (measurable_gammaTan γ).aemeasurable
+    IsProbabilityMeasure (cauchyMeasure γ) := by
+  unfold cauchyMeasure
+  infer_instance
 
 /-- The arc-slice of a lower half-line under `θ ↦ γ tan θ` is an interval. -/
 lemma cauchy_preimage_Iic {γ : ℝ} (hγ : 0 < γ) (x : ℝ) :

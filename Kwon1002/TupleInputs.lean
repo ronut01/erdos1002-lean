@@ -647,7 +647,7 @@ theorem deterministic_oneLevel_intensity (B : Set ℝ) (_hB : MeasurableSet B)
   have hdiff : Tendsto
       (fun n : ℕ => (∑ j ∈ bulkJ n, unifIoo.real (oneLevelEvent n B j)) - G n)
       atTop (𝓝 0) := by
-    rw [NormedAddCommGroup.tendsto_nhds_zero]
+    rw [NormedAddGroup.tendsto_nhds_zero]
     intro ε' hε'
     have hεpos : (0 : ℝ) < ε' * lyapunov / 4 := by positivity
     have hcard : ∀ᶠ n : ℕ in atTop, ((bulkJ n).card : ℝ) / Lnorm n ≤ 2 / lyapunov := by

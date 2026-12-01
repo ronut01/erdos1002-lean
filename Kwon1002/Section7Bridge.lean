@@ -102,8 +102,8 @@ theorem abs_remainderSum_diff_le {α : ℝ} (hα : α ∈ Ioo (0 : ℝ) 1) (hirr
       _ = Czero * (2 * (StopWin.bdryLen c n : ℝ) + 2 * (StopWin.trimAmt n : ℝ) + 1) := by ring
   have hsplit : ∑ j ∈ P, g j - ∑ j ∈ Q, g j
       = ∑ j ∈ P \ Q, g j - ∑ j ∈ Q \ P, g j := by
-    have h1 := Finset.sum_inter_add_sum_diff P Q g
-    have h2 := Finset.sum_inter_add_sum_diff Q P g
+    have h1 := Finset.sum_inter_add_sum_sdiff P Q g
+    have h2 := Finset.sum_inter_add_sum_sdiff Q P g
     rw [Finset.inter_comm Q P] at h2
     linarith
   have hdiff : Master.randRemainderSum c α n - Master.detRemainderSum α n

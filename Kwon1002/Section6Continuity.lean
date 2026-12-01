@@ -65,7 +65,7 @@ lemma continuousAt_windowCarryCast_of_regular {R : ℕ} {w : WindowSpace R}
         (((continuous_wX _).continuousAt.mul
           (hprev.add (continuous_wTh _).continuousAt)).sub
           (continuous_wTh _).continuousAt)
-      simpa only [windowCarry, carryMap] using
+      simpa only [windowCarry, carryMap, Function.comp_def] using
         (continuousAt_ceil_of_nonIntegral
           (hw.2.1 k (by omega) (windowCarry R w k))).comp_of_eq hinner rfl
 
@@ -143,7 +143,7 @@ lemma stateBoundary_null (d n : ℤ) : hatMu0 (stateBoundary d n) = 0 := by
   rw [hatMu0_eq_prod]
   rw [Measure.measure_prod_null (measurableSet_stateBoundary d n)]
   filter_upwards with p
-  simpa only [stateBoundary, torusBoundary, preimage_setOf_eq] using
+  simpa only [stateBoundary, torusBoundary, preimage_setOf_eq, Pi.zero_apply] using
     torusBoundary_null p.1 d n
 
 lemma ae_state_nonIntegral :

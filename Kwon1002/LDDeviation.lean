@@ -241,7 +241,7 @@ private lemma tail_lower {C₁ : ℝ} (hC₁ : 1 ≤ C₁) {u : ℝ} (hu : 0 ≤
   have habs : ∀ α : ℝ, |-(hatSum u W r α)| ≤ (r:ℝ) * (u + 2) := fun α => by
     rw [abs_neg]; exact abs_hatSum_le hu W r α
   have hcher := chernoff ((measurable_hatSum u W r).neg) habs hσ0.le z
-  simp only [mul_neg] at hcher
+  simp only [Pi.neg_apply, mul_neg] at hcher
   have hquad : C₁ * σ ^ 2 * r ≤ σ * z / 4 := by
     have h1 : σ ≤ z / (4 * C₁ * r) := min_le_left _ _
     have h2 : σ * (4 * C₁ * r) ≤ z / (4 * C₁ * r) * (4 * C₁ * r) :=

@@ -509,7 +509,8 @@ theorem gaussMeasure_real_gaussOrbit_preimage
     (map_gaussMap_iterate_gaussMeasure n)
   change (Measure.map (gaussMap^[n]) gaussMeasure) s = gaussMeasure s at hmap
   rw [Measure.map_apply (measurable_gaussMap.iterate n) hs] at hmap
-  simpa only [measureReal_def, gaussOrbit] using congrArg ENNReal.toReal hmap
+  simp only [measureReal_def]
+  exact congrArg ENNReal.toReal hmap
 
 theorem gaussMeasure_real_gaussPrefixExceptional (b : ℕ) :
     gaussMeasure.real (gaussPrefixExceptional b) = 0 := by

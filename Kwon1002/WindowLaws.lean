@@ -113,11 +113,11 @@ theorem measurable_windowProj {R' R : ℕ} (h : R ≤ R') :
     Measurable (windowProj (R' := R') (R := R) h) := by
   unfold windowProj
   apply Measurable.prodMk
-  · exact measurable_pi_lambda _ fun i => (measurable_pi_apply _).comp measurable_fst
+  · exact Measurable.of_eval fun i => (measurable_pi_apply _).comp measurable_fst
   · apply Measurable.prodMk
-    · exact measurable_pi_lambda _ fun i =>
+    · exact Measurable.of_eval fun i =>
         (measurable_pi_apply _).comp (measurable_fst.comp measurable_snd)
-    · exact measurable_pi_lambda _ fun i =>
+    · exact Measurable.of_eval fun i =>
         (measurable_pi_apply _).comp (measurable_snd.comp measurable_snd)
 
 /-- The projection is compatible with the actual windows: whenever both
@@ -166,13 +166,13 @@ lemma measurable_hatSzpow (t : ℤ) : Measurable (hatSzpow t) := by
 theorem measurable_stationaryWindow (R : ℕ) : Measurable (stationaryWindow R) := by
   unfold stationaryWindow
   apply Measurable.prodMk
-  · exact measurable_pi_lambda _ fun i =>
+  · exact Measurable.of_eval fun i =>
       (Prop42.measurable_digitNat 0).comp
         (measurable_fst.comp (measurable_fst.comp (measurable_hatSzpow _)))
   · apply Measurable.prodMk
-    · exact measurable_pi_lambda _ fun i =>
+    · exact Measurable.of_eval fun i =>
         measurable_fst.comp (measurable_fst.comp (measurable_hatSzpow _))
-    · exact measurable_pi_lambda _ fun i =>
+    · exact Measurable.of_eval fun i =>
         measurable_snd.comp (measurable_snd.comp (measurable_hatSzpow _))
 
 /-- `μ_R` is a probability measure: the pushforward of the probability
@@ -181,7 +181,7 @@ stationary window. -/
 instance isProbabilityMeasure_windowLaw (R : ℕ) :
     IsProbabilityMeasure (windowLaw R) := by
   show IsProbabilityMeasure (hatMu0.map (stationaryWindow R))
-  exact Measure.isProbabilityMeasure_map (measurable_stationaryWindow R).aemeasurable
+  exact inferInstance
 
 /-- **(`(π_{R',R})_* μ_{R'} = μ_R`)**, v5 line 1165. -/
 theorem windowProj_map_windowLaw {R' R : ℕ} (h : R ≤ R') :
@@ -224,10 +224,10 @@ theorem measurable_actualWindow (R n j : ℕ) :
     Measurable fun α : ℝ => actualWindow R α n j := by
   unfold actualWindow
   apply Measurable.prodMk
-  · exact measurable_pi_lambda _ fun i => Prop42.measurable_digitNat _
+  · exact Measurable.of_eval fun i => Prop42.measurable_digitNat _
   · apply Measurable.prodMk
-    · exact measurable_pi_lambda _ fun i => measurable_gaussIter _
-    · exact measurable_pi_lambda _ fun i => measurable_theta n _
+    · exact Measurable.of_eval fun i => measurable_gaussIter _
+    · exact Measurable.of_eval fun i => measurable_theta n _
 
 /-- The actual-window analogue of `windowProj_map_windowLaw`, on the
 range `R' + 1 ≤ j` where the radius-`R'` window is defined. -/

@@ -76,7 +76,7 @@ theorem measReal_ge_le_of_eLpNorm_le {μ : Measure ℝ} [IsFiniteMeasure μ] {f 
   have hne0 : ENNReal.ofReal ε ≠ 0 := by
     simp [ENNReal.ofReal_eq_zero, not_le, hε]
   have hcheb := meas_ge_le_mul_pow_eLpNorm_enorm μ (p := 2) (f := f)
-      (by norm_num) (by norm_num) hf hne0 (fun h => absurd h ENNReal.ofReal_ne_top)
+      (by norm_num) (by norm_num) hne0 (fun h => absurd h ENNReal.ofReal_ne_top)
   have h2 : ((2 : ℝ≥0∞).toReal) = 2 := by norm_num
   rw [h2] at hcheb
   have hstep : μ {α : ℝ | ε ≤ |f α|} ≤ ENNReal.ofReal ((t / ε) ^ 2) := by
@@ -84,7 +84,7 @@ theorem measReal_ge_le_of_eLpNorm_le {μ : Measure ℝ} [IsFiniteMeasure μ] {f 
     refine hcheb.trans ?_
     have hmono : eLpNorm f 2 μ ^ (2 : ℝ) ≤ (ENNReal.ofReal t) ^ (2 : ℝ) :=
       ENNReal.rpow_le_rpow h (by norm_num)
-    refine (mul_le_mul_left' hmono _).trans ?_
+    refine (mul_le_mul_right hmono _).trans ?_
     have hinv : (ENNReal.ofReal ε)⁻¹ = ENNReal.ofReal ε⁻¹ :=
       (ENNReal.ofReal_inv_of_pos hε).symm
     rw [hinv]
@@ -108,7 +108,7 @@ theorem tendsto_measReal_of_eLpNorm {μ : Measure ℝ} [IsFiniteMeasure μ] {f :
     (h : ∀ η : ℝ, 0 < η → ∀ᶠ n : ℕ in atTop, eLpNorm (f n) 2 μ ≤ ENNReal.ofReal η)
     {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n : ℕ => μ.real {α : ℝ | ε ≤ |f n α|}) atTop (𝓝 0) := by
-  rw [NormedAddCommGroup.tendsto_nhds_zero]
+  rw [NormedAddGroup.tendsto_nhds_zero]
   intro η hη
   have hspos : 0 < Real.sqrt (η / 2) := Real.sqrt_pos.mpr (by linarith)
   have ht : 0 < ε * Real.sqrt (η / 2) := by positivity
@@ -127,14 +127,14 @@ theorem eLpNorm_center_le {μ : Measure ℝ} [IsProbabilityMeasure μ] {Z : ℝ 
     eLpNorm (fun α => Z α - ∫ β, Z β ∂μ) 2 μ ≤ 2 * eLpNorm Z 2 μ := by
   have h1 : eLpNorm (fun α => Z α - ∫ β, Z β ∂μ) 2 μ
       ≤ eLpNorm Z 2 μ + eLpNorm (fun _ : ℝ => ∫ β, Z β ∂μ) 2 μ :=
-    eLpNorm_sub_le hZ.1 aestronglyMeasurable_const (by norm_num)
+    eLpNorm_sub_le (by norm_num)
   have h2 : eLpNorm (fun _ : ℝ => ∫ β, Z β ∂μ) 2 μ = ‖∫ β, Z β ∂μ‖ₑ := by
     rw [eLpNorm_const' _ (by norm_num) (by norm_num)]
     simp
   have h3 : ‖∫ β, Z β ∂μ‖ₑ ≤ eLpNorm Z 2 μ := by
     calc ‖∫ β, Z β ∂μ‖ₑ ≤ ∫⁻ β, ‖Z β‖ₑ ∂μ := enorm_integral_le_lintegral_enorm _
-      _ = eLpNorm Z 1 μ := eLpNorm_one_eq_lintegral_enorm.symm
-      _ ≤ eLpNorm Z 2 μ := eLpNorm_le_eLpNorm_of_exponent_le (by norm_num) hZ.1
+      _ = eLpNorm Z 1 μ := (eLpNorm_one_eq_lintegral_enorm hZ.aestronglyMeasurable).symm
+      _ ≤ eLpNorm Z 2 μ := eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
   rw [h2] at h1
   calc eLpNorm (fun α => Z α - ∫ β, Z β ∂μ) 2 μ ≤ eLpNorm Z 2 μ + eLpNorm Z 2 μ := by
         exact h1.trans (by gcongr)
@@ -182,7 +182,7 @@ theorem eLpNorm_centeredAvg_le {L b : ℝ} {s : Finset ℕ} {Z : ℕ → ℝ →
   set g : ℕ → ℝ → ℝ := fun j α => (-1 : ℝ) ^ j * (Z j α - ∫ β, Z j β ∂μ) with hg
   have hgmeas : ∀ j ∈ s, AEStronglyMeasurable (g j) μ := by
     intro j hj
-    exact (((hZ j hj).1).sub aestronglyMeasurable_const).const_mul _
+    exact (((hZ j hj).aestronglyMeasurable).sub aestronglyMeasurable_const).const_mul _
   have hkey : ∀ j ∈ s, eLpNorm (g j) 2 μ ≤ 2 * ENNReal.ofReal b := by
     intro j hj
     have hsm : g j = ((-1 : ℝ) ^ j) • (fun α => Z j α - ∫ β, Z j β ∂μ) := rfl
@@ -200,7 +200,7 @@ theorem eLpNorm_centeredAvg_le {L b : ℝ} {s : Finset ℕ} {Z : ℕ → ℝ →
     have hfun : (fun α => ∑ j ∈ s, g j α) = ∑ j ∈ s, g j := by
       funext α; simp
     rw [hfun]
-    exact eLpNorm_sum_le (μ := μ) (p := 2) (f := g) (s := s) hgmeas (by norm_num)
+    exact eLpNorm_sum_le (μ := μ) (p := 2) (f := g) (s := s) (by norm_num)
   rw [hcs, eLpNorm_const_smul, hLn]
   calc ENNReal.ofReal (1 / L) * eLpNorm (fun α => ∑ j ∈ s, g j α) 2 μ
       ≤ ENNReal.ofReal (1 / L) * ∑ j ∈ s, eLpNorm (g j) 2 μ := by gcongr
@@ -269,8 +269,7 @@ theorem poly_centered_avg_L2_tendsto_zero (R M K : ℕ) (P : WindowSymbol (R + M
     Tendsto (fun n : ℕ => eLpNorm
         (centeredAvg (Lnorm n) (bulkJ n) (fun j α => (P.at α n j).re)) 2
         (volume.restrict (Ioo (0 : ℝ) 1))) atTop (𝓝 0) := by
-  simpa [centeredAvg, Prop64Variance.varianceCenteredAvg] using
-    Prop64Variance.poly_centered_avg_L2_tendsto_zero R M K P
+  exact Prop64Variance.poly_centered_avg_L2_tendsto_zero R M K P
 
 /-- The §2 carry `u_j = {N_j x_j}` is a measurable function of `α`. -/
 theorem measurable_carry (n j : ℕ) : Measurable fun α : ℝ => carry α n j := by
@@ -290,7 +289,7 @@ theorem measurable_Bremainder (n j : ℕ) : Measurable fun α : ℝ => Bremainde
       (hc.div measurable_const)
   have hmark : Measurable fun α : ℝ => (digit α j : ℝ) * W (theta α n j) :=
     (measurable_digitCast j).mul (measurable_W.comp (measurable_theta n j))
-  simpa [Bremainder] using hPhi.sub hmark
+  exact hPhi.sub hmark
 
 /-- **Input (`L²` membership).**  `B_j` is a bounded measurable function
 of `α`: measurability is `measurable_Bremainder`, and the pointwise bound
@@ -470,7 +469,7 @@ theorem measurable_BremainderTrunc (R n j : ℕ) :
         (measurable_const.mul (measurable_gaussIter j))).sub (hu.div measurable_const)
   have hmark : Measurable fun α : ℝ => (digit α j : ℝ) * W (theta α n j) :=
     (measurable_digitCast j).mul (measurable_W.comp (measurable_theta n j))
-  simpa [BremainderTrunc] using hPhi.sub hmark
+  exact hPhi.sub hmark
 
 /-- **Input (`L²` membership).**  The carry-truncated remainder is a
 bounded measurable function of `α`: `measurable_BremainderTrunc` and the
@@ -492,7 +491,7 @@ theorem measurable_symbolAt {R K : ℕ} (P : WindowSymbol R K) (n j : ℕ) :
   refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
     Measurable.mul ?_ ?_
   · exact (Measurable.of_discrete (f := fun v : Fin (2 * R) → ℕ => P.coeff v r s)).comp
-      (measurable_pi_lambda _ fun _ => Prop42.measurable_digitNat _)
+      (Measurable.of_eval fun _ => Prop42.measurable_digitNat _)
   · exact Prop42.continuous_torusChar.measurable.comp
       (((Prop42.measurable_thetaPred n j).const_mul _).add
         ((measurable_theta n j).const_mul _))
@@ -956,7 +955,7 @@ theorem measurable_Bwindow (R : ℕ) : Measurable (Bwindow R) := by
     (measurable_from_top (f := fun m : ℕ => (m : ℝ))).comp (measurable_wA R 0)
   have hmark : Measurable fun w : WindowSpace R => ((wA w 0 : ℝ) * W (wTh w 0)) :=
     hAreal.mul hW
-  simpa only [Bwindow] using hPhi.sub hmark
+  exact hPhi.sub hmark
 
 /-- `BwindowRep` is Borel measurable. -/
 theorem measurable_BwindowRep (R : ℕ) : Measurable (BwindowRep R) := by
@@ -1176,15 +1175,21 @@ private def DenseElt.star (G : DenseElt R) : DenseElt R where
   c l t := -G.c l t
 
 private theorem qeval_zero (w : QWindow R) : (DenseElt.zero R).qeval w = 0 := by
-  simp [DenseElt.qeval, DenseElt.zero]
+  unfold DenseElt.qeval
+  change (∑ l : Fin 0, _) = (0 : ℂ)
+  exact Fin.sum_univ_zero _
 
 private theorem qeval_add (G H : DenseElt R) (w : QWindow R) :
     (G.add H).qeval w = G.qeval w + H.qeval w := by
-  simp [DenseElt.qeval, DenseElt.add, Fin.sum_univ_add]
+  unfold DenseElt.qeval
+  change (∑ l : Fin (G.len + H.len), _) = _
+  rw [Fin.sum_univ_add]
+  simp [DenseElt.add]
 
 private theorem qeval_mul (G H : DenseElt R) (w : QWindow R) :
     (G.mul H).qeval w = G.qeval w * H.qeval w := by
   simp only [DenseElt.qeval, DenseElt.mul]
+  change (∑ l : Fin (G.len * H.len), _) = _
   have hmf (l : Fin (G.len * H.len)) :
       UnitAddTorus.mFourier
           (fun t => G.c (finProdFinEquiv.symm l).1 t + H.c (finProdFinEquiv.symm l).2 t)
@@ -1240,8 +1245,10 @@ private theorem qeval_ofContinuousOnK (K : Set (QWindow R)) (hK : IsCompact K)
     (g : (Fin (2 * R + 1) → ℝ) → ℂ) (hg : Continuous g)
     {w : QWindow R} (hw : w ∈ K) :
     (DenseElt.ofContinuousOnK K hK g hg).qeval w = g w.2.1 := by
-  simp only [DenseElt.qeval, DenseElt.ofContinuousOnK, Finset.univ_unique,
-    Fin.default_eq_zero, Finset.sum_singleton, fst_mem_digitWords hK hw, if_pos,
+  unfold DenseElt.qeval
+  change (∑ l : Fin 1, _) = _
+  rw [Fin.sum_univ_one]
+  simp only [DenseElt.ofContinuousOnK, fst_mem_digitWords hK hw, if_pos,
     one_mul]
   rw [show (fun _ : Fin (2 * R + 2) => (0 : ℤ)) = 0 by rfl,
     UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
@@ -1262,7 +1269,10 @@ private theorem qeval_monomialOnK (K : Set (QWindow R)) (hK : IsCompact K)
     (c : Fin (2 * R + 2) → ℤ) {w : QWindow R} (hw : w ∈ K) :
     (DenseElt.monomialOnK K hK g hg c).qeval w =
       g w.2.1 * UnitAddTorus.mFourier c w.2.2 := by
-  simp [DenseElt.qeval, DenseElt.monomialOnK, fst_mem_digitWords hK hw]
+  unfold DenseElt.qeval
+  change (∑ l : Fin 1, _) = _
+  rw [Fin.sum_univ_one]
+  simp [DenseElt.monomialOnK, fst_mem_digitWords hK hw]
 
 private def DenseElt.digitIndicator (a : Fin (2 * R + 1) → ℕ) : DenseElt R where
   len := 1
@@ -1275,8 +1285,10 @@ private def DenseElt.digitIndicator (a : Fin (2 * R + 1) → ℕ) : DenseElt R w
 
 private theorem qeval_digitIndicator (a : Fin (2 * R + 1) → ℕ) (w : QWindow R) :
     (DenseElt.digitIndicator a).qeval w = if w.1 = a then 1 else 0 := by
-  simp only [DenseElt.qeval, DenseElt.digitIndicator, Finset.univ_unique,
-    Fin.default_eq_zero, Finset.sum_singleton, mul_one]
+  unfold DenseElt.qeval
+  change (∑ l : Fin 1, _) = _
+  rw [Fin.sum_univ_one]
+  simp only [DenseElt.digitIndicator, mul_one]
   rw [show (fun _ : Fin (2 * R + 2) => (0 : ℤ)) = 0 by rfl,
     UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
 
@@ -1320,7 +1332,8 @@ def denseEltStarSubalgebra (K : Set (QWindow R)) (hK : IsCompact K) :
     intro z
     refine ⟨DenseElt.ofContinuousOnK K hK (fun _ => z) continuous_const, ?_, ?_⟩
     · ext w
-      simpa using qeval_ofContinuousOnK K hK (fun _ => z) continuous_const w.2
+      have hq := qeval_ofContinuousOnK K hK (fun _ => z) continuous_const w.2
+      simpa [restrictQEval] using hq
     · intro l w hw
       simp [DenseElt.ofContinuousOnK, hw]
   star_mem' := by
@@ -1348,7 +1361,7 @@ private theorem denseEltStarSubalgebra_separatesPoints (K : Set (QWindow R))
       · intro l w hw
         simp [G, DenseElt.monomialOnK, hw]
       have hc : fourier 1 (x.1.2.2 i) ≠ fourier 1 (y.1.2.2 i) := by
-        rw [fourier_one, fourier_one, Ne, Subtype.coe_inj]
+        rw [fourier_one, fourier_one, Ne, Circle.coe_inj]
         contrapose! hi
         exact AddCircle.injective_toCircle one_ne_zero hi
       simpa [restrictQEval, G, qeval_monomialOnK K hK,
@@ -1404,7 +1417,7 @@ lemma measurable_quotientWindow (R : ℕ) : Measurable (quotientWindow R) := by
   unfold quotientWindow
   refine Measurable.prodMk measurable_fst (Measurable.prodMk
     (measurable_fst.comp measurable_snd) ?_)
-  exact measurable_pi_lambda _ fun i ↦
+  exact Measurable.of_eval fun i ↦
     AddCircle.measurable_mk'.comp
       ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd))
 
@@ -1412,7 +1425,7 @@ lemma measurable_liftQWindow (R : ℕ) : Measurable (liftQWindow R) := by
   unfold liftQWindow
   refine Measurable.prodMk measurable_fst (Measurable.prodMk
     (measurable_fst.comp measurable_snd) ?_)
-  exact measurable_pi_lambda _ fun i ↦
+  exact Measurable.of_eval fun i ↦
     (measurable_subtype_coe.comp (AddCircle.measurableEquivIco 1 0).measurable).comp
       ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd))
 
@@ -1646,7 +1659,9 @@ theorem qDenseElt_density (R : ℕ) (f : QWindow R → ℂ)
         simpa [restrictQEval, hKfun, norm_sub_rev] using hu.le
       · rw [Set.indicator_of_notMem hqE, norm_zero]
         exact (div_nonneg he.le (by norm_num))
-    have hb := eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞)) hbd
+    have hb := eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞))
+      ((h.continuous.measurable.sub (continuous_qeval G).measurable).indicator
+        hEm).aestronglyMeasurable hbd
     calc
       eLpNorm (E.indicator (fun q ↦ (h q : ℂ) - G.qeval q)) 2 (qWindowLaw R)
           ≤ qWindowLaw R Set.univ ^ (2 : ℝ≥0∞).toReal⁻¹ * ENNReal.ofReal (e / 4) := hb
@@ -1667,8 +1682,9 @@ theorem qDenseElt_density (R : ℕ) (f : QWindow R → ℂ)
         rw [hnormC]
         exact (h.norm_coe_le_norm q).trans (by dsimp [C]; linarith)
       · simp [Set.indicator_of_notMem hqE]
-    refine lt_of_le_of_lt (eLpNorm_mono_ae hdom) ?_
-    rw [eLpNorm_indicator_const hEm.compl (by norm_num) (by norm_num)]
+    refine lt_of_le_of_lt (eLpNorm_mono_ae
+      (h.continuous.measurable.indicator hEm.compl).aestronglyMeasurable hdom) ?_
+    rw [eLpNorm_indicator_const hEm.compl.nullMeasurableSet (by norm_num) (by norm_num)]
     have htwo : (1 : ℝ) / (2 : ℝ≥0∞).toReal = (1 / 2 : ℝ) := by norm_num
     rw [htwo, ← ofReal_norm_eq_enorm, Complex.norm_real,
       Real.norm_of_nonneg hC.le]
@@ -1713,7 +1729,7 @@ theorem qDenseElt_density (R : ℕ) (f : QWindow R → ℂ)
             Eᶜ.indicator (fun q ↦ (h q : ℂ))) 2 (qWindowLaw R)
         ≤ eLpNorm (E.indicator (fun q ↦ (h q : ℂ) - G.qeval q)) 2 (qWindowLaw R) +
             eLpNorm (Eᶜ.indicator fun q ↦ (h q : ℂ)) 2 (qWindowLaw R) :=
-          eLpNorm_add_le hm1 hm2 (by norm_num)
+          eLpNorm_add_le (by norm_num)
       _ < ENNReal.ofReal (e / 4) + ENNReal.ofReal (e / 4) := by
           exact ENNReal.add_lt_add_of_le_of_lt
             (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hinside) hinside htail
@@ -1735,7 +1751,7 @@ theorem qDenseElt_density (R : ℕ) (f : QWindow R → ℂ)
         ((h : QWindow R → ℂ) - G.qeval)) 2 (qWindowLaw R)
       ≤ eLpNorm (f - (h : QWindow R → ℂ)) 2 (qWindowLaw R) +
           eLpNorm ((h : QWindow R → ℂ) - G.qeval) 2 (qWindowLaw R) :=
-        eLpNorm_add_le hmfh hmhG (by norm_num)
+        eLpNorm_add_le (by norm_num)
     _ < ENNReal.ofReal (e / 4) + ENNReal.ofReal (e / 2) := by
         exact ENNReal.add_lt_add_of_le_of_lt
           (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hfh) hfh hhG
@@ -1849,6 +1865,75 @@ theorem orbitConsistent_wA_eq_digit {R' : ℕ} {w : WindowSpace R'}
   have hA := (h.1 (t + (k : ℤ)) (by omega) (by omega)).2.2
   rw [hA, ← hiter]
   rfl
+
+/-! ### Measurability on the window space
+
+The digit block `Fin (2R+1) → ℕ` of `X_R` is a finite product of countable
+discrete spaces, so it carries the discrete measurable structure and *every*
+function out of it is measurable.  That is what makes the digit-cylinder
+amplitudes `D_ℓ` of `DenseElt` and the word coefficients of a
+`WindowSymbol` measurable without any hypothesis on them.  The rest is the
+window coordinate readers of `WindowLaws.lean` (`measurable_wA`,
+`measurable_wX`, `measurable_wTh`), continuity of `torusChar`, and finite
+sums. -/
+
+/-- The full digit word of a window is a measurable function of the window,
+into the discrete space `Fin (2R) → ℕ`. -/
+theorem measurable_windowWordOf (R : ℕ) : Measurable (windowWordOf R) :=
+  Measurable.of_eval fun _ => measurable_wA R _
+
+/-- A finite continued fraction of measurably varying digits is a
+measurable function.  The induction is on the depth `M`, with the digit
+family generalised because each step shifts it. -/
+theorem measurable_cfFinite {X : Type*} [MeasurableSpace X] :
+    ∀ (M : ℕ) (a : X → ℕ → ℕ), (∀ k, Measurable fun x => a x k) →
+      Measurable fun x => cfFinite (a x) M
+  | 0, _, _ => by
+      simpa only [cfFinite] using (measurable_const : Measurable fun _ : X => (0 : ℝ))
+  | M + 1, a, ha => by
+      have h0 : Measurable fun x : X => ((a x 0 : ℕ) : ℝ) :=
+        (measurable_from_top (f := fun m : ℕ => (m : ℝ))).comp (ha 0)
+      have h1 : Measurable fun x : X => cfFinite (fun k => a x (k + 1)) M :=
+        measurable_cfFinite M (fun x k => a x (k + 1)) fun k => ha (k + 1)
+      exact (h0.add h1).inv
+
+/-- **Input (measurability).**  A dense-algebra element is measurable: the
+digit factor is a function on a countable discrete block, the `g_ℓ` are
+continuous, and the character is continuous. -/
+theorem measurable_denseElt {R : ℕ} (G : DenseElt R) : Measurable G.eval := by
+  unfold DenseElt.eval
+  refine Finset.measurable_sum _ fun l _ => Measurable.mul (Measurable.mul ?_ ?_) ?_
+  · exact (Measurable.of_discrete (f := G.D l)).comp measurable_fst
+  · exact ((G.g_continuous l).measurable).comp (measurable_fst.comp measurable_snd)
+  · refine Prop42.continuous_torusChar.measurable.comp ?_
+    exact Finset.measurable_sum _ fun t _ =>
+      ((measurable_pi_apply t).comp (measurable_snd.comp measurable_snd)).const_mul _
+
+/-- **Input (measurability).**  The `M`-digit truncation map is
+measurable: the digit and torus blocks are coordinate readers, and the
+real block is the finite continued fraction `cfFinite` of finitely many
+digit coordinates. -/
+theorem measurable_digitTruncWindow (R M : ℕ) : Measurable (digitTruncWindow R M) := by
+  unfold digitTruncWindow
+  refine Measurable.prodMk ?_ (Measurable.prodMk ?_ ?_)
+  · exact Measurable.of_eval fun _ => measurable_wA _ _
+  · exact Measurable.of_eval fun _ =>
+      measurable_cfFinite M _ fun _ => measurable_wA _ _
+  · exact Measurable.of_eval fun _ => measurable_wTh _ _
+
+/-- **Input (measurability).**  A window symbol is measurable on its own
+window space: the coefficient reads the (discrete) window word and the
+monomial is a continuous character in the two central torus
+coordinates. -/
+theorem measurable_evalWindow {R K : ℕ} (P : WindowSymbol R K) :
+    Measurable P.evalWindow := by
+  unfold WindowSymbol.evalWindow
+  refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
+    Measurable.mul ?_ ?_
+  · exact (Measurable.of_discrete (f := fun v : Fin (2 * R) → ℕ => P.coeff v r s)).comp
+      (measurable_windowWordOf R)
+  · exact Prop42.continuous_torusChar.measurable.comp
+      (((measurable_wTh R (-1)).const_mul _).add ((measurable_wTh R 0).const_mul _))
 
 /-- **Input (step 2, finite-future replacement), v5 lines 1332-1343 —
 closed.**  Replacing `x_{j+t}` by `[0; a_{j+t+1}, …, a_{j+t+M}]` for
@@ -2000,7 +2085,10 @@ theorem digit_truncation (R : ℕ) (G : DenseElt R) (ε : ℝ) (hε : 0 < ε) :
           G.eval (windowProj (Nat.le_add_right R M) w) - G.eval (digitTruncWindow R M w))
         2 (windowLaw (R + M))
       ≤ (windowLaw (R + M)) Set.univ ^ (2 : ℝ≥0∞).toReal⁻¹ * ENNReal.ofReal (ε / 2) :=
-        eLpNorm_le_of_ae_bound hae
+        eLpNorm_le_of_ae_bound
+          (((measurable_denseElt G).comp (measurable_windowProj _)).sub
+            ((measurable_denseElt G).comp
+              (measurable_digitTruncWindow R M))).aestronglyMeasurable hae
     _ = ENNReal.ofReal (ε / 2) := by
         rw [measure_univ, ENNReal.one_rpow, one_mul]
     _ < ENNReal.ofReal ε := by
@@ -2147,8 +2235,11 @@ theorem event_truncation (R M : ℕ) (G : DenseElt R) (ε : ℝ) (hε : 0 < ε) 
     · rw [Set.indicator_of_notMem hwE, sub_zero,
         Set.indicator_of_mem (by simpa using hwE), Real.norm_of_nonneg (by linarith)]
       linarith
-  refine lt_of_le_of_lt (eLpNorm_mono_ae hdom) ?_
-  rw [eLpNorm_indicator_const (measurableSet_digitCapEvent (R + M) K).compl
+  refine lt_of_le_of_lt (eLpNorm_mono_ae
+    (((measurable_denseElt G).comp (measurable_digitTruncWindow R M)).sub
+      (((measurable_denseElt G).comp (measurable_digitTruncWindow R M)).indicator
+        (measurableSet_digitCapEvent (R + M) K))).aestronglyMeasurable hdom) ?_
+  rw [eLpNorm_indicator_const (measurableSet_digitCapEvent (R + M) K).compl.nullMeasurableSet
     (by norm_num) (by norm_num)]
   have htwo : (1 : ℝ) / (2 : ℝ≥0∞).toReal = (1 / 2 : ℝ) := by norm_num
   rw [htwo, Real.enorm_eq_ofReal (by linarith : (0:ℝ) ≤ B + 1)]
@@ -2259,18 +2350,18 @@ theorem identity_31_monomial_form (R M K : ℕ) (G : DenseElt R) (hMpos : 1 ≤ 
           (measurable_from_top (f := fun q : ℕ => (q : ℝ))).comp (ha 0)
         have h1 : Measurable fun w : WindowSpace R' => cfFinite (fun k => a w (k + 1)) m :=
           ih (fun w k => a w (k + 1)) fun k => ha (k + 1)
-        simpa only [cfFinite] using (h0.add h1).inv
+        exact (h0.add h1).inv
   have hTruncMeas : Measurable (digitTruncWindow R M) := by
     unfold digitTruncWindow
-    refine Measurable.prodMk (measurable_pi_lambda _ fun _ => measurable_wA _ _)
-      (Measurable.prodMk ?_ (measurable_pi_lambda _ fun _ => measurable_wTh _ _))
-    exact measurable_pi_lambda _ fun _ =>
+    refine Measurable.prodMk (Measurable.of_eval fun _ => measurable_wA _ _)
+      (Measurable.prodMk ?_ (Measurable.of_eval fun _ => measurable_wTh _ _))
+    exact Measurable.of_eval fun _ =>
       hCFmeas M _ fun _ => measurable_wA _ _
   have hLmeas : Measurable fun w : WindowSpace R' =>
       (digitCapEvent R' K).indicator (fun v => G.eval (digitTruncWindow R M v)) w :=
     Measurable.indicator (hGmeas.comp hTruncMeas) (measurableSet_digitCapEvent R' K)
   have hWordMeas : Measurable (windowWordOf R') :=
-    measurable_pi_lambda _ fun _ => measurable_wA R' _
+    Measurable.of_eval fun _ => measurable_wA R' _
   have hPmeas : Measurable P.evalWindow := by
     unfold WindowSymbol.evalWindow
     refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
@@ -2476,75 +2567,6 @@ theorem identity_31_monomial_form (R M K : ℕ) (G : DenseElt R) (hMpos : 1 ≤ 
     unfold WindowSymbol.evalWindow
     simp [P, hword, hw]
 
-/-! ### Measurability on the window space
-
-The digit block `Fin (2R+1) → ℕ` of `X_R` is a finite product of countable
-discrete spaces, so it carries the discrete measurable structure and *every*
-function out of it is measurable.  That is what makes the digit-cylinder
-amplitudes `D_ℓ` of `DenseElt` and the word coefficients of a
-`WindowSymbol` measurable without any hypothesis on them.  The rest is the
-window coordinate readers of `WindowLaws.lean` (`measurable_wA`,
-`measurable_wX`, `measurable_wTh`), continuity of `torusChar`, and finite
-sums. -/
-
-/-- The full digit word of a window is a measurable function of the window,
-into the discrete space `Fin (2R) → ℕ`. -/
-theorem measurable_windowWordOf (R : ℕ) : Measurable (windowWordOf R) :=
-  measurable_pi_lambda _ fun _ => measurable_wA R _
-
-/-- A finite continued fraction of measurably varying digits is a
-measurable function.  The induction is on the depth `M`, with the digit
-family generalised because each step shifts it. -/
-theorem measurable_cfFinite {X : Type*} [MeasurableSpace X] :
-    ∀ (M : ℕ) (a : X → ℕ → ℕ), (∀ k, Measurable fun x => a x k) →
-      Measurable fun x => cfFinite (a x) M
-  | 0, _, _ => by
-      simpa only [cfFinite] using (measurable_const : Measurable fun _ : X => (0 : ℝ))
-  | M + 1, a, ha => by
-      have h0 : Measurable fun x : X => ((a x 0 : ℕ) : ℝ) :=
-        (measurable_from_top (f := fun m : ℕ => (m : ℝ))).comp (ha 0)
-      have h1 : Measurable fun x : X => cfFinite (fun k => a x (k + 1)) M :=
-        measurable_cfFinite M (fun x k => a x (k + 1)) fun k => ha (k + 1)
-      simpa only [cfFinite] using (h0.add h1).inv
-
-/-- **Input (measurability).**  A dense-algebra element is measurable: the
-digit factor is a function on a countable discrete block, the `g_ℓ` are
-continuous, and the character is continuous. -/
-theorem measurable_denseElt {R : ℕ} (G : DenseElt R) : Measurable G.eval := by
-  unfold DenseElt.eval
-  refine Finset.measurable_sum _ fun l _ => Measurable.mul (Measurable.mul ?_ ?_) ?_
-  · exact (Measurable.of_discrete (f := G.D l)).comp measurable_fst
-  · exact ((G.g_continuous l).measurable).comp (measurable_fst.comp measurable_snd)
-  · refine Prop42.continuous_torusChar.measurable.comp ?_
-    exact Finset.measurable_sum _ fun t _ =>
-      ((measurable_pi_apply t).comp (measurable_snd.comp measurable_snd)).const_mul _
-
-/-- **Input (measurability).**  The `M`-digit truncation map is
-measurable: the digit and torus blocks are coordinate readers, and the
-real block is the finite continued fraction `cfFinite` of finitely many
-digit coordinates. -/
-theorem measurable_digitTruncWindow (R M : ℕ) : Measurable (digitTruncWindow R M) := by
-  unfold digitTruncWindow
-  refine Measurable.prodMk ?_ (Measurable.prodMk ?_ ?_)
-  · exact measurable_pi_lambda _ fun _ => measurable_wA _ _
-  · exact measurable_pi_lambda _ fun _ =>
-      measurable_cfFinite M _ fun _ => measurable_wA _ _
-  · exact measurable_pi_lambda _ fun _ => measurable_wTh _ _
-
-/-- **Input (measurability).**  A window symbol is measurable on its own
-window space: the coefficient reads the (discrete) window word and the
-monomial is a continuous character in the two central torus
-coordinates. -/
-theorem measurable_evalWindow {R K : ℕ} (P : WindowSymbol R K) :
-    Measurable P.evalWindow := by
-  unfold WindowSymbol.evalWindow
-  refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
-    Measurable.mul ?_ ?_
-  · exact (Measurable.of_discrete (f := fun v : Fin (2 * R) → ℕ => P.coeff v r s)).comp
-      (measurable_windowWordOf R)
-  · exact Prop42.continuous_torusChar.measurable.comp
-      (((measurable_wTh R (-1)).const_mul _).add ((measurable_wTh R 0).const_mul _))
-
 /-! ### The change of variables along `π_{R+M,R}` -/
 
 /-- Lifting to the larger radius does not change the `L²` norm: this is
@@ -2598,7 +2620,8 @@ theorem display_55_monomial_approximation (R : ℕ) :
   -- the real-part reduction
   have hre : eLpNorm (fun w => F0 w - (symRe P).evalWindow w) 2 ν
       ≤ eLpNorm (fun w => F0 w - P.evalWindow w) 2 ν := by
-    refine eLpNorm_mono fun w => ?_
+    refine eLpNorm_mono (hmF0.sub (measurable_evalWindow (symRe P))).aestronglyMeasurable
+      fun w => ?_
     rw [evalWindow_symRe]
     exact norm_sub_re_le _ _
   -- the chain `B^{(R)} → G → G_M → G_M 1_E → P`
@@ -2612,12 +2635,10 @@ theorem display_55_monomial_approximation (R : ℕ) :
   have htri1 : eLpNorm (fun w => ((F0 w - F1 w) + (F1 w - F2 w)) + (F2 w - F3 w)) 2 ν
       ≤ eLpNorm (fun w => (F0 w - F1 w) + (F1 w - F2 w)) 2 ν
         + eLpNorm (fun w => F2 w - F3 w) 2 ν :=
-    eLpNorm_add_le ((hmF0.sub hmF1).aestronglyMeasurable.add
-      (hmF1.sub hmF2).aestronglyMeasurable) (hmF2.sub hmF3).aestronglyMeasurable (by norm_num)
+    eLpNorm_add_le (by norm_num)
   have htri2 : eLpNorm (fun w => (F0 w - F1 w) + (F1 w - F2 w)) 2 ν
       ≤ eLpNorm (fun w => F0 w - F1 w) 2 ν + eLpNorm (fun w => F1 w - F2 w) 2 ν :=
-    eLpNorm_add_le (hmF0.sub hmF1).aestronglyMeasurable
-      (hmF1.sub hmF2).aestronglyMeasurable (by norm_num)
+    eLpNorm_add_le (by norm_num)
   -- the first error is the density-bridge error, transported by `π_{R+M,R}`
   have hlift : eLpNorm (fun w => F0 w - F1 w) 2 ν
       = eLpNorm (fun w : WindowSpace R => ((BwindowRep R w : ℂ)) - G.eval w) 2 (windowLaw R) :=

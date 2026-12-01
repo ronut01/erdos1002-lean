@@ -662,7 +662,8 @@ theorem norm_step_levy_sub_le (t : ℝ) {ε R η : ℝ} (hε : 0 < ε) (hεR : �
         have he : Set.indicator (PoissonRoute.truncSet ε) (fun _ => (1 : ℝ)) x = 1 :=
           Set.indicator_of_mem (show x ∈ PoissonRoute.truncSet ε from hx) _
         rw [he, mul_one] at hh
-        simpa using hh
+        rw [neg_sub]
+        exact hh
       have hgx : g x = (η + 2 * Set.indicator F (fun _ => (1:ℝ)) x) * levyIntensityDensity x := by
         simp only [hg]
         by_cases hxF : x ∈ F

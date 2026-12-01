@@ -109,7 +109,8 @@ theorem ramanujanPhase_add_modulus {q a : ℕ} (n : ℤ) (hq : q ≠ 0) :
     field_simp
   rw [ramanujanPhase, harg, AddChar.map_add_eq_mul]
   simp [ramanujanPhase]
-  exact fourierChar_int_circle (a : ℤ)
+  have h := congrArg (fun z : Circle => (z : ℂ)) (fourierChar_int_circle (a : ℤ))
+  simpa using h
 
 /-- Complementing a residue modulo `q` reverses its phase. -/
 theorem ramanujanPhase_complement {q a : ℕ} (ha : a ≤ q) (n : ℤ) :

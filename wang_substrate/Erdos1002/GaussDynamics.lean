@@ -70,15 +70,15 @@ theorem gaussFirstDigit_eq_iff_mem_firstDigitCylinder
     rw [firstDigitCylinder]
     constructor
     · apply (one_div_lt hq1R hx0).2
-      simpa only [one_div, Nat.cast_add, Nat.cast_one] using hu
+      simpa only [one_div, Nat.cast_add, Nat.cast_one, Int.cast_natCast] using hu
     · apply (le_one_div hx0 hqR).2
-      simpa only [one_div] using hl
+      simpa only [one_div, Int.cast_natCast] using hl
   · rintro ⟨hl, hu⟩
     constructor
     · have h := (le_one_div hx0 hqR).1 hu
-      simpa only [one_div] using h
+      simpa only [one_div, Int.cast_natCast] using h
     · have h := (one_div_lt hq1R hx0).1 hl
-      simpa only [one_div, Nat.cast_add, Nat.cast_one] using h
+      simpa only [one_div, Nat.cast_add, Nat.cast_one, Int.cast_natCast] using h
 
 theorem firstDigitCylinder_subset_unit (q : ℕ) (hq : 0 < q) :
     firstDigitCylinder q ⊆ Ioc (0 : ℝ) 1 := by
@@ -244,7 +244,7 @@ theorem iUnion_firstDigitCylinder :
     let k : ℕ := ⌊x⁻¹⌋.toNat
     have hk1 : 1 ≤ k := by
       rw [← Int.ofNat_le]
-      simpa only [k, Int.toNat_of_nonneg hz0] using hz1
+      simpa only [k, Int.toNat_of_nonneg hz0, Nat.cast_one] using hz1
     have hkcast : (k : ℤ) = ⌊x⁻¹⌋ := Int.toNat_of_nonneg hz0
     apply Set.mem_iUnion.2
     refine ⟨k - 1, ?_⟩

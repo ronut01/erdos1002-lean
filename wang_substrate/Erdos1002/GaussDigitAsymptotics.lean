@@ -62,7 +62,7 @@ private theorem tendsto_digitScale_mul_log :
     Tendsto
       (fun n ↦ digitScale n * Real.log (1 + 1 / digitScale n))
       atTop (nhds 1) := by
-  simpa only [one_div] using
+  simpa only [one_div, Function.comp_def] using
     (Real.tendsto_mul_log_one_add_div_atTop 1).comp tendsto_digitScale_atTop
 
 private theorem shiftedDigit_sq_div_digitScale (n : ℕ) :
@@ -107,7 +107,7 @@ private theorem digit_mass_scaled_identity (n : ℕ) :
         ((shiftedDigit n : ℝ) * (shiftedDigit n + 2 : ℕ))) =
         1 + 1 / digitScale n := by
     norm_num [Nat.cast_add]
-    simpa only [one_div] using digit_ratio_identity n
+    simpa only [one_div, Function.comp_def] using digit_ratio_identity n
   rw [hratio]
   have hscale : digitScale n ≠ 0 := by
     unfold digitScale shiftedDigitReal shiftedDigit
@@ -165,7 +165,7 @@ theorem tendsto_gauss_firstDigitTail_scaled :
       (fun n : ℕ ↦ shiftedDigitReal n *
         Real.log (1 + 1 / shiftedDigitReal n))
       atTop (nhds 1) := by
-    simpa only [one_div] using
+    simpa only [one_div, Function.comp_def] using
       (Real.tendsto_mul_log_one_add_div_atTop 1).comp
         tendsto_shiftedDigitReal_atTop
   have hdiv := hcore.div_const (Real.log 2)

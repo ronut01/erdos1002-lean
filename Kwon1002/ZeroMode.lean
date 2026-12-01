@@ -236,7 +236,7 @@ theorem abs_prodSel_le (r : ℕ) (D L : ℝ) (_hL : 0 ≤ L ^ D) (F : ℕ → �
   rw [Finset.abs_prod]
   calc ∏ ℓ ∈ Finset.range r, |selObs c t ℓ (gaussIter α (j ℓ))|
       ≤ ∏ _ℓ ∈ Finset.range r, L ^ D :=
-        Finset.prod_le_prod (fun ℓ _ => abs_nonneg _)
+        Finset.prod_le_prod₀ (fun ℓ _ => abs_nonneg _)
           (fun ℓ hℓ => abs_selObs_le r D L F c hc t ℓ (Finset.mem_range.1 hℓ) _)
     _ = (L ^ D) ^ r := by simp
 
@@ -759,7 +759,7 @@ theorem norm_modeAmp_le (n r : ℕ) (D : ℝ) (j : ℕ → ℕ) (F : ℕ → ℕ
     fun ℓ => Prop4Final.coeff_norm_le r D (Lnorm n) F c hc ℓ ℓ.isLt _ _
   calc ∏ ℓ : Fin r, ‖c (ℓ : ℕ) (digit α (j ℓ)) (v ℓ)‖
       ≤ ∏ _ℓ : Fin r, (Lnorm n) ^ D :=
-        Finset.prod_le_prod (fun ℓ _ => norm_nonneg _) (fun ℓ _ => h ℓ)
+        Finset.prod_le_prod₀ (fun ℓ _ => norm_nonneg _) (fun ℓ _ => h ℓ)
     _ = ((Lnorm n) ^ D) ^ r := by
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 

@@ -54,7 +54,8 @@ theorem continuous_charFun_probabilityMeasure (t : ℝ) :
     (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ).mp
       (tendsto_id : Tendsto id (nhds ρ) (nhds ρ))
       (BoundedContinuousFunction.innerProbChar t)
-  simpa only [charFun_eq_integral_innerProbChar] using h
+  simp only [charFun_eq_integral_innerProbChar]
+  exact h
 
 private theorem tendsto_intervalIntegral_one_sub_charFun
     (μSeq : ℕ → ProbabilityMeasure ℝ) (μ : ProbabilityMeasure ℝ)
@@ -101,7 +102,7 @@ private theorem eventually_uniform_charFun_tail
     rw [dist_eq_norm] at h
     have h' : ‖charFun (μ : Measure ℝ) t - 1‖ < ε / 4 := by
       simpa only [charFun_zero,
-        isProbabilityMeasure_iff_real.mp inferInstance] using h
+        isProbabilityMeasure_iff_real.mp inferInstance, Complex.ofReal_one] using h
     rw [show (1 : ℂ) - charFun (μ : Measure ℝ) t =
       -(charFun (μ : Measure ℝ) t - 1) by ring, norm_neg]
     exact h'.le
@@ -234,7 +235,7 @@ theorem levy_continuity_real
       subset_closure (mem_range_self n)
   · intro ν _hν hcluster
     obtain ⟨ψ, hψmono, hψlim⟩ :=
-      TopologicalSpace.FirstCountableTopology.tendsto_subseq hcluster
+      hcluster.tendsto_subseq
     have hchar_eq :
         charFun (ν : Measure ℝ) = charFun (μ : Measure ℝ) := by
       funext t
@@ -247,7 +248,7 @@ theorem levy_continuity_real
               (nhds (charFun (ν : Measure ℝ) t)) :=
           (continuous_charFun_probabilityMeasure t).continuousAt
         have h := hc.comp hψlim
-        simpa only [Function.comp_apply] using h
+        exact h
       have htoμ :
           Tendsto (fun k ↦ charFun (μSeq (ψ k) : Measure ℝ) t) atTop
             (nhds (charFun (μ : Measure ℝ) t)) :=

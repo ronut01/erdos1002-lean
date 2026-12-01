@@ -753,7 +753,7 @@ theorem squaredErrorBulkTransferProvider :
           ∫ q, g q ∂(μ : Measure (QWindow R'))| < ε := by
     intro g ε hε
     simpa only [μs, μ, qActualWindowProbability, qWindowProbability,
-      ProbabilityMeasure.coe_mk] using real_boundedContinuous_transfer R' g ε hε
+      ProbabilityMeasure.coe_mk, Finset.mem_coe] using real_boundedContinuous_transfer R' g ε hε
   have hport := ProbabilityMeasure.bulk_uniform_integral_of_ae_continuous
     μ μs (fun n ↦ (bulkJ n : Set ℕ)) hbulk
     (measurable_qSquaredError R M K P)
@@ -768,7 +768,7 @@ theorem squaredErrorBulkTransferProvider :
         (measurable_windowProj (Nat.le_add_right R M)))).sub
       (measurable_evalWindow P)
   have hFmem : MemLp F 2 (windowLaw R') := by
-    refine ⟨hFmeas.aestronglyMeasurable, ?_⟩
+    show eLpNorm F 2 (windowLaw R') < ⊤
     rw [hnorm]
     exact ENNReal.ofReal_lt_top
   have hsqrt : Real.sqrt (∫ w, ‖F w‖ ^ 2 ∂windowLaw R') = δRM := by
@@ -807,7 +807,7 @@ theorem noResetIndicatorTransfer9 (R : ℕ) :
           ∫ q, g q ∂(μ : Measure (QWindow R))| < ε := by
     intro g ε hε
     simpa only [μs, μ, qActualWindowProbability, qWindowProbability,
-      ProbabilityMeasure.coe_mk] using real_boundedContinuous_transfer R g ε hε
+      ProbabilityMeasure.coe_mk, Finset.mem_coe] using real_boundedContinuous_transfer R g ε hε
   have hmeasure := ProbabilityMeasure.bulk_uniform_measure_of_nullFrontier
     μ μs (fun n ↦ (bulkJ n : Set ℕ)) hbulk
     (qWindowLaw_frontier_qNoResetSet9_null R)

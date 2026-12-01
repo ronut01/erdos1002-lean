@@ -787,7 +787,7 @@ theorem lebesgue_digitCut_tail :
       simpa using this
     · intro h
       have := h 0
-      simp only at this
+      beta_reduce at this
       have h2 : (Acut : ℝ) + 1 ≤ ((digit α j : ℕ) : ℝ) := this
       exact_mod_cast h2
   rw [hset]
@@ -1236,7 +1236,8 @@ has two monotone branches on the cell and `(ε L, R L]` is one interval. -/
 lemma isUnionOfIntervals_truncSection (L ε R : ℝ) (a : ℕ) :
     IntervalClass.IsUnionOfIntervals 2 (truncSection L ε R a) := by
   have h := IntervalClass.markSection_isUnionOfIntervals
-    (IntervalClass.isUnionOfIntervals_one (ordConnected_Ioc (a := ε * L) (b := R * L)))
+    (IntervalClass.isUnionOfIntervals_one
+      (ordConnected_Ioc : (Ioc (ε * L) (R * L)).OrdConnected))
     ((a:ℝ))
   rw [show 2 * 1 = 2 from rfl] at h
   exact h

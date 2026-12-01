@@ -528,7 +528,7 @@ theorem torusFibre_measurePreserving (a : ℕ) :
     · exact (measurable_snd.sub (measurable_fst.const_mul _)).fract
     · filter_upwards with s
       exact NatExtMeasure.map_fract_sub_Ioo ((a : ℝ) * s)
-  simpa [Function.comp] using hskew.comp hswap
+  exact hskew.comp hswap
 
 /-- **Proved.**  The backward natural-extension map also preserves `ν̂`.
 `natExtInv` is `natExtMap` conjugated by the coordinate swap
@@ -1027,9 +1027,9 @@ theorem integral_norm_le_of_L2 {u : NatExtTorus → ℂ} (hu : Measurable u) {ε
     (hε : 0 < ε) (h2 : eLpNorm u 2 hatMu0 < ENNReal.ofReal ε) :
     ∫ z, ‖u z‖ ∂hatMu0 ≤ ε := by
   have h1 : eLpNorm u 1 hatMu0 ≤ eLpNorm u 2 hatMu0 :=
-    eLpNorm_le_eLpNorm_of_exponent_le (by norm_num) hu.aestronglyMeasurable
+    eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
   have hnorm : ∫ z, ‖u z‖ ∂hatMu0 = (eLpNorm u 1 hatMu0).toReal := by
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_enorm hu.aestronglyMeasurable]
     exact integral_norm_eq_lintegral_enorm hu.aestronglyMeasurable
   rw [hnorm]
   exact ENNReal.toReal_le_of_le_ofReal hε.le (h1.trans h2.le)
@@ -1141,9 +1141,9 @@ theorem lemma_6_2_gauss_torus_mixing (A B : Set NatExtTorus)
   have htIB : Tame (CylinderCharDense.indC B) :=
     ⟨CylinderCharDense.measurable_indC hB, 1, norm_indC_le B⟩
   have hMemA : MemLp (CylinderCharDense.indC A) 2 hatMu0 :=
-    memLp_indicator_const 2 hA (1 : ℂ) (Or.inr (measure_ne_top _ _))
+    memLp_indicator_const 2 hA.nullMeasurableSet (1 : ℂ) (Or.inr (measure_ne_top _ _))
   have hMemB : MemLp (CylinderCharDense.indC B) 2 hatMu0 :=
-    memLp_indicator_const 2 hB (1 : ℂ) (Or.inr (measure_ne_top _ _))
+    memLp_indicator_const 2 hB.nullMeasurableSet (1 : ℂ) (Or.inr (measure_ne_top _ _))
   obtain ⟨f', hf'span, hf'close⟩ := CylinderCharDense.monoSet_span_dense hMemA hη0
   have htf : Tame f' := tame_of_mem_span hf'span
   obtain ⟨C₀, hC₀⟩ := htf.bdd

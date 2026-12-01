@@ -42,7 +42,7 @@ def uniform01 : ProbabilityMeasure ℝ :=
 
 /-- The law of the normalized rotation sum under uniform Lebesgue measure. -/
 def rotationLaw (N : ℕ) : ProbabilityMeasure ℝ :=
-  uniform01.map (measurable_normalizedRotationSum N).aemeasurable
+  uniform01.map (normalizedRotationSum N)
 
 theorem cdf_rotationLaw_eq_distributionValue (N : ℕ) (c : ℝ) :
     ProbabilityTheory.cdf (rotationLaw N : Measure ℝ) c =
@@ -88,7 +88,8 @@ theorem tendsto_cauchyLimitCDF_atTop :
       (1 : ℝ) / 2 + (1 / Real.pi) * (Real.pi / 2) = 1 := by
     field_simp [Real.pi_ne_zero]
     norm_num
-  simpa only [cauchyLimitCDF, hend] using h
+  rw [hend] at h
+  exact h
 
 theorem tendsto_cauchyLimitCDF_atBot :
     Tendsto cauchyLimitCDF atBot (nhds 0) := by
@@ -107,7 +108,8 @@ theorem tendsto_cauchyLimitCDF_atBot :
       (1 : ℝ) / 2 + (1 / Real.pi) * (-(Real.pi / 2)) = 0 := by
     field_simp [Real.pi_ne_zero]
     norm_num
-  simpa only [cauchyLimitCDF, hend] using h
+  rw [hend] at h
+  exact h
 
 /-- The centered Cauchy measure whose CDF is `cauchyLimitCDF`. -/
 def cauchyLimitMeasure : Measure ℝ :=

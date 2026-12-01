@@ -162,13 +162,13 @@ lemma abs_prod_range_sub_prod_range_le (a b : ℕ → ℝ) {K : ℝ} (hK : 1 ≤
     intro s
     rw [Finset.abs_prod]
     calc ∏ i ∈ s, |a i| ≤ ∏ _i ∈ s, K :=
-          Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i _ => ha i)
+          Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i _ => ha i)
       _ = K ^ s.card := by rw [Finset.prod_const]
   have hpb : ∀ s : Finset ℕ, |∏ i ∈ s, b i| ≤ K ^ s.card := by
     intro s
     rw [Finset.abs_prod]
     calc ∏ i ∈ s, |b i| ≤ ∏ _i ∈ s, K :=
-          Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i _ => hb i)
+          Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i _ => hb i)
       _ = K ^ s.card := by rw [Finset.prod_const]
   induction r with
   | zero => simp
@@ -223,7 +223,7 @@ lemma integrableOn_prod_symbol_comp {f : ℕ → ℕ → ℝ → ℝ} {K : ℝ} 
   rw [Real.norm_eq_abs, Finset.abs_prod]
   calc ∏ ℓ ∈ Finset.range r, |f ℓ (digit α (j ℓ)) (theta α n (j ℓ))|
       ≤ ∏ _ℓ ∈ Finset.range r, K :=
-        Finset.prod_le_prod (fun ℓ _ => abs_nonneg _) (fun ℓ _ => hfb _ _ _)
+        Finset.prod_le_prod₀ (fun ℓ _ => abs_nonneg _) (fun ℓ _ => hfb _ _ _)
     _ = K ^ r := by rw [Finset.prod_const, Finset.card_range]
 
 /-- **The integrated telescoping bound.**  Replacing a per-level symbol family

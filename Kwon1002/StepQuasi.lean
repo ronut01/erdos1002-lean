@@ -179,7 +179,7 @@ theorem exists_bulk_quasi_pattern (c : ℝ) (m k M : ℕ) {δ : ℝ} (hδ : 0 < 
           rw [Finset.card_erase_of_mem (Finset.mem_univ ℓ), Finset.card_univ, Fintype.card_fin]
         calc (∏ ℓ' ∈ Finset.univ.erase ℓ, ∑ x : (Finset.range (n + 1) : Finset ℕ), aa ℓ' x)
             ≤ ∏ _ℓ' ∈ Finset.univ.erase ℓ, (K + maj₃ n) := by
-              refine Finset.prod_le_prod (fun ℓ' _ => Finset.sum_nonneg (fun x _ => haa0 ℓ' x))
+              refine Finset.prod_le_prod₀ (fun ℓ' _ => Finset.sum_nonneg (fun x _ => haa0 ℓ' x))
                 (fun ℓ' hℓ' => ?_)
               have hne : ℓ' ≠ ℓ := Finset.ne_of_mem_erase hℓ'
               have : ∀ x : (Finset.range (n + 1) : Finset ℕ), aa ℓ' x = r ℓ' x := by

@@ -217,7 +217,8 @@ theorem mismatch_implies_actualNoReset9 {R n j : ℕ} {α : ℝ}
       cases hsum : i + t with
       | zero => omega
       | succ k => rfl
-    simpa [hi, hpred] using hreset
+    rw [hpred]
+    simpa [hi] using hreset
   have hactual0 : actualCarry α n (i + (t + 1)) = 0 := by
     rw [show i + (t + 1) = (i + t) + 1 by omega,
       actualCarry_succ α n (i + t) hα hirr]
@@ -313,6 +314,25 @@ private lemma abs_Bremainder_sub_BremainderTrunc_le_nine {α : ℝ} {n R j : ℕ
     _ ≤ Czero + 45 / 8 := add_le_add hB hBR
     _ ≤ 9 := by linarith
 
+private lemma measurable_heightError (n : ℕ) :
+    ∀ j, Measurable fun α : ℝ => heightError α n j
+  | 0 => measurable_const
+  | j + 1 => by
+      have h : Measurable fun α : ℝ =>
+          (n : ℝ) * betaProd α j - (heightSeq α n (j + 1) : ℝ) :=
+        (measurable_const.mul (measurable_betaProd j)).sub
+          ((measurable_from_top (f := fun m : ℕ => (m : ℝ))).comp
+            (measurable_heightSeq n (j + 1)))
+      exact h
+
+private lemma measurableSet_carry_ne (n R j : ℕ) :
+    MeasurableSet {α : ℝ | actualCarry α n j ≠ carryTrunc α n R j} := by
+  have h1 : Measurable fun α : ℝ => actualCarry α n j :=
+    (measurable_heightError n j).floor
+  have h2 : Measurable fun α : ℝ => carryTrunc α n R j :=
+    Prop64.measurable_carryFrom n (j - R) R
+  exact (measurableSet_eq_fun h1 h2).compl
+
 private lemma eLpNorm_carry_difference_le_of_measure_le {ε : ℝ} (hε : 0 < ε)
     {R n j : ℕ}
     (hmeasure : (volume.restrict (Ioo (0 : ℝ) 1)).real
@@ -323,7 +343,8 @@ private lemma eLpNorm_carry_difference_le_of_measure_le {ε : ℝ} (hε : 0 < ε
   let bad : Set ℝ := {α | actualCarry α n j ≠ carryTrunc α n R j}
   have hmono : eLpNorm (fun α => Bremainder α n j - BremainderTrunc α n R j) 2 μ
       ≤ eLpNorm (bad.indicator (fun _ : ℝ => (9 : ℝ))) 2 μ := by
-    apply eLpNorm_mono_ae
+    refine eLpNorm_mono_ae ((Prop64.measurable_Bremainder n j).sub
+      (Prop64.measurable_BremainderTrunc R n j)).aestronglyMeasurable ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioo, ae_irrational_restrict]
       with α hα hirr
     by_cases hbad : α ∈ bad
@@ -338,12 +359,12 @@ private lemma eLpNorm_carry_difference_le_of_measure_le {ε : ℝ} (hε : 0 < ε
   have hindicator : eLpNorm (bad.indicator (fun _ : ℝ => (9 : ℝ))) 2 μ
       ≤ ENNReal.ofReal 9 * μ bad ^ (1 / (2 : ℝ≥0∞).toReal) := by
     have h := eLpNorm_indicator_const_le (μ := μ) (s := bad) (c := (9 : ℝ))
-      (p := (2 : ℝ≥0∞))
+      (p := (2 : ℝ≥0∞)) (measurableSet_carry_ne n R j).nullMeasurableSet
     simpa only [Real.enorm_eq_ofReal_abs,
       abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 9)] using h
   have hμ : μ bad ≤ ENNReal.ofReal ((ε / 9) ^ 2) := by
     rw [← ENNReal.ofReal_toReal (measure_ne_top μ bad)]
-    exact ENNReal.ofReal_le_ofReal (by simpa [μ, bad] using hmeasure)
+    exact ENNReal.ofReal_le_ofReal (by simpa [μ, bad, measureReal_def] using hmeasure)
   calc
     eLpNorm (fun α => Bremainder α n j - BremainderTrunc α n R j) 2 μ
         ≤ eLpNorm (bad.indicator (fun _ : ℝ => (9 : ℝ))) 2 μ := hmono

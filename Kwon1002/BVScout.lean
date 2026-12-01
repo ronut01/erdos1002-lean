@@ -206,7 +206,7 @@ theorem eVariationOn_add_le (f g : ℝ → ℝ) (s : Set ℝ) :
   refine le_trans (Finset.sum_le_sum (fun i _ =>
     edist_add_add_le (f (u (i + 1))) (g (u (i + 1))) (f (u i)) (g (u i)))) ?_
   rw [Finset.sum_add_distrib]
-  exact add_le_add (eVariationOn.sum_le f n hu us) (eVariationOn.sum_le g n hu us)
+  exact add_le_add (eVariationOn.sum_le (f := f) (n := n) hu us) (eVariationOn.sum_le (f := g) (n := n) hu us)
 
 /-- **Homogeneity.**  `Var(c · f) ≤ |c| · Var f` (in fact `=`, but `≤` is
 what is used and avoids the `ENNReal` zero/top case split).  Not in Mathlib. -/
@@ -225,7 +225,7 @@ theorem eVariationOn_const_mul_le (c : ℝ) (f : ℝ → ℝ) (s : Set ℝ) :
   refine le_trans (le_of_eq (Finset.sum_congr rfl (fun i _ => key i))) ?_
   rw [← Finset.mul_sum]
   gcongr
-  exact eVariationOn.sum_le f n hu us
+  exact eVariationOn.sum_le (f := f) (n := n) hu us
 
 /-- **The product rule.**  `Var(f g) ≤ ‖f‖_∞ Var g + ‖g‖_∞ Var f`.
 Not in Mathlib.  This is the step that separates the branch weight
@@ -266,8 +266,8 @@ theorem eVariationOn_mul_le {f g : ℝ → ℝ} {s : Set ℝ} {A B : ℝ} (hA : 
   refine le_trans (Finset.sum_le_sum (fun i _ => key i)) ?_
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
   gcongr
-  · exact eVariationOn.sum_le g n hu us
-  · exact eVariationOn.sum_le f n hu us
+  · exact eVariationOn.sum_le (f := g) (n := n) hu us
+  · exact eVariationOn.sum_le (f := f) (n := n) hu us
 
 /-- **Lipschitz ⇒ BV, in the substrate's own class.**  Mathlib only offers
 `LipschitzWith.locallyBoundedVariationOn` (qualitative, and about

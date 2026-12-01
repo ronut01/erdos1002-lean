@@ -216,7 +216,7 @@ lemma integral_abs_bulkTerm_sub_detTerm_le (c ε : ℝ) (hε : 0 ≤ ε) (n j : 
   · rintro α ⟨hα, -⟩; exact hα
   · intro α hα hne
     by_contra hcon
-    exact hne (by rw [bulkTerm_eq_detTerm c ε n j hH hα hcon hj, sub_self])
+    exact hne (by rw [Pi.sub_apply, bulkTerm_eq_detTerm c ε n j hH hα hcon hj, sub_self])
 
 /-- …and hence so is the distance between the two centrings. -/
 lemma abs_integral_bulkTerm_sub_detTerm_le (c ε : ℝ) (hε : 0 ≤ ε) (n j : ℕ)
@@ -281,6 +281,7 @@ lemma integral_abs_centered_sub_le (c ε : ℝ) (hε : 0 ≤ ε) (n j : ℕ)
       (|bulkTerm c ε _α n j - detTerm ε _α n j| + 2 * ε * m))
       = (∫ α in Ioo (0 : ℝ) 1, |bulkTerm c ε α n j - detTerm ε α n j|) + 2 * ε * m := by
     rw [integral_add (integrable_of_bound
+      (f := fun α => |bulkTerm c ε α n j - detTerm ε α n j|)
       (((measurable_bulkTerm c ε n j).sub (measurable_detTerm ε n j)).abs)
       (M := 2 * ε) (fun α => by
         rw [abs_abs]

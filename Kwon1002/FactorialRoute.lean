@@ -275,7 +275,7 @@ theorem norm_prod_jumpFactor_le (t c ε : ℝ) (n : ℕ) (S : Finset ℕ) (α : 
   · rw [Set.indicator_of_mem h, mul_one, norm_prod]
     calc ∏ j ∈ S, ‖jumpFactor t c ε n j α‖
         ≤ ∏ _j ∈ S, (2 : ℝ) :=
-          Finset.prod_le_prod (fun j _ => norm_nonneg _)
+          Finset.prod_le_prod₀ (fun j _ => norm_nonneg _)
             (fun j _ => norm_jumpFactor_le t c ε n j α)
       _ = 2 ^ S.card := by rw [Finset.prod_const]
   · -- some level of `S` is not a large-jump level, so a factor vanishes

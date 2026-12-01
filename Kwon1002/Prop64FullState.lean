@@ -48,7 +48,7 @@ private lemma volume_actual_digit_gt_le :
       constructor
       · intro h
         have hm := h 0
-        simp only at hm
+        beta_reduce at hm
         exact_mod_cast hm
       · intro h i
         have hr : (K : ℝ) + 1 ≤ (digit α m : ℝ) := by exact_mod_cast h
@@ -724,7 +724,7 @@ theorem boundedContinuous_transfer (R : ℕ) (f : QWindow R →ᵇ ℂ)
       ‖(∫ q, f q ∂qWindowLaw R) - ∫ q, G.qeval q ∂qWindowLaw R‖ < ε / 3 := by
     have h := integral_approximation_lt R K f G
       (by simpa [QK] using hGsupport) hη
-      (by intro q; simpa [QK, fK] using hGunif q)
+      (by intro q; exact hGunif q)
       id measurable_id (qWindowLaw_ae_mem_qRealSupport R)
       (qWindowLaw_real_univ R) hstatTail
     refine h.trans_le ?_
@@ -743,7 +743,7 @@ theorem boundedContinuous_transfer (R : ℕ) (f : QWindow R →ᵇ ℂ)
         ∫ α in Ioo (0 : ℝ) 1, G.qeval (actualQWindow R α n j)‖ < ε / 3 := by
     have h := integral_approximation_lt R K f G
       (by simpa [QK] using hGsupport) hη
-      (by intro q; simpa [QK, fK] using hGunif q)
+      (by intro q; exact hGunif q)
       (actualQWindow R · n j)
       ((measurable_quotientWindow R).comp (measurable_actualWindow R n j))
       (actualQWindow_ae_realSupport R n j)
@@ -926,18 +926,18 @@ theorem identity_31_both (R M K : ℕ) (G : DenseElt R) (hMpos : 1 ≤ M) :
             (measurable_from_top (f := fun q : ℕ => (q : ℝ))).comp (ha 0)
           have h1 : Measurable fun w : WindowSpace R' => cfFinite (fun k => a w (k + 1)) m :=
             ih (fun w k => a w (k + 1)) fun k => ha (k + 1)
-          simpa only [cfFinite] using (h0.add h1).inv
+          exact (h0.add h1).inv
     have hTruncMeas : Measurable (digitTruncWindow R M) := by
       unfold digitTruncWindow
-      refine Measurable.prodMk (measurable_pi_lambda _ fun _ => measurable_wA _ _)
-        (Measurable.prodMk ?_ (measurable_pi_lambda _ fun _ => measurable_wTh _ _))
-      exact measurable_pi_lambda _ fun _ =>
+      refine Measurable.prodMk (Measurable.of_eval fun _ => measurable_wA _ _)
+        (Measurable.prodMk ?_ (Measurable.of_eval fun _ => measurable_wTh _ _))
+      exact Measurable.of_eval fun _ =>
         hCFmeas M _ fun _ => measurable_wA _ _
     have hLmeas : Measurable fun w : WindowSpace R' =>
         (digitCapEvent R' K).indicator (fun v => G.eval (digitTruncWindow R M v)) w :=
       Measurable.indicator (hGmeas.comp hTruncMeas) (measurableSet_digitCapEvent R' K)
     have hWordMeas : Measurable (windowWordOf R') :=
-      measurable_pi_lambda _ fun _ => measurable_wA R' _
+      Measurable.of_eval fun _ => measurable_wA R' _
     have hPmeas : Measurable P.evalWindow := by
       unfold WindowSymbol.evalWindow
       refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
@@ -1662,7 +1662,7 @@ theorem denseElt_oneblock_full (R : ℕ)
     calc
       _ = ∫ w, P.evalWindow w ∂windowLaw (R + M) := by
         apply integral_congr_ae
-        simpa [ν, F₂, E₀, F₁] using hPstat
+        exact hPstat
       _ = P.stationaryIntegral := integral_evalWindow_windowLaw P
   have hprojStat : (∫ w, F₀ w ∂ν) = ∫ w, G.eval w ∂windowLaw R := by
     rw [← windowProj_map_windowLaw (Nat.le_add_right R M),

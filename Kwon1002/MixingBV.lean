@@ -150,7 +150,7 @@ theorem eVariationOn_add_const_le (f : ℝ → ℝ) (c : ℝ) (s : Set ℝ) :
         edist ((fun x => f x + c) (u (i + 1))) ((fun x => f x + c) (u i))
       = ∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i)) :=
         Finset.sum_congr rfl (fun i _ => hstep i)
-    _ ≤ eVariationOn f s := eVariationOn.sum_le f n hu us
+    _ ≤ eVariationOn f s := eVariationOn.sum_le (f := f) (n := n) hu us
 
 /-- Scaling of the variation.  Also absent from Mathlib. -/
 theorem eVariationOn_const_mul_le (c : ℝ) (f : ℝ → ℝ) (s : Set ℝ) :
@@ -171,7 +171,7 @@ theorem eVariationOn_const_mul_le (c : ℝ) (f : ℝ → ℝ) (s : Set ℝ) :
         exact Finset.sum_congr rfl (fun i _ => hstep i)
     _ ≤ ENNReal.ofReal |c| * eVariationOn f s := by
         gcongr
-        exact eVariationOn.sum_le f n hu us
+        exact eVariationOn.sum_le (f := f) (n := n) hu us
 
 /-- Global monotone extension of a function monotone on `Ioo 0 1` and bounded
 there by `B`: constant `-B` on `Iic 0`, constant `B` on `Ici 1`. -/
@@ -278,7 +278,7 @@ theorem globGood_const {K : ℝ} (hK : 0 ≤ K) :
     rintro a ⟨x, -, rfl⟩ b ⟨y, -, rfl⟩
     rfl
   rw [eVariationOn.constant_on hsub]
-  exact zero_le _
+  exact zero_le
 
 /-! ## 4. Global bounds and integrability of `blockProduct` -/
 
@@ -762,7 +762,7 @@ theorem mem_halfOpen_iff : ∀ (v : List ℕ) (α : ℝ),
             rw [hdig j] at hrec
             simpa using hrec
       · intro h
-        refine ⟨hfd.2 (by simpa using h 0 (by simp)), ?_⟩
+        refine ⟨hfd.2 (h 0 (by simp)), ?_⟩
         refine (ih (Erdos1002.gaussMap α) hβ).2 (fun j hj => ?_)
         rw [hdig j]
         have hj1 := h (j + 1) (by simpa using hj)

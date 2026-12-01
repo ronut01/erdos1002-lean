@@ -388,7 +388,7 @@ theorem integral_exp_largeSum_eq_tsum_layers {c ε : ℝ} (hε : 0 < ε) (t : �
       = ∑' k : ℕ, layerSum t c ε n k := by
   rw [tsum_eq_sum (s := Finset.range (n + 2)) (fun k hk => ?_),
     integral_exp_largeSum_eq_sum_layers hε t n]
-  exact layerSum_eq_zero_of_gt t c ε (by simpa [Finset.mem_range] using hk)
+  exact layerSum_eq_zero_of_gt t c ε (by have := Finset.mem_range.not.mp hk; omega)
 
 /-- **The series assembly, unconditional in its own right.**  Granted only the
 *layer limits* — one limit per fixed `k` — the full characteristic-function

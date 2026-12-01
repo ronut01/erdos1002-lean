@@ -259,7 +259,7 @@ def gaussLebesguePrefixWeight (x : ℝ) : ℝ :=
 
 theorem measurable_gaussLebesguePrefixWeight :
     Measurable gaussLebesguePrefixWeight := by
-  simpa [gaussLebesguePrefixWeight] using measurable_lebesgueOverGaussDensityReal
+  exact measurable_lebesgueOverGaussDensityReal
 
 theorem gaussLebesguePrefixWeight_bounds {x : ℝ}
     (hx : x ∈ Icc (0 : ℝ) 1) :

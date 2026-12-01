@@ -117,7 +117,7 @@ private lemma varianceMeasurableSymbolAt {R K : ℕ} (P : WindowSymbol R K) (n j
   refine Finset.measurable_sum _ fun r _ => Finset.measurable_sum _ fun s _ =>
     Measurable.mul ?_ ?_
   · exact (Measurable.of_discrete (f := fun v : Fin (2 * R) → ℕ => P.coeff v r s)).comp
-      (measurable_pi_lambda _ fun _ => Prop42.measurable_digitNat _)
+      (Measurable.of_eval fun _ => Prop42.measurable_digitNat _)
   · exact Prop42.continuous_torusChar.measurable.comp
       (((Prop42.measurable_thetaPred n j).const_mul _).add
         ((measurable_theta n j).const_mul _))
@@ -242,10 +242,10 @@ private lemma target_of_raw_second_moment {R M K : ℕ} (P : WindowSymbol (R + M
     · filter_upwards [] with n
       rw [varianceCenteredAvg_eq_raw_sub_mean P n]
       simpa only [sub_zero] using integral_sub_mean_sq_le (integrable_rawAvg P n) 0
-        (by simpa [sq] using (memLp_rawAvg P n).integrable_mul (memLp_rawAvg P n))
+        (by simpa [sq, Pi.mul_def] using (memLp_rawAvg P n).integrable_mul (memLp_rawAvg P n))
   have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hsecond
   have hofReal := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
-  simpa [eLpNorm_two_eq (memLp_centered P _)] using hofReal
+  simpa [eLpNorm_two_eq (memLp_centered P _), Function.comp_def] using hofReal
 
 private lemma eventually_bulk_radius (R' : ℕ) :
     ∀ᶠ n : ℕ in atTop, ∀ j ∈ bulkJ n, R' + 1 ≤ j := by
@@ -399,7 +399,7 @@ private theorem pairErr_normalized_tendsto_zero {R' K : ℕ} (Q : WindowSymbol R
     have h2 : Tendsto (fun n : ℕ => Real.exp (-c * Hscale n)) atTop (𝓝 0) := by
       have hn : Tendsto (fun x : ℝ => -x) atTop atBot := tendsto_neg_atTop_atBot
       have ht := Real.tendsto_exp_atBot.comp (hn.comp hH)
-      simpa only [Function.comp_apply, neg_mul] using ht
+      simpa only [Function.comp_def, neg_mul] using ht
     have h3 : Tendsto (fun n : ℕ => rho ^ (c * Hscale n)) atTop (𝓝 0) :=
       (tendsto_rpow_atTop_of_base_lt_one rho (by linarith) hr1).comp hH
     change Tendsto (fun n : ℕ => Real.exp (-c * Real.sqrt (Lnorm n))
@@ -410,8 +410,10 @@ private theorem pairErr_normalized_tendsto_zero {R' K : ℕ} (Q : WindowSymbol R
     change Tendsto (fun n : ℕ => D * C * (Hscale n / Lnorm n) + A ^ 2 * C *
       (Real.exp (-c * Real.sqrt (Lnorm n)) + Real.exp (-c * Hscale n)
         + rho ^ (c * Hscale n))) atTop (𝓝 0)
-    simpa using ((StopWin.tendsto_Hscale_div_Lnorm.const_mul (D * C)).add
-      (hE.const_mul (A ^ 2 * C)))
+    have hsum := (StopWin.tendsto_Hscale_div_Lnorm.const_mul (D * C)).add
+      (hE.const_mul (A ^ 2 * C))
+    simp only [mul_zero, add_zero] at hsum
+    exact hsum
   refine squeeze_zero' ?_ ?_ hmaj
   · filter_upwards [] with n
     exact mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun p _ => pairErr_nonneg Q n p)

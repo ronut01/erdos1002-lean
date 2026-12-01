@@ -345,7 +345,7 @@ theorem bv_of_firstDigit_step (φ : ℕ → ℝ) (S : ℕ) (B : ℝ) (hB : 0 ≤
       intro a _
       refine le_trans (MixingBV.eVariationOn_const_mul_le (φ a) _ _) ?_
       rw [Erdos1002.firstDigitCylinder]
-      refine le_trans (mul_le_mul_left' (eVariationOn_indicator_Ioc_le _ _) _) ?_
+      refine le_trans (mul_le_mul_right (eVariationOn_indicator_Ioc_le _ _) _) ?_
       rw [← ENNReal.ofReal_mul (hnn a)]
       exact le_of_eq (by rw [mul_comm])
     refine le_trans (Finset.sum_le_sum hstep) ?_

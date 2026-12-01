@@ -166,7 +166,7 @@ theorem norm_integral_sub_sum_le {d : ℕ} (hd : 0 < d) (W : Finset (List ℕ))
   have hsum : (∫ α in U, f α)
       = ∑ w ∈ W, ∫ α in Erdos1002.gaussHalfOpenPrefixCylinder w, f α := by
     rw [hU]
-    exact integral_finset_biUnion W
+    exact integral_biUnion_finset W
       (fun w _ => Erdos1002.measurableSet_gaussHalfOpenPrefixCylinder w) hdisj
       (fun w hw => integrableOn_of_finite (volume_halfOpen_ne_top (hW w hw).2) hfm hf1)
   -- the part of `U` outside `(0,1)` is null

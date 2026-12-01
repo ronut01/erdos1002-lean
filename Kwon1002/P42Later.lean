@@ -373,7 +373,7 @@ theorem oscillatory_prefix_bound
       have hb := norm_setIntegral_le_of_norm_le_const (μ := volume)
         (s := Erdos1002.gaussHalfOpenPrefixCylinder u) (f := f) (C := 1) hlt
         (fun x _ => hf1 x)
-      simpa using hb
+      simpa [measureReal_def] using hb
     refine le_trans (Finset.sum_le_sum hterm) ?_
     have hfin : ∀ u ∈ T', volume (Erdos1002.gaussHalfOpenPrefixCylinder u) ≠ ⊤ :=
       fun u hu => CylinderSum.volume_halfOpen_ne_top (hTshape u (hT'sub u hu)).2

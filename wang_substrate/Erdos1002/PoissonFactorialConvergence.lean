@@ -11,7 +11,8 @@ Not our work; see wang_substrate/PROVENANCE.md.
 -/
 import Erdos1002.FactorialMoments
 import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.Probability.Distributions.Poisson
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Erdos1002.PoissonCompat
 
 /-!
 # Poisson convergence from factorial moments
@@ -92,7 +93,7 @@ lemma integrable_descFactorial_poisson (r : ℝ≥0) (k : ℕ) :
             ENNReal.ofReal (poissonPMFReal r n * (n.descFactorial k : ℝ)) := by
         apply tsum_congr
         intro n
-        simp only [g, Real.enorm_eq_ofReal (Nat.cast_nonneg _), poissonMeasure]
+        simp only [g, Real.enorm_eq_ofReal (Nat.cast_nonneg _), poissonMeasure_eq_toMeasure]
         rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton n)]
         simp only [poissonPMF]
         rw [ENNReal.ofReal_mul poissonPMFReal_nonneg]
@@ -109,7 +110,8 @@ lemma integrable_descFactorial_poisson (r : ℝ≥0) (k : ℕ) :
 /-- Exact Poisson falling-factorial moment. -/
 theorem integral_descFactorial_poisson (r : ℝ≥0) (k : ℕ) :
     ∫ n : ℕ, (n.descFactorial k : ℝ) ∂poissonMeasure r = (r : ℝ) ^ k := by
-  rw [poissonMeasure, PMF.integral_eq_tsum _ _ (integrable_descFactorial_poisson r k)]
+  rw [poissonMeasure_eq_toMeasure, PMF.integral_eq_tsum _ _
+    (by rw [← poissonMeasure_eq_toMeasure]; exact integrable_descFactorial_poisson r k)]
   rw [← (hasSum_poissonPMFReal_mul_descFactorial r k).tsum_eq]
   apply tsum_congr
   intro n
@@ -242,8 +244,7 @@ private lemma integral_atomIndicator (μ : Measure ℕ) (j : ℕ) :
       simp [atomIndicator]
     · simp [atomIndicator, h]
   rw [hfun]
-  simpa only [Pi.one_apply] using
-    (integral_indicator_one (μ := μ) (measurableSet_singleton j))
+  exact integral_indicator_one (μ := μ) (measurableSet_singleton j)
 
 private lemma integrable_bonferroni (μ : Measure ℕ) (j K : ℕ)
     (hInt : ∀ s : ℕ, Integrable (fun x : ℕ ↦ (x.descFactorial s : ℝ)) μ) :
@@ -455,15 +456,16 @@ theorem tendsto_probabilityMeasure_nat_of_real_singletons
   have hcont :
       Tendsto (fun m ↦ (μ : Measure ℕ) (t m : Set ℕ)) atTop
         (𝓝 ((μ : Measure ℕ) G)) := by
-    simpa only [Function.comp_apply, htunion] using
-      (tendsto_measure_iUnion_atTop (μ := (μ : Measure ℕ)) htmono)
+    have h := tendsto_measure_iUnion_atTop (μ := (μ : Measure ℕ)) htmono
+    rw [htunion] at h
+    exact h
   exact le_of_tendsto hcont (Eventually.of_forall hfinite_le)
 
 private lemma poissonProbabilityMeasure_real_singleton (r : ℝ≥0) (j : ℕ) :
     (poissonProbabilityMeasure r : Measure ℕ).real {j} = poissonPMFReal r j := by
   rw [measureReal_def]
   change (poissonMeasure r {j}).toReal = poissonPMFReal r j
-  rw [poissonMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton j)]
+  rw [poissonMeasure_eq_toMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton j)]
   change (ENNReal.ofReal (poissonPMFReal r j)).toReal = poissonPMFReal r j
   exact ENNReal.toReal_ofReal poissonPMFReal_nonneg
 

@@ -97,8 +97,8 @@ theorem eVariationOn_le_two {s : Set ℝ} {h f g : ℝ → ℝ} {a b : ℝ≥0�
         rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
     _ ≤ a * eVariationOn f s + b * eVariationOn g s := by
         gcongr
-        · exact eVariationOn.sum_le f n hu us
-        · exact eVariationOn.sum_le g n hu us
+        · exact eVariationOn.sum_le (f := f) (n := n) hu us
+        · exact eVariationOn.sum_le (f := g) (n := n) hu us
 
 /-- **Increment comparison (one term).** -/
 theorem eVariationOn_le_one {s : Set ℝ} {h f : ℝ → ℝ} {a : ℝ≥0∞}
@@ -216,7 +216,7 @@ theorem eVariationOn_tsum_le {ι : Type*} {s : Set ℝ} {F : ι → ℝ → ℝ}
     _ = ∑' j, ∑ i ∈ Finset.range n, edist (F j (u (i + 1))) (F j (u i)) :=
         (Summable.tsum_finsetSum fun i _ => ENNReal.summable).symm
     _ ≤ ∑' j, eVariationOn (F j) s :=
-        ENNReal.tsum_le_tsum fun j => eVariationOn.sum_le (F j) n hu us
+        ENNReal.tsum_le_tsum fun j => eVariationOn.sum_le (f := (F j)) (n := n) hu us
 
 /-- **`sup ≤ Var + mean`.**  The second half of every Lasota-Yorke
 argument: on an interval, the sup-norm is controlled by the variation plus
@@ -336,8 +336,8 @@ theorem lasotaYorke_iterate {e g : ℝ≥0∞}
     rw [hdiv]
     refine le_trans (lasotaYorke_iterate_even hLY hN hd m' f) ?_
     refine add_le_add ?_ ?_
-    · exact mul_le_mul_left' (le_mul_of_one_le_left' hone) _
-    · exact mul_le_mul_right' (le_add_self : d ≤ g + d) _
+    · exact mul_le_mul_right (le_mul_of_one_le_left' hone) _
+    · exact mul_le_mul_left (le_add_self : d ≤ g + d) _
   · have hn : n = 2 * m' + 1 := by omega
     have hdiv : n / 2 = m' := by omega
     subst hn
@@ -351,9 +351,9 @@ theorem lasotaYorke_iterate {e g : ℝ≥0∞}
           rw [mul_add]
       _ ≤ ρ ^ m' * ((e + 1) * V f) + 1 * (g * N f) + d * N f := by
           refine add_le_add (add_le_add ?_ ?_) le_rfl
-          · exact mul_le_mul_left'
-              (mul_le_mul_right' (le_self_add : e ≤ e + 1) _) _
-          · exact mul_le_mul_right' hpow' _
+          · exact mul_le_mul_right
+              (mul_le_mul_left (le_self_add : e ≤ e + 1) _) _
+          · exact mul_le_mul_left hpow' _
       _ = ρ ^ m' * ((e + 1) * V f) + (g + d) * N f := by ring
 
 end Abstract

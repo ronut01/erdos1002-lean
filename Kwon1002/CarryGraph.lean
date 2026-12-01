@@ -185,8 +185,8 @@ inlined: a strictly invariant measurable set `s` has
 `s ∩ S⁻ᵐ s = s` for every `m`, so by Lemma 6.2 its mass satisfies
 `μ̂₀(s) = μ̂₀(s)²`, hence is `0` or `1`. -/
 theorem hatS_ergodic : Ergodic hatS hatMu0 := by
-  refine ⟨Lemma62.hatS_measurePreserving, ⟨fun s hs hinv => ?_⟩⟩
-  rw [eventuallyConst_set']
+  refine Ergodic.of_preimage_eq Lemma62.hatS_measurePreserving (fun s hs hinv => ?_)
+  rw [eventuallyEmptyOrUniv_iff']
   have hiter : ∀ m : ℕ, hatS^[m] ⁻¹' s = s := by
     intro m
     induction m with
@@ -693,7 +693,7 @@ theorem ae_hitPred : ∀ᵐ z ∂hatMu0, ∃ n, hitPred z n := by
   have hNG : hatMu0 (N ∩ GoodT) = 0 := by
     have hle : hatMu0 (N ∩ GoodT) ≤ 0 :=
       ge_of_tendsto htend (Eventually.of_forall hbound)
-    exact le_antisymm hle (zero_le _)
+    exact le_antisymm hle (zero_le)
   have hGc : hatMu0 GoodTᶜ = 0 := by
     have h := hatMu0_ae_goodT
     rwa [ae_iff] at h
@@ -702,7 +702,7 @@ theorem ae_hitPred : ∀ᵐ z ∂hatMu0, ∃ n, hitPred z n := by
     by_cases hg : z ∈ GoodT
     · exact Or.inl ⟨hz, hg⟩
     · exact Or.inr hg
-  refine le_antisymm ?_ (zero_le _)
+  refine le_antisymm ?_ (zero_le)
   calc hatMu0 N ≤ hatMu0 ((N ∩ GoodT) ∪ GoodTᶜ) := measure_mono hcover
     _ ≤ hatMu0 (N ∩ GoodT) + hatMu0 GoodTᶜ := measure_union_le _ _
     _ = 0 := by rw [hNG, hGc, add_zero]

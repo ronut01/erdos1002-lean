@@ -206,7 +206,7 @@ theorem tendsto_nat_mul_log_one_add_inv_comp
       atTop (𝓝 1) := by
   have hqR : Tendsto (fun n ↦ (q n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hq
-  simpa only [one_div] using
+  simpa only [one_div, Function.comp_def] using
     (Real.tendsto_mul_log_one_add_div_atTop 1).comp hqR
 
 /-- Reciprocal rounding estimate for a moving ceiling. -/

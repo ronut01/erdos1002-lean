@@ -214,7 +214,7 @@ theorem volume_closed_le_two_volume_halfOpen_reverse {w : List ℕ}
     _ = 2 * ENNReal.ofReal (cylLen w.reverse) := by
         rw [ENNReal.ofReal_mul (by norm_num)]; norm_num
     _ ≤ 2 * volume (Erdos1002.gaussHalfOpenPrefixCylinder w.reverse) :=
-        mul_le_mul_left' (cylLen_le_volume_halfOpen hposr) 2
+        mul_le_mul_right (cylLen_le_volume_halfOpen hposr) 2
 
 /-! ## The Fibonacci lower bound for continuants -/
 
@@ -406,7 +406,7 @@ theorem backward_ratio_anti_concentration_fib (t : ℝ) (k : ℕ) (δ : ℝ) (h�
       ≤ 2 * ENNReal.ofReal (2 * δ + 2 * ρ) := by
     refine hstep2.trans (hstep3.trans ?_)
     rw [hstep4, ← hIcc]
-    exact mul_le_mul_left' (measure_mono hwin) 2
+    exact mul_le_mul_right (measure_mono hwin) 2
   have htoReal : (volume {α : ℝ | α ∈ Ioo (0 : ℝ) 1 ∧
       |(denom α k : ℝ) - t * (denom α (k + 1) : ℝ)| < δ * (denom α (k + 1) : ℝ)}).toReal
       ≤ 2 * (2 * δ + 2 * ρ) := by

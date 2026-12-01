@@ -375,7 +375,7 @@ theorem past_future_decouple (D M : ℕ) {P Φ : ℝ → ℝ}
                       {x : ℝ | ¬(x ∈ Ioo (0 : ℝ) 1 ∧ Irrational x)} :=
               (measure_mono hsub).trans (measure_union_le _ _)
             rw [hzero, hGnull, add_zero] at hle
-            exact le_antisymm hle (zero_le _)
+            exact le_antisymm hle (zero_le)
           obtain ⟨α₀, hα₀⟩ := nonempty_of_measure_ne_zero hHG
           have horb : ∀ z : ℝ, z ∈ Ioo (0 : ℝ) 1 → Irrational z →
               ∀ k, Erdos1002.gaussOrbit k z ∈ Ioo (0 : ℝ) 1 := by

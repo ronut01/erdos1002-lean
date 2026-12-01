@@ -246,7 +246,7 @@ theorem tendsto_scaled_markMean_ordConnected {δ R : ℝ} (hδ : 0 < δ) {I : Se
   have hbb : BddBelow I := ⟨δ, fun x hx => hIδ x hx⟩
   have hba : BddAbove I := ⟨R, fun x hx => hIR x hx⟩
   have hδa : δ ≤ sInf I := le_csInf hne hIδ
-  have hab : sInf I ≤ sSup I := csInf_le_csSup hbb hba hne
+  have hab : sInf I ≤ sSup I := csInf_le_csSup hne hbb hba
   have hapos : (0:ℝ) < sInf I := lt_of_lt_of_le hδ hδa
   have hbpos : (0:ℝ) < sSup I := lt_of_lt_of_le hapos hab
   have hsub1 : Ioo (sInf I) (sSup I) ⊆ I :=
@@ -738,7 +738,7 @@ theorem deterministic_oneLevel_intensity_intervals (B : Set ℝ) (_hB : Measurab
   have hdiff : Tendsto
       (fun n : ℕ => (∑ j ∈ bulkJ n, unifIoo.real (oneLevelEvent n B j)) - G n)
       atTop (𝓝 0) := by
-    rw [NormedAddCommGroup.tendsto_nhds_zero]
+    rw [NormedAddGroup.tendsto_nhds_zero]
     intro ε' hε'
     have hεpos : (0 : ℝ) < ε' * lyapunov / 4 := by positivity
     have hcard : ∀ᶠ n : ℕ in atTop, ((bulkJ n).card : ℝ) / Lnorm n ≤ 2 / lyapunov := by

@@ -59,7 +59,7 @@ theorem lintegral_ofReal_mul_comp_gaussOrbit_eq_transferENN
         ENNReal.ofReal (g (gaussOrbit m x)) ∂gaussMeasure) =
         ∫⁻ x, ENNReal.ofReal (g (gaussOrbit m x)) ∂ν := by
       unfold ν
-      simpa only [Pi.mul_apply] using
+      simpa only [Pi.mul_apply, Function.comp_def] using
         (lintegral_withDensity_eq_lintegral_mul gaussMeasure hfE
           (hgE.comp (measurable_gaussOrbit m))).symm
     _ = ∫⁻ y, ENNReal.ofReal (g y) ∂Measure.map (gaussOrbit m) ν := by
@@ -311,7 +311,7 @@ theorem integral_comp_gaussOrbit (h : ℝ → ℝ) (hh : Measurable h)
   have hmap := integral_map (μ := gaussMeasure)
     (measurable_gaussOrbit i).aemeasurable hh.aestronglyMeasurable
   have hmeasure : Measure.map (gaussOrbit i) gaussMeasure = gaussMeasure := by
-    simpa only [gaussOrbit] using map_gaussMap_iterate_gaussMeasure i
+    exact map_gaussMap_iterate_gaussMeasure i
   rw [hmeasure] at hmap
   exact hmap.symm
 

@@ -9,8 +9,9 @@ Vendored VERBATIM (this header excepted) from
 for use as shared infrastructure in the Kwon Erdős-1002 formalization.
 Not our work; see wang_substrate/PROVENANCE.md.
 -/
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction
-import Mathlib.Probability.Distributions.Poisson
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Erdos1002.PoissonCompat
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Independence.CharacteristicFunction
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
@@ -57,7 +58,7 @@ lemma integrable_pow_poissonMeasure (r : ℝ≥0) (z : ℂ) :
     Integrable (fun n : ℕ ↦ z ^ n) (poissonMeasure r) := by
   refine ⟨StronglyMeasurable.of_discrete.aestronglyMeasurable, ?_⟩
   rw [hasFiniteIntegral_iff_norm, lintegral_countable']
-  simp_rw [poissonMeasure, PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton _),
+  simp_rw [poissonMeasure_eq_toMeasure, PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton _),
     norm_pow]
   have hs : Summable (fun n : ℕ ↦ poissonPMFReal r n * ‖z‖ ^ n) := by
     simpa only [Complex.norm_real, norm_pow, norm_mul, Real.norm_eq_abs,
@@ -80,7 +81,8 @@ argument `z` (not merely for `‖z‖ ≤ 1`). -/
 theorem integral_pow_poissonMeasure (r : ℝ≥0) (z : ℂ) :
     ∫ n : ℕ, z ^ n ∂(poissonMeasure r) =
       Complex.exp ((r : ℂ) * (z - 1)) := by
-  rw [poissonMeasure, PMF.integral_eq_tsum _ _ (integrable_pow_poissonMeasure r z)]
+  rw [poissonMeasure_eq_toMeasure, PMF.integral_eq_tsum _ _
+    (by rw [← poissonMeasure_eq_toMeasure]; exact integrable_pow_poissonMeasure r z)]
   simp_rw [poissonPMF_toReal, poissonPMFReal, Complex.real_smul, Complex.ofReal_div,
     Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_exp, Complex.ofReal_neg,
     Complex.ofReal_natCast]
@@ -121,7 +123,7 @@ noncomputable def fixedJumpPoissonMeasure (r : ℝ≥0) (x : ℝ) : Measure ℝ 
 instance fixedJumpPoissonMeasure.isProbabilityMeasure (r : ℝ≥0) (x : ℝ) :
     IsProbabilityMeasure (fixedJumpPoissonMeasure r x) := by
   unfold fixedJumpPoissonMeasure
-  exact Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  exact inferInstance
 
 /-- The characteristic function of the fixed-jump compound Poisson law. -/
 theorem charFun_fixedJumpPoissonMeasure (r : ℝ≥0) (x t : ℝ) :

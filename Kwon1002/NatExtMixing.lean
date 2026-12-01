@@ -290,7 +290,7 @@ instance : IsProbabilityMeasure ((volume : Measure ℝ).restrict (Ioo (0:ℝ) 1)
 
 instance : IsProbabilityMeasure gaussMarginal := by
   rw [← NatExtMeasure.hatNu_fst_marginal]
-  exact Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
+  exact inferInstance
 
 /-- The real-valued density of `ν̂` against Lebesgue on the square. -/
 def densReal (p : ℝ × ℝ) : ℝ := 1 / (Real.log 2 * (1 + p.1 * p.2) ^ 2)

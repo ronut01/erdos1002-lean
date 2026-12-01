@@ -353,7 +353,7 @@ lemma bdryLen_le (c : ℝ) (n : ℕ) (hH : 0 ≤ Hscale n) :
   refine max_le ?_ ?_ <;> nlinarith
 
 lemma tendsto_inv_Lnorm : Tendsto (fun n : ℕ => 1 / Lnorm n) atTop (𝓝 0) := by
-  simpa using TupleMeasure.tendsto_Lnorm_atTop.inv_tendsto_atTop
+  simpa [Pi.inv_def] using TupleMeasure.tendsto_Lnorm_atTop.inv_tendsto_atTop
 
 lemma tendsto_Hscale_div_Lnorm :
     Tendsto (fun n : ℕ => Hscale n / Lnorm n) atTop (𝓝 0) := by

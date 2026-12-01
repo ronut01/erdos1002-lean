@@ -441,7 +441,7 @@ theorem lebesgue_multiblock (r : ℕ) (hr : 0 < r) :
         = ∏ i ∈ Finset.range r, |g i (gaussIter y (j i - j 0))| := by
           rw [Finset.abs_prod]
       _ ≤ ∏ _i ∈ Finset.range r, K :=
-          Finset.prod_le_prod (fun i _ => abs_nonneg _)
+          Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)
             (fun i hi => hgbd i (Finset.mem_range.1 hi) _)
       _ = K ^ r := by rw [Finset.prod_const, Finset.card_range]
   -- (i) Gauss-Kuzmin: the Lebesgue integral versus the Gauss integral
@@ -593,7 +593,7 @@ theorem lebesgue_multiblock_complex (r : ℕ) (hr : 0 < r) :
     calc |Ft t α| = ∏ i ∈ s, |G t i (gaussIter α (j i))| := by
           rw [hFtdef, Finset.abs_prod]
       _ ≤ ∏ _i ∈ s, K :=
-          Finset.prod_le_prod (fun i _ => abs_nonneg _)
+          Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)
             (fun i hi => hGbd t i (Finset.mem_range.1 hi) _)
       _ = K ^ r := by rw [Finset.prod_const, hsdef, Finset.card_range]
   -- the two sides, expanded

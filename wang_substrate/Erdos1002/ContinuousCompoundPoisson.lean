@@ -12,7 +12,7 @@ Not our work; see wang_substrate/PROVENANCE.md.
 import Erdos1002.CompoundPoisson
 import Erdos1002.ProbabilityFoundations
 import Mathlib.MeasureTheory.Group.Convolution
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
 /-!
 # Compound Poisson laws with an arbitrary real jump distribution
@@ -97,9 +97,10 @@ private theorem tsum_poissonPMFReal_mul_pow_eq_exp
     (∑' n : ℕ, (poissonPMFReal r n : ℂ) * z ^ n) =
       Complex.exp ((r : ℂ) * (z - 1)) := by
   have h := integral_pow_poissonMeasure r z
-  rw [poissonMeasure,
-    PMF.integral_eq_tsum _ _ (integrable_pow_poissonMeasure r z)] at h
-  simpa only [poissonPMF_toReal, smul_eq_mul] using h
+  rw [poissonMeasure_eq_toMeasure,
+    PMF.integral_eq_tsum _ _
+    (by rw [← poissonMeasure_eq_toMeasure]; exact integrable_pow_poissonMeasure r z)] at h
+  simpa only [poissonPMF_toReal, Complex.real_smul] using h
 
 /-- Characteristic exponent of the compound Poisson law. -/
 theorem charFun_continuousCompoundPoissonProbability

@@ -45,9 +45,11 @@ theorem hasDerivAt_gaussBranchRatio
         (((hasDerivAt_const y (q : ℝ)).add (hasDerivAt_id y)).add_const 1))
       (mul_ne_zero hqy hqy1)
   convert h using 1
-  simp only [Pi.add_apply, Pi.mul_apply, id_eq]
-  field_simp [hqy, hqy1]
-  ring
+  · funext x
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.div_apply, id_eq]
+  · simp only [Pi.add_apply, Pi.mul_apply, id_eq]
+    field_simp [hqy, hqy1]
+    ring
 
 /-- The branch with digit one has kernel Lipschitz constant `1/4`. -/
 theorem abs_gaussBranchRatio_one_sub_le
@@ -804,6 +806,8 @@ theorem abs_gaussBranchRatio_sub_le_envelope
     · have hthree : 3 ≤ q + 3 := by omega
       have h := abs_gaussBranchRatio_sub_le_of_three_le hthree hy hz
       convert h using 1
+      rw [show q + 1 + 1 + 1 = q + 3 from rfl]
+      simp [gaussBranchWeightLipschitzEnvelope]
 
 /-- Each branch Lipschitz constant is bounded by that branch's density at
 the reference state zero. -/

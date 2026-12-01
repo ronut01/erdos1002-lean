@@ -729,7 +729,7 @@ theorem nonzero_mode_master (r : ℕ) (D : ℝ) (hD : 0 < D)
       exact_mod_cast h2
   have hcards : Pre.card + Fut.card = r := by
     rw [hPre, hFutdef]
-    rw [Finset.filter_card_add_filter_neg_card_eq_card]
+    rw [Finset.card_filter_add_card_filter_not]
     exact Finset.card_range r
   have hFcard_le : Fut.card ≤ r := by omega
   -- the stationary product and the frozen amplitudes
@@ -741,7 +741,7 @@ theorem nonzero_mode_master (r : ℕ) (D : ℝ) (hD : 0 < D)
         = ∏ ℓ ∈ Fut, ‖∫ x, Prop4Final.digitObs c ℓ x ∂Erdos1002.gaussMeasure‖ :=
           norm_prod _ _
       _ ≤ ∏ _ℓ ∈ Fut, K := by
-          refine Finset.prod_le_prod (fun ℓ _ => norm_nonneg _) (fun ℓ hℓ => ?_)
+          refine Finset.prod_le_prod₀ (fun ℓ _ => norm_nonneg _) (fun ℓ hℓ => ?_)
           have hℓr : ℓ < r := by
             have := (Finset.mem_filter.mp (hFutdef ▸ hℓ)).1
             exact Finset.mem_range.mp this
@@ -755,7 +755,7 @@ theorem nonzero_mode_master (r : ℕ) (D : ℝ) (hD : 0 < D)
     calc ‖∏ ℓ ∈ Pre, c ℓ (u.getD (j ℓ) 1) (modeExt r v ℓ)‖
         = ∏ ℓ ∈ Pre, ‖c ℓ (u.getD (j ℓ) 1) (modeExt r v ℓ)‖ := norm_prod _ _
       _ ≤ ∏ _ℓ ∈ Pre, K := by
-          refine Finset.prod_le_prod (fun ℓ _ => norm_nonneg _) (fun ℓ hℓ => ?_)
+          refine Finset.prod_le_prod₀ (fun ℓ _ => norm_nonneg _) (fun ℓ hℓ => ?_)
           have hℓr : ℓ < r := by
             have := (Finset.mem_filter.mp (hPre ▸ hℓ)).1
             exact Finset.mem_range.mp this
@@ -1048,7 +1048,7 @@ theorem nonzero_mode_master (r : ℕ) (D : ℝ) (hD : 0 < D)
             = ∏ ℓ ∈ Fut, ‖Prop4Final.digitObs c ℓ (gaussIter α (j ℓ))‖ :=
               norm_prod _ _
           _ ≤ ∏ _ℓ ∈ Fut, K := by
-              refine Finset.prod_le_prod (fun ℓ _ => norm_nonneg _)
+              refine Finset.prod_le_prod₀ (fun ℓ _ => norm_nonneg _)
                 (fun ℓ hℓ => ?_)
               exact Prop4Final.norm_digitObs_le r D (Lnorm n) F c hc ℓ
                 (hFutsub ℓ hℓ) _

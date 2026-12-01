@@ -86,7 +86,7 @@ private lemma measurable_digit_nat (t : ℕ) :
 
 private lemma measurable_approxIter (W : ℕ) : Measurable (approxIter W) := by
   have hD : Measurable (fun y : ℝ => (fun t : Fin W => digit y (t : ℕ))) :=
-    measurable_pi_lambda _ (fun t => measurable_digit_nat (t : ℕ))
+    Measurable.of_eval (fun t => measurable_digit_nat (t : ℕ))
   have hg : Measurable (fun v : Fin W → ℕ =>
       clampUnit (Erdos1002.gaussInverseWord (List.ofFn v) 0)) :=
     measurable_of_countable _
@@ -926,7 +926,7 @@ private lemma integral_exp_class_le
         * ∑ t ∈ Finset.range c,
             ((min (2 * W) (r - kf t * (2 * W)) : ℕ) : ℝ)) := by
     rw [hRHS, Finset.mul_sum, Real.exp_sum]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro t _
       exact integral_nonneg (fun x => (blockObs_pos _ _ _ _ _).le)
     · exact hfac
@@ -1125,7 +1125,7 @@ theorem exists_hatSum_mgf :
     have hod := integral_exp_class_le (kf := fun t => 2 * t + 1) hC₀pos hblk hu hW
       hmix hwin hσ hσsmall habs2 hDr hc1
       (fun t => by show 2 * t + 1 + 2 ≤ 2 * (t + 1) + 1; omega) hL1R
-    simp only [] at hev hod
+    beta_reduce at hev hod
     -- pointwise parity Cauchy–Schwarz
     have hpt : ∀ α : ℝ, Real.exp (s' * hatSum u W r α)
         ≤ (Real.exp (2 * s' * ∑ t ∈ Finset.range ((B + 1) / 2),

@@ -69,7 +69,7 @@ theorem torusFibreInv_measurePreserving (a : ℕ) :
     · exact (measurable_snd.add (measurable_fst.const_mul _)).fract
     · filter_upwards with s
       simpa only [sub_neg_eq_add] using NatExtMeasure.map_fract_sub_Ioo (-((a : ℝ) * s))
-  simpa [Function.comp] using hswap.comp hskew
+  exact hswap.comp hskew
 
 /-- **The inverse cocycle preserves `μ̂₀`.**  Mirror of
 `Lemma62.hatS_measurePreserving`: `hatSinv` is the skew product of

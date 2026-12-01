@@ -155,21 +155,21 @@ theorem remainderAvg_eLpNorm_small_clean :
     linarith
   have hm1 : AEStronglyMeasurable (centeredAvg L s D1) μ :=
     Prop64.aestronglyMeasurable_centeredAvg
-      (fun j hj => ((hmB j hj).sub (hmT j hj)).1)
+      (fun j hj => ((hmB j hj).sub (hmT j hj)).aestronglyMeasurable)
   have hm2 : AEStronglyMeasurable (centeredAvg L s D2) μ :=
     Prop64.aestronglyMeasurable_centeredAvg
-      (fun j hj => ((hmT j hj).sub (hmP j hj)).1)
+      (fun j hj => ((hmT j hj).sub (hmP j hj)).aestronglyMeasurable)
   have hm3 : AEStronglyMeasurable (centeredAvg L s ZP) μ :=
-    Prop64.aestronglyMeasurable_centeredAvg (fun j hj => (hmP j hj).1)
+    Prop64.aestronglyMeasurable_centeredAvg (fun j hj => (hmP j hj).aestronglyMeasurable)
   rw [hdec]
   have htri1 : eLpNorm (fun α => (centeredAvg L s D1 α + centeredAvg L s D2 α)
         + centeredAvg L s ZP α) 2 μ
       ≤ eLpNorm (fun α => centeredAvg L s D1 α + centeredAvg L s D2 α) 2 μ
         + eLpNorm (centeredAvg L s ZP) 2 μ :=
-    eLpNorm_add_le (hm1.add hm2) hm3 (by norm_num)
+    eLpNorm_add_le (by norm_num)
   have htri2 : eLpNorm (fun α => centeredAvg L s D1 α + centeredAvg L s D2 α) 2 μ
       ≤ eLpNorm (centeredAvg L s D1) 2 μ + eLpNorm (centeredAvg L s D2) 2 μ :=
-    eLpNorm_add_le hm1 hm2 (by norm_num)
+    eLpNorm_add_le (by norm_num)
   calc
     eLpNorm (fun α => (centeredAvg L s D1 α + centeredAvg L s D2 α)
         + centeredAvg L s ZP α) 2 μ
@@ -197,7 +197,7 @@ theorem prop_6_4_bounded_remainder_weak_law :
   exact Prop64.tendsto_measReal_of_eLpNorm
     (f := fun n => centeredAvg (Lnorm n) (bulkJ n) (fun j α => Bremainder α n j))
     (fun n => Prop64.aestronglyMeasurable_centeredAvg
-      (fun j _ => (Prop64.memLp_Bremainder n j).1))
+      (fun j _ => (Prop64.memLp_Bremainder n j).aestronglyMeasurable))
     remainderAvg_eLpNorm_small_clean hε
 
 assert_no_sorry carry_truncation_L2_small_clean

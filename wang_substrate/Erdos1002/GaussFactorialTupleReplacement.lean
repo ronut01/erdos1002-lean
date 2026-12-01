@@ -190,7 +190,7 @@ theorem fin_prod_measure_le_boundary_mul_window_pow
         ∏ _i ∈ (Finset.univ : Finset (Fin r)).erase j,
           windowMass := by
       apply mul_le_mul hboundary
-      · apply Finset.prod_le_prod
+      · apply Finset.prod_le_prod₀
         · intro i hi
           exact measureReal_nonneg
         · intro i hi
@@ -231,8 +231,8 @@ theorem symmDiff_orderedIntersections_subset_iUnion_witness
     intro i
     by_cases hij : i = j
     · subst i
-      simpa using (Or.inl ⟨hEall j, hj⟩)
-    · simp only [if_neg hij, mem_union]
+      simpa [Set.mem_symmDiff] using (Or.inl ⟨hEall j, hj⟩ : x ∈ E j \ D j ∨ x ∈ D j \ E j)
+    · simp only [if_neg hij, Set.mem_union]
       exact Or.inl (hEall i)
   · have hDall := mem_orderedEventIntersection_ofFn_iff.mp hD
     have hnot : ¬ ∀ i, x ∈ E i := by
@@ -244,8 +244,8 @@ theorem symmDiff_orderedIntersections_subset_iUnion_witness
     intro i
     by_cases hij : i = j
     · subst i
-      simpa using (Or.inr ⟨hDall j, hj⟩)
-    · simp only [if_neg hij, mem_union]
+      simpa [Set.mem_symmDiff] using (Or.inr ⟨hDall j, hj⟩ : x ∈ E j \ D j ∨ x ∈ D j \ E j)
+    · simp only [if_neg hij, Set.mem_union]
       exact Or.inr (hDall i)
 
 /-! ## Specialization to exact and digit continued-fraction windows -/

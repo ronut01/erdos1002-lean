@@ -188,7 +188,7 @@ theorem integrableOn_modeFun (n r : ℕ) (D : ℝ) (j : ℕ → ℕ) (F : ℕ �
     rw [norm_mul, Prop42.norm_torusChar, mul_one, Complex.norm_prod]
     calc ∏ ℓ : Fin r, ‖c (ℓ : ℕ) (digit α (j ℓ)) (v ℓ)‖
         ≤ ∏ _ℓ : Fin r, (Lnorm n) ^ D :=
-          Finset.prod_le_prod (fun ℓ _ => norm_nonneg _)
+          Finset.prod_le_prod₀ (fun ℓ _ => norm_nonneg _)
             (fun ℓ _ => coeff_norm_le r D (Lnorm n) F c hc (ℓ : ℕ) ℓ.isLt _ _)
       _ = ((Lnorm n) ^ D) ^ r := by simp
   refine Measure.integrableOn_of_bounded (M := ((Lnorm n) ^ D) ^ r) ?_

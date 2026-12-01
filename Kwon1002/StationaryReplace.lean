@@ -68,7 +68,7 @@ theorem norm_exp_I_sub_exp_I (x y : ℝ) :
       intro t _
       have h1 : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I t := by
         have h0 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-          simpa using Complex.ofRealCLM.hasDerivAt (x := t)
+          exact Complex.ofRealCLM.hasDerivAt (x := t)
         simpa using h0.mul_const Complex.I
       simpa using h1.cexp
     have hcont : Continuous fun t : ℝ => Complex.exp ((t : ℂ) * Complex.I) * Complex.I :=
@@ -440,7 +440,7 @@ theorem gaussMeasure_halfOpen_pos {w : List ℕ} (hpos : ∀ a ∈ w, 0 < a) :
   refine ⟨?_, lt_top_iff_ne_top.mpr hfin⟩
   by_contra hzero
   push_neg at hzero
-  have hzero' : Erdos1002.gaussMeasure S = 0 := le_antisymm hzero (zero_le _)
+  have hzero' : Erdos1002.gaussMeasure S = 0 := le_antisymm hzero (zero_le)
   have hsub : S ∩ Ioo (0 : ℝ) 1 ⊆ S := Set.inter_subset_left
   have hν0 : Erdos1002.gaussMeasure (S ∩ Ioo (0 : ℝ) 1) = 0 :=
     measure_mono_null hsub hzero'
@@ -483,7 +483,7 @@ theorem gaussMeasure_halfOpen_pos {w : List ℕ} (hpos : ∀ a ∈ w, 0 < a) :
       refine measure_mono_null hdiff ?_
       refine measure_union_null (measure_singleton _) (measure_singleton _)
     rw [hv2, h2, add_zero] at h1
-    exact le_antisymm h1 (zero_le _)
+    exact le_antisymm h1 (zero_le)
   have := volume_halfOpen_pos hpos
   rw [← hS, hvS] at this
   simp at this
@@ -651,7 +651,7 @@ theorem leb_halfOpen_multiblock_mixing (s : ℕ) :
     calc |∏ i ∈ Finset.range s, g i (gaussIter α (t i))|
         = ∏ i ∈ Finset.range s, |g i (gaussIter α (t i))| := Finset.abs_prod _ _
       _ ≤ ∏ _i ∈ Finset.range s, K := by
-          refine Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i hi => ?_)
+          refine Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i hi => ?_)
           exact (hbv i (Finset.mem_range.1 hi)).1 _ (gaussIter_mem_Ioo hα hirr (t i))
       _ = K ^ s := by rw [Finset.prod_const, Finset.card_range]
   -- integrability on the cylinder
@@ -759,7 +759,7 @@ theorem leb_halfOpen_multiblock_mixing (s : ℕ) :
     calc |∏ i ∈ Finset.range s, ∫ x, g i x ∂ν|
         = ∏ i ∈ Finset.range s, |∫ x, g i x ∂ν| := Finset.abs_prod _ _
       _ ≤ ∏ _i ∈ Finset.range s, K := by
-          refine Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i hi => ?_)
+          refine Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i hi => ?_)
           exact abs_integral_gauss_le hK (hbv i (Finset.mem_range.1 hi)).1
       _ = K ^ s := by rw [Finset.prod_const, Finset.card_range]
   have hwGLβ0 : 0 ≤ Prop41Final.wGL β := Prop41Final.wGL_nonneg hβIcc
@@ -853,8 +853,8 @@ theorem leb_halfOpen_multiblock_mixing_complex (s : ℕ) :
       Measurable (fun x => if i ∈ T then (G i x).re else (G i x).im) := by
     intro T i hi
     by_cases h : i ∈ T
-    · simpa [h] using Complex.measurable_re.comp (hGm i hi)
-    · simpa [h] using Complex.measurable_im.comp (hGm i hi)
+    · simpa [h, Function.comp_def] using Complex.measurable_re.comp (hGm i hi)
+    · simpa [h, Function.comp_def] using Complex.measurable_im.comp (hGm i hi)
   -- pointwise expansion of the integrand
   have hpt : ∀ α : ℝ, (∏ i ∈ Finset.range s, G i (gaussIter α (t i)))
       = ∑ T ∈ (Finset.range s).powerset,
@@ -881,7 +881,7 @@ theorem leb_halfOpen_multiblock_mixing_complex (s : ℕ) :
         = ∏ i ∈ Finset.range s, |(if i ∈ T then (G i (gaussIter α (t i))).re
             else (G i (gaussIter α (t i))).im : ℝ)| := Finset.abs_prod _ _
       _ ≤ ∏ _i ∈ Finset.range s, K := by
-          refine Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i hi => ?_)
+          refine Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i hi => ?_)
           exact (hselbv T i (Finset.mem_range.1 hi)).1 _
             (gaussIter_mem_Ioo hα hirr (t i))
       _ = K ^ s := by rw [Finset.prod_const, Finset.card_range]

@@ -178,7 +178,6 @@ lemma abs_capLog_sub_capLog_le (u : ℝ) (x y : ℝ) :
     have h2 : a / b - 1 = (a - b) / b := by field_simp
     have h3 : (a - b) / b ≤ (a - b) / t := by
       gcongr
-      linarith
     linarith
   have hmax : |max x t - max y t| ≤ |x - y| := abs_max_sub_max_le_abs x y t
   have habs : |Real.log (max x t) - Real.log (max y t)| ≤ |max x t - max y t| / t := by

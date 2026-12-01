@@ -125,7 +125,7 @@ lemma truncatedMark_div_le (ε : ℝ) (hε : 0 ≤ ε) (α : ℝ) (n j : ℕ) :
 
 lemma measurable_gaussIter (j : ℕ) : Measurable fun α : ℝ => gaussIter α j := by
   induction j with
-  | zero => simpa [gaussIter] using (measurable_id : Measurable fun α : ℝ => α)
+  | zero => exact (measurable_id : Measurable fun α : ℝ => α)
   | succ j ih =>
       have h : (fun α : ℝ => gaussIter α (j + 1))
           = fun α : ℝ => Int.fract (gaussIter α j)⁻¹ := by

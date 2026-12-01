@@ -155,7 +155,7 @@ theorem esymm_le_exp (T : Finset ℕ) (m : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0
     rw [Finset.prod_add]
     simp
   have h3 : (∏ i ∈ T, (x i + 1)) ≤ ∏ i ∈ T, Real.exp (x i) :=
-    Finset.prod_le_prod (fun i _ => by have := hx i; positivity)
+    Finset.prod_le_prod₀ (fun i _ => by have := hx i; positivity)
       (fun i _ => by linarith [Real.add_one_le_exp (x i)])
   have h4 : (∏ i ∈ T, Real.exp (x i)) = Real.exp (∑ i ∈ T, x i) :=
     (Real.exp_sum T x).symm

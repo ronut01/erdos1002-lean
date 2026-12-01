@@ -65,9 +65,10 @@ noncomputable section
 /-! ## `L²` generalities -/
 
 /-- `eLpNorm` at `p = 2` as an explicit `lintegral`. -/
-lemma eLpNorm_two_eq {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℂ) :
+lemma eLpNorm_two_eq {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℂ)
+    (hf : AEStronglyMeasurable f μ) :
     eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm (by norm_num) (by norm_num)]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf]
   norm_num
 
 /-- The `L²` norm of a product of functions of the two coordinates of a
@@ -77,7 +78,10 @@ lemma eLpNorm_prodMul {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {u : X → ℂ} {v : Y → ℂ} (hu : Measurable u) (hv : Measurable v) :
     eLpNorm (fun p : X × Y => u p.1 * v p.2) 2 (μ.prod ν)
       = eLpNorm u 2 μ * eLpNorm v 2 ν := by
-  rw [eLpNorm_two_eq, eLpNorm_two_eq, eLpNorm_two_eq]
+  have huv : AEStronglyMeasurable (fun p : X × Y => u p.1 * v p.2) (μ.prod ν) :=
+    ((hu.comp measurable_fst).mul (hv.comp measurable_snd)).aestronglyMeasurable
+  rw [eLpNorm_two_eq _ _ huv,
+    eLpNorm_two_eq _ _ hu.aestronglyMeasurable, eLpNorm_two_eq _ _ hv.aestronglyMeasurable]
   have h : ∀ p : X × Y,
       ‖u p.1 * v p.2‖ₑ ^ (2 : ℝ) = ‖u p.1‖ₑ ^ (2 : ℝ) * ‖v p.2‖ₑ ^ (2 : ℝ) := by
     intro p
@@ -96,7 +100,7 @@ lemma measurable_indC {X : Type*} [MeasurableSpace X] {s : Set X}
 
 lemma eLpNorm_indC {X : Type*} [MeasurableSpace X] (μ : Measure X) {s : Set X}
     (hs : MeasurableSet s) : eLpNorm (indC s) 2 μ = μ s ^ (1 / 2 : ℝ) := by
-  rw [indC, eLpNorm_indicator_const hs (by norm_num) (by norm_num)]
+  rw [indC, eLpNorm_indicator_const hs.nullMeasurableSet (by norm_num) (by norm_num)]
   simp
 
 /-- Difference of nested complex indicators. -/
@@ -166,7 +170,7 @@ theorem span_dense_of_indicator_dense {X : Type*} [MeasurableSpace X]
   have h2P : ∀ g : X → ℂ, g ∈ Submodule.span ℂ D → AEStronglyMeasurable g μ :=
     fun g hg => (measurable_of_mem_span hDm hg).aestronglyMeasurable
   obtain ⟨g, hg, hgspan⟩ := hf.induction_dense (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
-    (fun g => g ∈ Submodule.span ℂ D) h0P h1P h2P
+    (fun g => g ∈ Submodule.span ℂ D) h0P h1P
     (ENNReal.ofReal_pos.mpr (half_pos hε)).ne'
   exact ⟨g, hgspan, lt_of_le_of_lt hg
     (ENNReal.ofReal_lt_ofReal_iff hε |>.mpr (half_lt_self hε))⟩
@@ -317,8 +321,7 @@ lemma indicator_rect_approx [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     calc eLpNorm g 2 μ
         = eLpNorm (fun x => indC A x - (indC A x - g x)) 2 μ := by rw [← hgeq]
       _ ≤ eLpNorm (indC A) 2 μ + eLpNorm (fun x => indC A x - g x) 2 μ :=
-          eLpNorm_sub_le (measurable_indC hA).aestronglyMeasurable
-            hgm'.aestronglyMeasurable one_le_two
+          eLpNorm_sub_le one_le_two
       _ ≤ 1 + 1 := by
           refine add_le_add ?_ ?_
           · rw [eLpNorm_indC μ hA]
@@ -339,7 +342,7 @@ lemma indicator_rect_approx [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
           + fun p : X × Y => g p.1 * (indC B p.2 - h p.2)) 2 (μ.prod ν)
       ≤ eLpNorm (fun p : X × Y => (indC A p.1 - g p.1) * indC B p.2) 2 (μ.prod ν)
         + eLpNorm (fun p : X × Y => g p.1 * (indC B p.2 - h p.2)) 2 (μ.prod ν) :=
-        eLpNorm_add_le hm1 hm2 one_le_two
+        eLpNorm_add_le one_le_two
     _ ≤ eLpNorm (fun p : X × Y => (indC A p.1 - g p.1) * indC B p.2) 2 (μ.prod ν)
         + ENNReal.ofReal (2 * δ) := add_le_add le_rfl hpiece2
     _ < ENNReal.ofReal δ + ENNReal.ofReal (2 * δ) :=
@@ -409,7 +412,7 @@ theorem indicator_prod_dense [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
             (μ.prod ν)
           ≤ eLpNorm (indC ((univ : Set X) ×ˢ (univ : Set Y)) - gu) 2 (μ.prod ν)
             + eLpNorm (indC t - gt) 2 (μ.prod ν) :=
-            eLpNorm_sub_le hmu hmt one_le_two
+            eLpNorm_sub_le one_le_two
         _ < ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) :=
             ENNReal.add_lt_add hguε hgtε
         _ = ENNReal.ofReal ε := by
@@ -503,9 +506,7 @@ theorem indicator_prod_dense [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
         calc eLpNorm (∑ i ∈ Finset.range (N + 1), (indC (f i) - gs i)) 2 (μ.prod ν)
             ≤ ∑ i ∈ Finset.range (N + 1),
                 eLpNorm (indC (f i) - gs i) 2 (μ.prod ν) :=
-              eLpNorm_sum_le (fun i _ => ((measurable_indC (hfm i)).sub
-                (measurable_of_mem_span hPm (hgsspan i))).aestronglyMeasurable)
-                one_le_two
+              eLpNorm_sum_le one_le_two
           _ ≤ ∑ _i ∈ Finset.range (N + 1), ENNReal.ofReal δ :=
               Finset.sum_le_sum fun i _ => (hgsε i).le
           _ = (N + 1) * ENNReal.ofReal δ := by
@@ -524,7 +525,7 @@ theorem indicator_prod_dense [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
               + ∑ i ∈ Finset.range (N + 1), (indC (f i) - gs i)) 2 (μ.prod ν)
           ≤ eLpNorm (indC (⋃ i, f i) - indC (Set.accumulate f N)) 2 (μ.prod ν)
             + eLpNorm (∑ i ∈ Finset.range (N + 1), (indC (f i) - gs i)) 2 (μ.prod ν) :=
-            eLpNorm_add_le hmhead hmbody one_le_two
+            eLpNorm_add_le one_le_two
         _ ≤ eLpNorm (indC (⋃ i, f i) - indC (Set.accumulate f N)) 2 (μ.prod ν)
             + ENNReal.ofReal (ε / 2) := add_le_add le_rfl hbody
         _ < ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) :=
@@ -699,10 +700,11 @@ theorem charSet_indicator_dense :
           exact Set.indicator_nonneg (fun _ _ => zero_le_one) x
     calc eLpNorm (indC s' - φC) 2 μ₁
         ≤ eLpNorm ((U \ K).indicator (fun _ => (1:ℝ))) 2 μ₁ :=
-          eLpNorm_mono_real hpt
+          eLpNorm_mono_real
+            ((measurable_indC hs'm).sub hφCcont.measurable).aestronglyMeasurable hpt
       _ = (μ₁ (U \ K)) ^ (1/2 : ℝ) := by
           rw [eLpNorm_indicator_const (hUopen.measurableSet.diff
-            hKcomp.isClosed.measurableSet) (by norm_num) (by norm_num)]
+            hKcomp.isClosed.measurableSet).nullMeasurableSet (by norm_num) (by norm_num)]
           simp
       _ ≤ (volume (U \ K)) ^ (1/2 : ℝ) := by
           refine ENNReal.rpow_le_rpow ?_ (by norm_num)
@@ -750,7 +752,8 @@ theorem charSet_indicator_dense :
       exact le_of_lt (lt_of_le_of_lt (ContinuousMap.dist_apply_le_dist _) hPd)
     calc eLpNorm (φC - Q) 2 μ₁
         ≤ μ₁ Set.univ ^ (2:ℝ≥0∞).toReal⁻¹ * ENNReal.ofReal (ε / 4) :=
-          eLpNorm_le_of_ae_bound hbd
+          eLpNorm_le_of_ae_bound
+            (hφCcont.sub (P.continuous.comp (AddCircle.continuous_mk' 1))).aestronglyMeasurable hbd
       _ = ENNReal.ofReal (ε / 4) := by
           rw [measure_univ]
           simp
@@ -765,7 +768,7 @@ theorem charSet_indicator_dense :
     (hφCcont.sub (P.continuous.comp (AddCircle.continuous_mk' 1))).aestronglyMeasurable
   calc eLpNorm ((indC s' - φC) + (φC - Q)) 2 μ₁
       ≤ eLpNorm (indC s' - φC) 2 μ₁ + eLpNorm (φC - Q) 2 μ₁ :=
-        eLpNorm_add_le hm1 hm2 one_le_two
+        eLpNorm_add_le one_le_two
     _ ≤ eLpNorm (indC s' - φC) 2 μ₁ + ENNReal.ofReal (ε / 4) := add_le_add le_rfl hQclose
     _ < ENNReal.ofReal (ε / 4) + ENNReal.ofReal (ε / 4) :=
         ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hφclose
@@ -1270,7 +1273,7 @@ theorem cylFunSet_indicator_dense :
     exact ENNReal.rpow_lt_rpow (lt_of_le_of_lt hle hudiff) (by norm_num)
   calc eLpNorm ((indC s' - indC u) + (indC u - g)) 2 μ₁
       ≤ eLpNorm (indC s' - indC u) 2 μ₁ + eLpNorm (indC u - g) 2 μ₁ :=
-        eLpNorm_add_le hm1 hm2 one_le_two
+        eLpNorm_add_le one_le_two
     _ ≤ eLpNorm (indC s' - indC u) 2 μ₁ + ENNReal.ofReal (ε / 2) :=
         add_le_add le_rfl hg.le
     _ < ENNReal.ofReal (ε / 4) + ENNReal.ofReal (ε / 2) :=
@@ -1349,7 +1352,7 @@ lemma eLpNorm_hatNu_le_two_mul (f : ℝ × ℝ → ℂ) (hf : Measurable f) :
           ((volume : Measure (ℝ × ℝ)).restrict (Ioo (0:ℝ) 1 ×ˢ Ioo (0:ℝ) 1)) := by
   set m₂ : Measure (ℝ × ℝ) :=
     (volume : Measure (ℝ × ℝ)).restrict (Ioo (0:ℝ) 1 ×ˢ Ioo (0:ℝ) 1) with hm₂def
-  rw [eLpNorm_two_eq, eLpNorm_two_eq]
+  rw [eLpNorm_two_eq _ _ hf.aestronglyMeasurable, eLpNorm_two_eq _ _ hf.aestronglyMeasurable]
   have hint : ∫⁻ p, ‖f p‖ₑ ^ (2:ℝ) ∂hatNu
       ≤ 2 * ∫⁻ p, ‖f p‖ₑ ^ (2:ℝ) ∂m₂ := by
     rw [hatNu, lintegral_withDensity_eq_lintegral_mul _
@@ -1397,7 +1400,7 @@ theorem hatNu_indicator_dense :
           ((volume : Measure (ℝ × ℝ)).restrict (Ioo (0:ℝ) 1 ×ˢ Ioo (0:ℝ) 1)) :=
         eLpNorm_hatNu_le_two_mul _ ((measurable_indC hE).sub hgm)
     _ < 2 * ENNReal.ofReal (ε / 4) :=
-        ENNReal.mul_lt_mul_left' (by norm_num) (by norm_num) hg
+        ENNReal.mul_lt_mul_right (by norm_num) (by norm_num) hg
     _ = ENNReal.ofReal (ε / 2) := by
         rw [show (2:ℝ≥0∞) = ENNReal.ofReal 2 by norm_num,
           ← ENNReal.ofReal_mul (by norm_num)]
@@ -1959,7 +1962,7 @@ lemma mono_symbol_approx (d₁ d₂ : ℕ) (w₁ w₂ : ℕ → ℕ) (r s : ℤ)
       rw [hχdef]
       simp only [norm_mul, Prop42.norm_torusChar, mul_one]
       exact le_rfl
-    have h := eLpNorm_le_of_ae_bound (p := (2:ℝ≥0∞)) hbd
+    have h := eLpNorm_le_of_ae_bound (p := (2:ℝ≥0∞)) hχmeas.aestronglyMeasurable hbd
     rw [measure_univ] at h
     simpa using h
   -- the Gauss factor: comparison and bilinear split
@@ -2034,11 +2037,11 @@ lemma mono_symbol_approx (d₁ d₂ : ℕ) (w₁ w₂ : ℕ → ℕ) (r s : ℤ)
             + fun p : ℝ × ℝ => a' p.1 * (b p.2 - b' p.2)) 2 (μ₁.prod μ₁)
         ≤ eLpNorm (fun p : ℝ × ℝ => (a p.1 - a' p.1) * b p.2) 2 (μ₁.prod μ₁)
           + eLpNorm (fun p : ℝ × ℝ => a' p.1 * (b p.2 - b' p.2)) 2 (μ₁.prod μ₁) :=
-          eLpNorm_add_le hm1 hm2 one_le_two
+          eLpNorm_add_le one_le_two
       _ = eLpNorm (fun x => a x - a' x) 2 μ₁ * eLpNorm b 2 μ₁
           + eLpNorm a' 2 μ₁ * eLpNorm (fun y => b y - b' y) 2 μ₁ := by
-          rw [eLpNorm_prodMul μ₁ μ₁ (hameas.sub ha'meas) hbmeas,
-            eLpNorm_prodMul μ₁ μ₁ ha'meas (hbmeas.sub hb'meas)]
+          rw [eLpNorm_prodMul μ₁ μ₁ (u := fun x => a x - a' x) (hameas.sub ha'meas) hbmeas,
+            eLpNorm_prodMul μ₁ μ₁ (v := fun y => b y - b' y) ha'meas (hbmeas.sub hb'meas)]
       _ ≤ ENNReal.ofReal (δ/8) * 1 + 1 * ENNReal.ofReal (δ/8) := by
           exact add_le_add (mul_le_mul' hdiffa hbnorm) (mul_le_mul' ha'norm hdiffb)
       _ = ENNReal.ofReal (δ/4) := by
@@ -2138,7 +2141,7 @@ theorem cylinderChar_dense_L2_core (f : NatExtTorus → ℂ) (hf : MemLp f 2 hat
           2 hatMu0
         ≤ ∑ i, eLpNorm (fun z => c i * ((m i : NatExtTorus → ℂ) z - (Us i).eval z))
             2 hatMu0 :=
-          eLpNorm_sum_le (fun i _ => haesm i) one_le_two
+          eLpNorm_sum_le one_le_two
       _ ≤ ∑ _i : Fin n, ENNReal.ofReal δ := by
           refine Finset.sum_le_sum fun i _ => ?_
           have hsm : (fun z => c i * ((m i : NatExtTorus → ℂ) z - (Us i).eval z))
@@ -2183,7 +2186,7 @@ theorem cylinderChar_dense_L2_core (f : NatExtTorus → ℂ) (hf : MemLp f 2 hat
     (hgm.sub (measurable_eval U)).aestronglyMeasurable
   calc eLpNorm ((f - g) + fun z => g z - U.eval z) 2 hatMu0
       ≤ eLpNorm (f - g) 2 hatMu0 + eLpNorm (fun z => g z - U.eval z) 2 hatMu0 :=
-        eLpNorm_add_le hm1 hm2 one_le_two
+        eLpNorm_add_le one_le_two
     _ ≤ eLpNorm (f - g) 2 hatMu0 + ENNReal.ofReal (ε/2) := add_le_add le_rfl hgU
     _ < ENNReal.ofReal (ε/2) + ENNReal.ofReal (ε/2) :=
         ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hg

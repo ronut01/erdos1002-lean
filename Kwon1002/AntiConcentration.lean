@@ -288,7 +288,7 @@ lemma abs_gaussInverseWord_sub_quad {w : List ℕ} (hpos : ∀ q ∈ w, 0 < q)
 lemma continuousOn_gaussInverseWord {w : List ℕ} (hpos : ∀ q ∈ w, 0 < q) :
     ContinuousOn (Erdos1002.gaussInverseWord w) (Icc (0 : ℝ) 1) := by
   induction w with
-  | nil => simpa [Erdos1002.gaussInverseWord] using continuousOn_id (s := Icc (0 : ℝ) 1)
+  | nil => exact continuousOn_id (s := Icc (0 : ℝ) 1)
   | cons q w ih =>
       have hq : 0 < q := hpos q (by simp)
       have htail : ∀ p ∈ w, 0 < p := fun p hp => hpos p (by simp [hp])
@@ -415,7 +415,7 @@ theorem volume_closedCylinder_le_volume_halfOpen_reverse
           - Erdos1002.gaussInverseWord w.reverse (3 / 4)| := by
         rw [ENNReal.ofReal_mul (by norm_num)]; norm_num
     _ ≤ 16 * volume (Erdos1002.gaussHalfOpenPrefixCylinder w.reverse) :=
-        mul_le_mul_left' (ofReal_gap_le_volume_halfOpen hposr) 16
+        mul_le_mul_right (ofReal_gap_le_volume_halfOpen hposr) 16
 
 /-- Anti-concentration for the **backward continuant ratio**
 `Y_{k+1} = q_k / q_{k+1} = [0; a_{k+1}, …, a_1]`, written multiplicatively so
@@ -519,7 +519,7 @@ theorem backward_ratio_anti_concentration :
       ≤ 16 * ENNReal.ofReal (2 * δ + 2 * (1 / 4 : ℝ) ^ ((k + 1) / 2)) := by
     refine hstep2.trans (hstep4.trans ?_)
     rw [hstep5, ← hIcc]
-    exact mul_le_mul_left' (measure_mono hwin) 16
+    exact mul_le_mul_right (measure_mono hwin) 16
   -- Back to `ℝ`.
   have htoReal : (volume {α : ℝ | α ∈ Ioo (0 : ℝ) 1 ∧
       |(denom α k : ℝ) - t * (denom α (k + 1) : ℝ)| < δ * (denom α (k + 1) : ℝ)}).toReal

@@ -36,14 +36,23 @@ lemma hatSzpow_succ {z : NatExtTorus} (hz : z ∈ CarryGraph.GoodT) (t : ℤ) :
           have hcancel := CarryGraph.hatS_iterate_hatSinv_iterate hz 1 (k + 2)
             (by omega : 1 ≤ k + 2)
           simp only [Function.iterate_one] at hcancel
-          simpa [hatSzpow] using hcancel.symm
+          have hns : Int.negSucc (k + 1) = -((k : ℤ) + 2) := by
+            rw [Int.negSucc_eq]; push_cast; ring
+          rw [hns]
+          have h1 : ¬ (0 : ℤ) ≤ -((k : ℤ) + 2) + 1 := by omega
+          have h2 : ¬ (0 : ℤ) ≤ -((k : ℤ) + 2) := by omega
+          have t1 : (-(-((k : ℤ) + 2) + 1)).toNat = k + 1 := by omega
+          have t2 : (-(-((k : ℤ) + 2))).toNat = k + 2 := by omega
+          rw [hatSzpow, if_neg h1, hatSzpow, if_neg h2, t1, t2]
+          exact hcancel.symm
 
 /-- The first torus coordinate at time `t` is the second coordinate at
 time `t-1`. -/
 lemma hatSzpow_fst_torus {z : NatExtTorus} (hz : z ∈ CarryGraph.GoodT) (t : ℤ) :
     (hatSzpow t z).2.1 = (hatSzpow (t - 1) z).2.2 := by
   have h := congrArg (fun q : NatExtTorus => q.2.1) (hatSzpow_succ hz (t - 1))
-  simpa using h
+  rw [sub_add_cancel] at h
+  exact h
 
 /-- The stationary torus coordinates satisfy the continued-fraction
 recursion, modulo the integer removed by `Int.fract`. -/

@@ -125,8 +125,7 @@ theorem continuous_bernoulliMark : Continuous bernoulliMark := by
   have hend : q 0 = q 1 := by
     dsimp [q]
     norm_num
-  simpa only [bernoulliMark, q, Function.comp_apply] using
-    hq.continuousOn.comp_fract'' hend
+  exact hq.continuousOn.comp_fract'' hend
 
 /-! ## Measurability and local integrability -/
 
@@ -242,7 +241,7 @@ private theorem coeff_linear (n : ℤ) (hn : n ≠ 0) :
     simp [linearSaw]
   · intro x hx
     have hid : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 x := by
-      simpa using (Complex.ofRealCLM.hasFDerivAt (x := x)).hasDerivAt
+      exact (Complex.ofRealCLM.hasFDerivAt (x := x)).hasDerivAt
     convert (hasDerivAt_const x ((1 / 2 : ℝ) : ℂ)).sub hid using 1
     · ext y
       simp [linearSaw]
@@ -280,7 +279,7 @@ private theorem coeff_quadraticMark (n : ℤ) (hn : n ≠ 0) :
   · intro x hx
     unfold quadraticMark linearSaw
     have hid : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 x := by
-      simpa using (Complex.ofRealCLM.hasFDerivAt (x := x)).hasDerivAt
+      exact (Complex.ofRealCLM.hasFDerivAt (x := x)).hasDerivAt
     convert (hid.mul ((hasDerivAt_const x (1 : ℂ)).sub hid)).div_const 2 using 1
     · ext y
       simp only [Pi.mul_apply, Pi.sub_apply]

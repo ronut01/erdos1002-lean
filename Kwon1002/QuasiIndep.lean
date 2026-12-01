@@ -526,7 +526,7 @@ lemma integrableOn_prod_stepFactor (c : ℝ) {M : ℕ} (w : Fin M → ℂ) {E : 
   refine Measure.integrableOn_of_bounded (M := (∑ i, ‖w i‖) ^ S.card) (by simp [Real.volume_Ioo])
     hmeas.aestronglyMeasurable (Filter.Eventually.of_forall fun α => ?_)
   rw [norm_prod]
-  refine le_trans (Finset.prod_le_prod (fun j _ => norm_nonneg _)
+  refine le_trans (Finset.prod_le_prod₀ (fun j _ => norm_nonneg _)
     (fun j _ => norm_stepFactor_le_crude c w E n j α)) ?_
   rw [Finset.prod_const]
 

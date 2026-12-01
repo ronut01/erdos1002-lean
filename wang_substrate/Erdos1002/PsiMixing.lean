@@ -209,10 +209,12 @@ private lemma eapproxReal_le [m : MeasurableSpace Ω]
 private lemma eapproxReal_tendsto [m : MeasurableSpace Ω]
     {f : Ω → ℝ} (hfM : Measurable f) (hf0 : 0 ≤ f) (ω : Ω) :
     Tendsto (fun n => eapproxReal f n ω) atTop (𝓝 (f ω)) := by
-  simp only [eapproxReal_apply]
+  change Tendsto (fun n => ENNReal.toReal
+    (SimpleFunc.eapprox (fun z => ENNReal.ofReal (f z)) n ω)) atTop (𝓝 (f ω))
   convert (ENNReal.continuousAt_toReal (by simp)).tendsto.comp
     (SimpleFunc.tendsto_eapprox (ENNReal.measurable_ofReal.comp hfM) ω) using 1
-  simp [ENNReal.toReal_ofReal (hf0 ω)]
+  · rfl
+  · rw [Function.comp_apply, ENNReal.toReal_ofReal (hf0 ω)]
 
 theorem EventRelativeMixing.covariance_nonneg
     (m₁ m₂ : MeasurableSpace Ω) [m₀ : MeasurableSpace Ω]
@@ -235,11 +237,11 @@ theorem EventRelativeMixing.covariance_nonneg
   have hFM0 : @Measurable Ω ℝ m₀ (borel ℝ) f := hfM.mono hm₁ le_rfl
   have hGM0 : @Measurable Ω ℝ m₀ (borel ℝ) g := hgM.mono hm₂ le_rfl
   have hF0 (n : ℕ) : 0 ≤ F n := by
-    simpa [F, fs, SimpleFunc.coe_toLargerSpace_eq] using
-      (@eapproxReal_nonneg Ω m₁ f n)
+    intro ω
+    exact (@eapproxReal_nonneg Ω m₁ f n) ω
   have hG0 (n : ℕ) : 0 ≤ G n := by
-    simpa [G, gs, SimpleFunc.coe_toLargerSpace_eq] using
-      (@eapproxReal_nonneg Ω m₂ g n)
+    intro ω
+    exact (@eapproxReal_nonneg Ω m₂ g n) ω
   have hFle (n : ℕ) : (F n : Ω → ℝ) ≤ f := by
     simpa [F, fs, SimpleFunc.coe_toLargerSpace_eq] using
       (@eapproxReal_le Ω m₁ f hfM hf0 n)
@@ -395,7 +397,7 @@ private lemma measurable_posPart {m : MeasurableSpace Ω} {f : Ω → ℝ}
 
 private lemma measurable_negPart {m : MeasurableSpace Ω} {f : Ω → ℝ}
     (hf : Measurable f) : Measurable (fun ω => (f ω)⁻) := by
-  simpa only [negPart] using hf.neg.max measurable_const
+  simpa only [negPart, Pi.neg_apply] using hf.neg.max measurable_const
 
 private lemma integrable_posPart [m : MeasurableSpace Ω] {μ : Measure Ω}
     {f : Ω → ℝ} (hfM : Measurable f) (hfi : Integrable f μ) :
@@ -579,8 +581,10 @@ theorem EventRelativeMixing.covariance_complex
   have hfgI : Integrable (fun ω => f ω * g ω) μ := by
     apply Integrable.re_im_iff.mp
     constructor
-    · simpa only [Complex.mul_re, fr, fi, gr, gi] using hrr.1.sub hii.1
-    · simpa only [Complex.mul_im, fr, fi, gr, gi] using hri.1.add hir.1
+    · refine (hrr.1.sub hii.1).congr (ae_of_all _ fun ω => ?_)
+      simp [fr, fi, gr, gi]
+    · refine (hri.1.add hir.1).congr (ae_of_all _ fun ω => ?_)
+      simp [fr, fi, gr, gi]
   let Crr : ℝ := (∫ ω, fr ω * gr ω ∂μ) -
     (∫ ω, fr ω ∂μ) * ∫ ω, gr ω ∂μ
   let Cri : ℝ := (∫ ω, fr ω * gi ω ∂μ) -
@@ -593,18 +597,18 @@ theorem EventRelativeMixing.covariance_complex
     (∫ ω, f ω ∂μ) * ∫ ω, g ω ∂μ
   have hfg_re : (∫ ω, f ω * g ω ∂μ).re =
       ∫ ω, fr ω * gr ω - fi ω * gi ω ∂μ := by
-    simpa only [Complex.mul_re, fr, fi, gr, gi] using (integral_re hfgI).symm
+    simpa only [Complex.mul_re, RCLike.re_to_complex, fr, fi, gr, gi] using (integral_re hfgI).symm
   have hfg_im : (∫ ω, f ω * g ω ∂μ).im =
       ∫ ω, fr ω * gi ω + fi ω * gr ω ∂μ := by
-    simpa only [Complex.mul_im, fr, fi, gr, gi] using (integral_im hfgI).symm
+    simpa only [Complex.mul_im, RCLike.im_to_complex, fr, fi, gr, gi] using (integral_im hfgI).symm
   have hf_re : (∫ ω, f ω ∂μ).re = ∫ ω, fr ω ∂μ := by
-    simpa only [fr] using (integral_re hfi).symm
+    simpa only [fr, RCLike.re_to_complex] using (integral_re hfi).symm
   have hf_im : (∫ ω, f ω ∂μ).im = ∫ ω, fi ω ∂μ := by
-    simpa only [fi] using (integral_im hfi).symm
+    simpa only [fi, RCLike.im_to_complex] using (integral_im hfi).symm
   have hg_re : (∫ ω, g ω ∂μ).re = ∫ ω, gr ω ∂μ := by
-    simpa only [gr] using (integral_re hgi).symm
+    simpa only [gr, RCLike.re_to_complex] using (integral_re hgi).symm
   have hg_im : (∫ ω, g ω ∂μ).im = ∫ ω, gi ω ∂μ := by
-    simpa only [gi] using (integral_im hgi).symm
+    simpa only [gi, RCLike.im_to_complex] using (integral_im hgi).symm
   have hZre : Z.re = Crr - Cii := by
     dsimp only [Z, Crr, Cii]
     rw [Complex.sub_re, Complex.mul_re, hfg_re, hf_re, hf_im, hg_re, hg_im]

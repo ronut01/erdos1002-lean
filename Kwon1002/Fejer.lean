@@ -989,7 +989,7 @@ theorem exists_goodSet {m : ℕ} {B : Set ℝ} (hB : IsUnionOfIntervals m B)
         _ = (t.card : ℝ≥0∞) * ENNReal.ofReal (4 * s) := by
             rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ (m : ℝ≥0∞) * ENNReal.ofReal (4 * s) := by
-            exact mul_le_mul_right' (by exact_mod_cast hcard) _
+            exact mul_le_mul_left (by exact_mod_cast hcard) _
         _ = ENNReal.ofReal (4 * m * s) := by
             rw [← ENNReal.ofReal_natCast m, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
             congr 1

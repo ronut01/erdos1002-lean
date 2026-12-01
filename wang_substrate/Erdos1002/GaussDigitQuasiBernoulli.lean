@@ -153,7 +153,7 @@ theorem hasSum_gaussBranchRatio (y : ℝ) (hy : y ∈ Icc (0 : ℝ) 1) :
           simpa only [add_assoc] using
             (tendsto_atTop_add_const_right _ (1 + y)
               tendsto_natCast_atTop_atTop)
-        simpa only [one_div] using tendsto_inv_atTop_zero.comp hden
+        simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp hden
       have htel :
           (fun N : ℕ => ∑ n ∈ Finset.range N,
             (1 / ((n : ℝ) + 1 + y) -
@@ -245,8 +245,9 @@ theorem hasDerivAt_gaussInverseBranch
   unfold gaussInverseBranch
   convert (hasDerivAt_const y (1 : ℝ)).div
     ((hasDerivAt_const y (q : ℝ)).add (hasDerivAt_id y)) hden using 1
-  all_goals
-    simp only [Pi.add_apply, id_eq]
+  · funext x
+    simp only [Pi.div_apply, Pi.add_apply, id_eq, one_div]
+  · simp only [Pi.add_apply, id_eq]
     field_simp [hden]
     ring
 

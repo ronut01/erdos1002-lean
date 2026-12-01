@@ -174,8 +174,8 @@ theorem integral_markedResonanceCount_descFactorial
       ∑ f : Fin r ↪ (Finset.Icc 1 P : Finset ℕ),
         uniform01Measure.real
           (⋂ j, markedDenominatorEvent N B (f j)) := by
-  simpa only [markedResonanceCount_eq_finiteEventCount] using
-    (integral_finiteEventCount_descFactorial
+  simp only [markedResonanceCount_eq_finiteEventCount]
+  exact (integral_finiteEventCount_descFactorial
       (Finset.Icc 1 P) (markedDenominatorEvent N B) r uniform01Measure
       (fun p _hp ↦ measurableSet_markedDenominatorEvent N hB p))
 

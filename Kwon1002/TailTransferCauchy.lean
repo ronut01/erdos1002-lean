@@ -253,7 +253,7 @@ theorem principal_cauchy_law_T (c : ℝ) :
   have hηlim : Tendsto η atTop (𝓝 0) := by
     have hdist : Tendsto (fun k => dist (Φ (ρ k)) z) atTop (𝓝 0) := by
       have h1 : Tendsto (fun k => Φ (ρ k)) atTop (𝓝 z) := by
-        simpa [hz] using (hΦcont.tendsto cauchyProb).comp hcauchy
+        simpa [hz, Function.comp_def] using (hΦcont.tendsto cauchyProb).comp hcauchy
       have h2 := h1.dist (tendsto_const_nhds (x := z) (f := atTop))
       simpa using h2
     have := (hdlim.add hdlim).add hdist

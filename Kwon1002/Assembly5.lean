@@ -134,8 +134,8 @@ lemma levyProkhorovDist_map_le {P : Measure Ω} [IsProbabilityMeasure P] {X Y : 
     (hint : Integrable (fun ω => (X ω - Y ω) ^ 2) P)
     {δ : ℝ} (hδ : 0 ≤ δ) (hbd : (∫ ω, (X ω - Y ω) ^ 2 ∂P) ≤ δ ^ 3) :
     levyProkhorovDist (P.map X) (P.map Y) ≤ δ := by
-  haveI : IsProbabilityMeasure (P.map X) := Measure.isProbabilityMeasure_map hX.aemeasurable
-  haveI : IsProbabilityMeasure (P.map Y) := Measure.isProbabilityMeasure_map hY.aemeasurable
+  haveI : IsProbabilityMeasure (P.map X) := inferInstance
+  haveI : IsProbabilityMeasure (P.map Y) := inferInstance
   refine levyProkhorovDist_le_of_forall_le _ _ hδ ?_
   intro ε B hεδ hB
   have hε0 : 0 < ε := lt_of_le_of_lt hδ hεδ
@@ -320,12 +320,12 @@ def smallCenter (c ε : ℝ) (n : ℕ) : ℝ := ∫ α, signedSmallSum c ε α n
 /-- The law of the `ε`-centered bulk sum: what (43) is about. -/
 def centeredBulkProb (c ε : ℝ) (n : ℕ) : ProbabilityMeasure ℝ :=
   ⟨unifIoo.map (fun α => bulkSum c α n - smallCenter c ε n),
-    Measure.isProbabilityMeasure_map ((measurable_bulkSum c n).sub_const _).aemeasurable⟩
+    inferInstance⟩
 
 /-- The law of the large-jump sum: what Proposition 5.1 controls. -/
 def largeProb (c ε : ℝ) (n : ℕ) : ProbabilityMeasure ℝ :=
   ⟨unifIoo.map (fun α => largeSum c ε α n),
-    Measure.isProbabilityMeasure_map (measurable_largeSum c ε n).aemeasurable⟩
+    inferInstance⟩
 
 /-! ## Part 2, the three §5 inputs -/
 
@@ -476,7 +476,7 @@ theorem principal_cauchy_law (c : ℝ) :
   have hηlim : Tendsto η atTop (𝓝 0) := by
     have hdist : Tendsto (fun k => dist (Φ (ρ k)) z) atTop (𝓝 0) := by
       have h1 : Tendsto (fun k => Φ (ρ k)) atTop (𝓝 z) := by
-        simpa [hz] using (hΦcont.tendsto cauchyProb).comp hcauchy
+        simpa [hz, Function.comp_def] using (hΦcont.tendsto cauchyProb).comp hcauchy
       have h2 := h1.dist (tendsto_const_nhds (x := z) (f := atTop))
       simpa using h2
     have := (hdlim.add hdlim).add hdist

@@ -68,7 +68,7 @@ theorem eVariationOn_add_le (f g : ℝ → ℝ) (s : Set ℝ) :
     _ = (∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i)))
           + ∑ i ∈ Finset.range n, edist (g (u (i + 1))) (g (u i)) := Finset.sum_add_distrib
     _ ≤ eVariationOn f s + eVariationOn g s :=
-        add_le_add (eVariationOn.sum_le f n hu us) (eVariationOn.sum_le g n hu us)
+        add_le_add (eVariationOn.sum_le (f := f) (n := n) hu us) (eVariationOn.sum_le (f := g) (n := n) hu us)
 
 /-- Finite-sum version of subadditivity. -/
 theorem eVariationOn_finsum_le (F : ℕ → ℝ → ℝ) (s : Set ℝ) (N : ℕ) :
@@ -123,8 +123,8 @@ theorem eVariationOn_mul_le {u v : ℝ → ℝ} {s : Set ℝ} {Mu Mv : ℝ}
         rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
     _ ≤ ENNReal.ofReal Mu * eVariationOn v s + ENNReal.ofReal Mv * eVariationOn u s := by
         gcongr
-        · exact eVariationOn.sum_le v n hw ws
-        · exact eVariationOn.sum_le u n hw ws
+        · exact eVariationOn.sum_le (f := v) (n := n) hw ws
+        · exact eVariationOn.sum_le (f := u) (n := n) hw ws
 
 /-- A quantitative Lipschitz bound on the variation (telescoping). -/
 theorem eVariationOn_le_of_lipschitz {f : ℝ → ℝ} {s : Set ℝ} {K a b : ℝ}

@@ -237,7 +237,7 @@ theorem nonGood_tuple_count (r : ℕ) :
   have hcard1 :
       ({j : ℕ → ℕ | IsAdmissibleTuple n r j} \ {j : ℕ → ℕ | GoodTuple n r j}).ncard
         ≤ r * r * (2 * ((bulkJ n).card ^ (r - 1) * (2 * K + 1))) := by
-    rw [← Set.ncard_image_of_injOn hinj]
+    rw [← hinj.ncard_image]
     calc ((fun (j : ℕ → ℕ) (i : Fin r) => j (i : ℕ)) ''
             ({j : ℕ → ℕ | IsAdmissibleTuple n r j} \ {j : ℕ → ℕ | GoodTuple n r j})).ncard
         ≤ ((BadF n r K (2 * K + 1) : Finset (Fin r → ℕ)) : Set (Fin r → ℕ)).ncard :=

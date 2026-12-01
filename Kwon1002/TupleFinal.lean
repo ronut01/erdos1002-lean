@@ -1170,7 +1170,7 @@ theorem det_quasi_independence_of_residual (B : Set ℝ) (hB : MeasurableSet B)
         intro f
         calc (∏ ℓ, unifIoo.real (detMarkEvent n B (embTuple f ℓ)))
             ≤ ∏ _ℓ : Fin (m + 1), (C₁ / Lnorm n) :=
-              Finset.prod_le_prod (fun ℓ _ => measureReal_nonneg)
+              Finset.prod_le_prod₀ (fun ℓ _ => measureReal_nonneg)
                 (fun ℓ _ => h1 (embTuple f ℓ))
           _ = (C₁ / Lnorm n) ^ (m + 1) := by
               rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]

@@ -1229,11 +1229,11 @@ theorem gaussMeasureReal_oneDigitSet_inter_gaussOrbit_preimage_error_le
   have hAreal : Tendsto (fun R => gaussMeasure.real (AR R)) atTop
       (𝓝 (gaussMeasure.real A)) := by
     have h := (ENNReal.continuousAt_toReal (by finiteness)).tendsto.comp hAENN
-    simpa only [Function.comp_apply, measureReal_def] using h
+    simpa only [Function.comp_def, measureReal_def] using h
   have hIreal : Tendsto (fun R => gaussMeasure.real (AR R ∩ F)) atTop
       (𝓝 (gaussMeasure.real (A ∩ F))) := by
     have h := (ENNReal.continuousAt_toReal (by finiteness)).tendsto.comp hIENN
-    simpa only [Function.comp_apply, measureReal_def] using h
+    simpa only [Function.comp_def, measureReal_def] using h
   have hleft : Tendsto
       (fun R => |gaussMeasure.real (AR R ∩ F) -
         gaussMeasure.real (AR R) * gaussMeasure.real B|) atTop

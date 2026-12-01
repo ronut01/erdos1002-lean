@@ -151,7 +151,7 @@ lemma norm_prod_sub_prod_le {K : Type*} [NormedField K] {α : Type*} [DecidableE
         le_trans (norm_nonneg _) (ha x (Finset.mem_insert_of_mem hx))
       have hprod : ‖∏ x ∈ s, a x‖ ≤ ∏ y ∈ s, cb y := by
         rw [norm_prod]
-        exact Finset.prod_le_prod (fun x _ => norm_nonneg _)
+        exact Finset.prod_le_prod₀ (fun x _ => norm_nonneg _)
           (fun x hx => ha x (Finset.mem_insert_of_mem hx))
       have hkey : (∏ x ∈ insert z s, a x) - ∏ x ∈ insert z s, b x
           = (a z - b z) * (∏ x ∈ s, a x) + b z * ((∏ x ∈ s, a x) - ∏ x ∈ s, b x) := by

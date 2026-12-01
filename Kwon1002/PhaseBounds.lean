@@ -198,7 +198,7 @@ theorem lebesgue_two_block :
   have hpos : 0 < (Erdos1002.gaussMeasure (Prop41.cylinder 0 (fun _ => 0))).toReal := by
     rw [cylinder_zero, Prop41Final.gaussMeasure_Ioo_eq_one]
     norm_num
-  have hmixj := hmix 0 M (fun _ => 0) t g K hK hbvg (by simpa using hMt₀)
+  have hmixj := hmix 0 M (fun _ => 0) t g K hK hbvg (by simpa [htdef] using hMt₀)
     (by
       intro i hi
       have hi0 : i = 0 := by omega
