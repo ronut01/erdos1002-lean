@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below. To cite the
+  mathematics, cite the manuscript given under "references".
+type: software
+title: "A Lean 4 formalization of Erdős Problem 1002: a Cauchy limit for a sawtooth sum"
+abstract: >-
+  A Lean 4 formalization of Sangyoon Kwon's proof that, for α uniform on
+  (0,1), the normalized sawtooth sum (1 / log n) * sum_{k <= n} (1/2 - {k α})
+  converges in distribution to the Cauchy law of scale 1/(2π). This answers
+  Erdős Problem 1002. The proofs depend only on the axioms propext,
+  Classical.choice and Quot.sound.
+authors:
+  - family-names: Kwon
+    given-names: Sangyoon
+  - family-names: Mian
+    given-names: Ibrahim
+  - family-names: Siddique
+    given-names: Shayaan
+repository-code: "https://github.com/ronut01/erdos1002-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Erdős Problem 1002
+  - continued fractions
+  - Cauchy distribution
+references:
+  - type: unpublished
+    title: "A Cauchy Limit for a Sawtooth Sum"
+    authors:
+      - family-names: Kwon
+        given-names: Sangyoon
+    year: 2026
+    url: "https://github.com/ronut01/erdos-problem-1002-cauchy-limit"
+    notes: >-
+      First made public on 13 July 2026. The version formalized here is
+      version 11, dated 25 August 2026.
