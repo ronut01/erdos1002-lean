@@ -1,6 +1,6 @@
 name = "kwon1002"
 version = "0.1.0"
-defaultTargets = ["Kwon1002"]
+defaultTargets = ["Kwon1002", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -17,3 +17,11 @@ name = "Kwon1002"
 [[lean_lib]]
 name = "Erdos1002"
 srcDir = "wang_substrate"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

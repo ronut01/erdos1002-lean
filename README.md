@@ -16,13 +16,38 @@ Reproduce it:
 
 ```
 lake build
-lake env lean scripts/closure.lean   # sorry-leaves: []  for both forms
-lake env lean scripts/sweep.lean     # axiom census over the whole namespace
+lake env lean scripts/closure.leanscript   # sorry-leaves: []  for both forms
+lake env lean scripts/sweep.leanscript     # axiom census over the whole namespace
 ```
+
+The two check scripts carry the extension `.leanscript` rather than `.lean`
+because they must not be Lean modules: a module sees only the public part
+of what it imports, and these scripts need the proof terms.
 
 The theorem is stated in `Kwon1002/Statement.lean` against the problem's
 own data and is not restated anywhere on the route, so there is no
 paraphrase between the goal and the proof.
+
+## Statement and Comparator check
+
+`Challenge.lean` states the two advertised theorems and nothing else, using
+only Mathlib definitions: `Erdos1002.erdos_1002`, the problem as posed and
+copied verbatim from `google-deepmind/formal-conjectures`, and
+`Erdos1002.erdos_1002_cauchy`, the explicit Cauchy limit. `Solution.lean`
+proves the same two declarations from this development. `comparator.json`
+tells [Comparator](https://github.com/leanprover/comparator) to check that
+the statements match and that the proofs use only `propext`, `Quot.sound`
+and `Classical.choice`.
+
+```
+python3 scripts/check-lean-sources.py   # every .lean file is a module
+bash scripts/verify-comparator.sh       # Lean kernel, NanoDa and con-ron
+```
+
+Both scripts are taken from the
+[Palomar template](https://github.com/PalomarRegistry/PalomarTemplate).
+`formalization.yaml` records authorship, sources and how automation was
+used; it is a draft until its `TODO(author)` entries are filled in.
 
 ## What the formalization found
 
@@ -73,13 +98,13 @@ Apache License 2.0. See [LICENSE](LICENSE).
 The Lean development builds against Lean v4.35.0 and mathlib pinned in
 `lake-manifest.json`.
 
-**2,293 theorems, all of them axiom-clean**: every one depends on exactly
+**2,296 theorems, all of them axiom-clean**: every one depends on exactly
 `propext`, `Classical.choice` and `Quot.sound`. No declaration in
 `Kwon1002` or in the vendored `Erdos1002` uses `sorry`, and none is a
 custom axiom. The exploratory and superseded statements that earlier
 snapshots kept as placeholders have been removed, together with the files
 the main theorem never used. Every figure here is reproducible by running
-`lake env lean scripts/sweep.lean`.
+`lake env lean scripts/sweep.leanscript`.
 
 **The large-deviation input is closed.** Display (16) is proved
 (`Kwon1002/LDDeviation.lean`, `continuant_large_deviation`): for all

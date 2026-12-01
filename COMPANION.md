@@ -54,15 +54,15 @@ To check it:
 
 ```
 lake build
-lake env lean scripts/closure.lean   # sorry-leaves: [] for both forms
-lake env lean scripts/sweep.lean     # axiom census over the namespace
+lake env lean scripts/closure.leanscript   # sorry-leaves: [] for both forms
+lake env lean scripts/sweep.leanscript     # axiom census over the namespace
 ```
 
 The development is 130 modules and roughly 80,000 lines, containing 2,583
 theorems of which 2,406 are axiom-clean. The remaining declarations carry
 placeholders but none lies in the main theorem's dependency closure; they
 are exploratory or superseded statements retained for the record. Every
-figure here regenerates from `scripts/sweep.lean`.
+figure here regenerates from `scripts/sweep.leanscript`.
 
 ## 2. Provenance
 

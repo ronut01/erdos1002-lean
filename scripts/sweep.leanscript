@@ -1,7 +1,7 @@
 import Kwon1002
 /-  Canonical axiom sweep for the Kwon1002 development.
     Counts named, non-internal theorems in the `Kwon1002` namespace.
-    Run: lake env lean scripts/sweep.lean                              -/
+    Run: lake env lean scripts/sweep.leanscript                              -/
 open Lean Elab Command
 run_cmd do
   let env ← getEnv

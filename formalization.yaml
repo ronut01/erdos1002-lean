@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+#
+# DRAFT. Every value marked TODO(author) must be supplied or confirmed by the
+# authors before this repository is submitted to a registry. Nothing marked
+# TODO(author) has been verified.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1002: a Cauchy limit for a sawtooth sum"
+  description: >-
+    A Lean 4 formalization of Sangyoon Kwon's proof of Erdős Problem 1002.
+    For 0 < α < 1 let f(α, n) = (1 / log n) * sum_{1 <= k <= n} (1/2 - {α k}),
+    with {x} the fractional part. Erdős asked whether f(α, n) has an
+    asymptotic distribution function in α under Lebesgue measure on (0,1).
+    The formalization proves that it does, and identifies the limit: for
+    every real c, the measure of {α in (0,1) : f(α, n) <= c} tends to
+    1/2 + (1/π) arctan(2π c), the Cauchy distribution function of scale
+    1/(2π). The proof follows the manuscript: a reciprocity reduction to
+    continued-fraction digits, mixing of the Gauss map and of its natural
+    extension, a Poisson limit for the large jumps, and a bounded-remainder
+    weak law.
+  authors:
+    - "Sangyoon Kwon"
+    - "Ibrahim Mian"
+    - "Shayaan Siddique"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sangyoon Kwon"
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K06", "11K38", "11K50", "60F05"]
+
+sources:
+  - title: "A Cauchy Limit for a Sawtooth Sum"
+    authors:
+      - "Sangyoon Kwon"
+    type: "manuscript"
+    location: "manuscript/erdos1002_cauchy_limit_revision_v11.pdf in this repository"
+    relationship: "formalizes"
+    note: >-
+      Version 11, dated August 25, 2026. The formalization target is
+      Theorem 1.1. Every manuscript version the formalization was written
+      against is kept in manuscript/, with hashes in manuscript/PROVENANCE.md.
+    author_endorsement: "participated"
+  - title: "Erdős Problem 1002"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1002"
+    relationship: "background"
+  - title: "Uniform distribution mod 1"
+    authors:
+      - "Harry Kesten"
+    type: "article"
+    location: "Annals of Mathematics (2) 71 (1960), 445-471"
+    relationship: "background"
+    note: >-
+      Kesten proved the analogous statement with an additional uniformly
+      distributed shift β. The problem formalized here is the unshifted case.
+
+related_formalizations:
+  - id: "https://github.com/ShouqiaoW/erdos"
+    relationship: "builds-on"
+    note: >-
+      Shouqiao Wang's independent proof and Lean formalization of the same
+      problem, completed before this one. This repository vendors 31 of its
+      modules under wang_substrate/ as shared Gauss-map infrastructure, under
+      Wang's MIT licence and with his agreement. 18 of them carry proof
+      repairs made here; see wang_substrate/PROVENANCE.md. Wang's proof
+      architecture is not used: the proof formalized here is Kwon's.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1002.lean"
+    relationship: "other"
+    note: >-
+      Source of the statement. Erdos1002.erdos_1002 in Challenge.lean is
+      copied verbatim from the declaration of the same name there.
+
+status:
+  scope: >-
+    Both advertised statements are proved in full. Erdos1002.erdos_1002 is
+    the problem as posed: an asymptotic distribution function exists.
+    Erdos1002.erdos_1002_cauchy is the explicit limit law. Nothing is
+    assumed as a hypothesis. The manuscript's intermediate displays are
+    formalized as needed for Theorem 1.1; statements of the manuscript that
+    the proof of Theorem 1.1 does not use are not all formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "TODO(author): manual, copilot, agent, autonomous, or other"
+      models: ["GPT 5.6 Pro"]
+      framework: "Codex"
+      tool_setup: >-
+        TODO(author): describe how Sangyoon Kwon's part of the Lean
+        development was produced. Stated by the author: GPT 5.6 Pro and
+        Codex were used for the proof, the manuscript and his Lean work.
+      prompting_notes: "TODO(author)"
+    - method: "TODO(author)"
+      models: ["TODO(author)"]
+      framework: "TODO(author)"
+      tool_setup: >-
+        TODO(author): tools used by Ibrahim Mian and Shayaan Siddique for
+        their part of the Lean development. Not known at the time of this
+        draft.
+      prompting_notes: "TODO(author)"
+    - method: "agent"
+      models: ["Claude Mythos 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Used for four bounded tasks on the finished development, directed
+        by Sangyoon Kwon: the bridge Kwon1002/FormalConjectures.lean to the
+        Formal Conjectures statement; the port from Lean and Mathlib v4.27.0
+        to v4.35.0 (proof-line repairs, no statement changes to the final
+        theorems); removal of files and declarations the final theorems do
+        not use, including every declaration that depended on sorry; and
+        the conversion to the Lean module system with Challenge.lean,
+        Solution.lean and comparator.json.
+      cost:
+        wall_time: "one working session"
+        spend_usd: "not tracked"
+        hardware: "2-core cloud machine"
+      prompting_notes: "n/a"
+  spend_usd: "TODO(author): total amount, subscription-based, or not tracked"
+  notes: >-
+    TODO(author): describe the overall human and automation workflow for
+    the mathematics and the main Lean development.
+
+fidelity:
+  divergences: >-
+    One proof takes a different route from the manuscript, by agreement with
+    the author: the large-deviation estimate, display (16), is proved from
+    the mixing estimates formalized here instead of through the perturbed
+    transfer operator. The proved exponent is min(v^2/r, v/(1+log(r+1))^2),
+    which agrees with the manuscript on the quadratic branch and loses a
+    log^2 r factor on the linear branch; no later step uses the linear
+    branch at that strength. Several intermediate statements were corrected
+    during formalization and the manuscript was revised to match between
+    versions 5 and 10; FINDINGS.md lists them. The statement of Theorem 1.1
+    is unchanged.
+
+review:
+  status: "TODO(author): honest review status"
+  reviewers:
+    - "TODO(author)"
+  notes: >-
+    Machine checks that were run on this tree: lake build; the Comparator
+    run of scripts/verify-comparator.sh, in which Lean's kernel, NanoDa and
+    con-ron each accept Solution against Challenge with permitted axioms
+    propext, Quot.sound and Classical.choice; and scripts/sweep.leanscript,
+    which finds no theorem in the Kwon1002 namespace on any other axiom.
+    An independent rebuild under gcc- and clang-compiled toolchains is
+    recorded in verification/, but it was run on the earlier Lean v4.27.0
+    tree and has not been repeated on this one. TODO(author): describe the
+    statement audit and mathematical review performed, including the
+    pre-collaboration audit report linked from README.md.
+
+alignment:
+  namespace: "Kwon1002"
+  statements:
+    - source: "Erdős Problem 1002, as stated in google-deepmind/formal-conjectures"
+      lean: "Erdos1002.erdos_1002"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Statement copied verbatim from Formal Conjectures. Proved by
+        Kwon1002.FormalConjectures.erdos_1002.
+    - source: "Manuscript, Theorem 1.1"
+      lean: "Erdos1002.erdos_1002_cauchy"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The Cauchy limit, in the Formal Conjectures form of the statistic.
+        The manuscript's own form is Kwon1002.ProofComplete.erdos1002Conclusion
+        in module Kwon1002.ProofComplete, against the definitions of
+        Kwon1002/Statement.lean; the two differ only in how the statistic is
+        written.
+
+acknowledgements: >-
+  Mathlib. Shouqiao Wang, for the vendored Gauss-map infrastructure and for
+  agreeing to its use. TODO(author): people and tools to credit.
