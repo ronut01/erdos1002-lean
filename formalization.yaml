@@ -88,15 +88,16 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["GPT-5.6 Pro"]
-      framework: "ChatGPT and Codex"
+      models: ["GPT-5.6-sol Pro", "GPT-5.6-sol"]
+      framework: "ChatGPT and OpenAI Codex"
       tool_setup: >-
-        Sangyoon Kwon's work. The mathematical proof was completed with
-        GPT-5.6 Pro through iterative prompting. The manuscript was written
-        with Codex. His part of the Lean development was also produced with
-        GPT models.
+        Sangyoon Kwon's work. The answer was first obtained in a one-shot
+        ChatGPT response from GPT-5.6-sol Pro, and the proof was completed by
+        iterative prompting of that model. OpenAI Codex (GPT-5.6-sol) was
+        used to assemble, edit and compile the manuscript. His part of the
+        Lean development was also produced with GPT models.
       cost:
-        spend_usd: "not tracked"
+        spend_usd: "subscription-based"
       prompting_notes: "n/a"
     - method: "other"
       models: ["Claude (model version not recorded)"]
@@ -125,10 +126,10 @@ automation:
         spend_usd: "not tracked"
         hardware: "2-core cloud machine"
       prompting_notes: "n/a"
-  spend_usd: "not tracked"
+  spend_usd: "subscription-based for the GPT work; otherwise not tracked"
   notes: >-
-    The mathematics is Sangyoon Kwon's, developed with GPT-5.6 Pro through
-    iterative prompting and written up with Codex. The Lean development was
+    The mathematics is Sangyoon Kwon's, developed with GPT-5.6-sol Pro
+    through iterative prompting and written up with OpenAI Codex. The Lean development was
     written with AI assistance by all three authors and checked by Lean's
     kernel throughout; it found several misstatements, which were corrected
     in the Lean statements and in the manuscript (FINDINGS.md). The final
@@ -160,8 +161,10 @@ review:
     agreed to collaborate on this formalization. The audit was AI-assisted
     and human-adjudicated; it found no errors and one expositional
     imprecision at display (55): the bridge it asked for is proved here as
-    Kwon1002.display_55_monomial_approximation. Their public report, with
-    the dated collaboration disclosure, is at
+    Kwon1002.display_55_monomial_approximation. The referee report is at
+    https://github.com/ronut01/erdos-problem-1002-cauchy-limit/blob/764a9922ddbe464722d7a16ca9cf7533f228c03b/referee_report_2026-08-01.pdf.
+    Their public verification report, with the dated collaboration
+    disclosure, is at
     https://github.com/ibrahimmian36/Tesserarius/blob/main/reports/erdos-1002.md.
     Because the same two people are now co-authors of the Lean development,
     that audit is independent evidence for the manuscript only, not for the
