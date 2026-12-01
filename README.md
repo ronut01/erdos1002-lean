@@ -85,9 +85,10 @@ has not been repeated on the current tree.
   [`5f00aa94bc`](https://github.com/ronut01/erdos-problem-1002-cauchy-limit/commit/5f00aa94bc6a725e8e93332e0d71b17752936100),
   follows a minute later. This is the first public disclosure of a proof
   of Erdős Problem 1002.
-- **21 July 2026.** Shouqiao Wang publishes an independent proof together
-  with a Lean 4 formalization
-  ([`387fa90aa7`](https://github.com/ShouqiaoW/erdos/commit/387fa90aa7797f4184c54f85b5f2c1d76ef8d536)). This is
+- **21 July 2026.** Shouqiao Wang publishes an independent proof
+  ([`387fa90aa7`](https://github.com/ShouqiaoW/erdos/commit/387fa90aa7797f4184c54f85b5f2c1d76ef8d536)).
+- **24 July 2026.** Wang adds a Lean 4 formalization of his proof
+  ([`a4ae3a7cf4`](https://github.com/ShouqiaoW/erdos/commit/a4ae3a7cf494331ab5b297c4680456c95aa38a3b)). This is
   the first formalization of the result.
 - **1 August 2026.** Ibby Mian and Shayaan Siddique publish an independent
   [verification report](https://github.com/ibrahimmian36/Tesserarius/blob/main/reports/erdos-1002.md)

@@ -65,12 +65,12 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Shouqiao Wang's independent proof and Lean formalization of the same
-      problem. Chronology: Kwon's manuscript was made public on 13 July
-      2026; Wang's proof and Lean formalization were published on 21 July
-      2026 (commit 387fa90aa7 of his repository). Kwon's is therefore the
-      first public disclosure of a proof, and Wang's the first
-      formalization; the independent verification report cited under
-      review records both. Each author
+      problem. Chronology, from the two repositories' histories: Kwon's
+      manuscript was made public on 13 July 2026; Wang's proof was
+      published on 21 July 2026 (commit 387fa90aa7 of his repository) and
+      his Lean formalization on 24 July 2026 (commit a4ae3a7cf4). Kwon's is
+      therefore the first public disclosure of a proof, and Wang's the
+      first formalization. Each author
       has publicly acknowledged that the other's work is independent. This
       repository vendors 31 of its
       modules under wang_substrate/ as shared Gauss-map infrastructure, under
