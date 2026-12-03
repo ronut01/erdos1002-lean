@@ -19,6 +19,13 @@ authors:
   - family-names: Siddique
     given-names: Shayaan
 repository-code: "https://github.com/ronut01/erdos1002-lean"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000022&version=1"
+    description: "Palomar registry entry PALOMAR-2026-12-03-000022, version 1 (commit df65b95a89f7)"
+  - type: swh
+    value: "swh:1:rev:df65b95a89f70893050d4c8eae554232af255519"
+    description: "Software Heritage identifier of the registered commit"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -35,7 +42,11 @@ references:
         given-names: Sangyoon
         orcid: "https://orcid.org/0009-0008-3964-7668"
     year: 2026
+    doi: 10.5281/zenodo.24737691
     url: "https://github.com/ronut01/erdos-problem-1002-cauchy-limit"
     notes: >-
       First made public on 13 July 2026. The version formalized here is
-      version 11, dated 25 August 2026.
+      version 11, dated 25 August 2026, archived as
+      doi:10.5281/zenodo.24737691. The original 13 July release is
+      doi:10.5281/zenodo.24737673, and doi:10.5281/zenodo.24737672 resolves
+      to the latest version.

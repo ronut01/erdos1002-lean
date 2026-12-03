@@ -111,6 +111,27 @@ Wang's proof claim with an earlier submission time (21 July) than Kwon's
 (23 July) only because Kwon's 13 July post was declined under the earlier
 policy; the moderator's note linked above records this.
 
+## Registration and archived copies
+
+- **Palomar registry.** This formalization is registered as
+  [PALOMAR-2026-12-03-000022](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000022&version=1)
+  (version 1), at commit
+  [`df65b95a89`](https://github.com/ronut01/erdos1002-lean/tree/df65b95a89f70893050d4c8eae554232af255519).
+  Registration records that Lean's kernel, NanoDa and con-ron accepted
+  `Solution` against `Challenge` at that commit and that the registry's
+  editorial checks found no blocking problem; it is not an endorsement.
+- **Manuscript.** Version 11, the one formalized here:
+  [doi:10.5281/zenodo.24737691](https://doi.org/10.5281/zenodo.24737691).
+  The original 13 July 2026 release, unmodified:
+  [doi:10.5281/zenodo.24737673](https://doi.org/10.5281/zenodo.24737673).
+  [doi:10.5281/zenodo.24737672](https://doi.org/10.5281/zenodo.24737672)
+  always resolves to the latest version. Zenodo dates these deposits
+  2 December 2026; the 13 July date rests on the manuscript repository's
+  history, which Software Heritage holds as
+  [`swh:1:snp:1394dfb786ea99248f80581fd8cc2aa6abdac94e`](https://archive.softwareheritage.org/swh:1:snp:1394dfb786ea99248f80581fd8cc2aa6abdac94e;origin=https://github.com/ronut01/erdos-problem-1002-cauchy-limit).
+- **This repository.** Software Heritage holds the registered commit as
+  [`swh:1:rev:df65b95a89f70893050d4c8eae554232af255519`](https://archive.softwareheritage.org/swh:1:rev:df65b95a89f70893050d4c8eae554232af255519;origin=https://github.com/ronut01/erdos1002-lean).
+
 ## Scope and provenance
 
 - Sangyoon Kwon's mathematical manuscript remains his separately submitted, sole-authored work.
