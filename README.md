@@ -129,7 +129,14 @@ policy; the moderator's note linked above records this.
   2 December 2026; the 13 July date rests on the manuscript repository's
   history, which Software Heritage holds as
   [`swh:1:snp:1394dfb786ea99248f80581fd8cc2aa6abdac94e`](https://archive.softwareheritage.org/swh:1:snp:1394dfb786ea99248f80581fd8cc2aa6abdac94e;origin=https://github.com/ronut01/erdos-problem-1002-cauchy-limit).
-- **This repository.** Software Heritage holds the registered commit as
+- **This repository.** Release
+  [v1.0.0](https://github.com/ronut01/erdos1002-lean/releases/tag/v1.0.0)
+  is archived as
+  [doi:10.5281/zenodo.24774338](https://doi.org/10.5281/zenodo.24774338);
+  [doi:10.5281/zenodo.24774337](https://doi.org/10.5281/zenodo.24774337)
+  always resolves to the latest release. The release is the registered
+  commit plus documentation; no Lean file differs. Software Heritage holds
+  the registered commit as
   [`swh:1:rev:df65b95a89f70893050d4c8eae554232af255519`](https://archive.softwareheritage.org/swh:1:rev:df65b95a89f70893050d4c8eae554232af255519;origin=https://github.com/ronut01/erdos1002-lean).
 
 ## Scope and provenance

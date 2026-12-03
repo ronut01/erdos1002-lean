@@ -19,7 +19,11 @@ authors:
   - family-names: Siddique
     given-names: Shayaan
 repository-code: "https://github.com/ronut01/erdos1002-lean"
+doi: 10.5281/zenodo.24774337
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24774338
+    description: "Release v1.0.0"
   - type: url
     value: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000022&version=1"
     description: "Palomar registry entry PALOMAR-2026-12-03-000022, version 1 (commit df65b95a89f7)"
